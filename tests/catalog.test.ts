@@ -35,5 +35,5 @@ test('different intentions retain distinct meanings', () => {
   assert.deepEqual(match('No thanks!')!.ids, [512, 1198]);
 });
 test('never translate a partial match or unsupported sentence', () => {
-  for (const s of ['I do not need water', 'abc', 'Where is the nurse?', 'no thank you but yes', 'I do not understand', 'I want ten apples', 'My name is Anne Marie', '']) assert.equal(match(s), null);
+  for (const s of ['I do not need water until tomorrow', 'abc', 'Where is the nurse?', 'no thank you but yes', 'I do not understand your question', 'I want ten apples', 'My name is Anne Marie', '']) assert.equal(match(s), null);
 });

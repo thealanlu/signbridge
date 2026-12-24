@@ -130,3 +130,26 @@ Hochgesang, J. A., Crasborn, O., & Lillo-Martin, D. (2017–2026). [ASL Signbank
 | [MILK-2906.mp4](https://aslsignbank.com/dictionary/gloss/2906.html) | 75 | 29.970 | 122dc2e9e0d0b58ed4d19192938e3aa836dfa9d514dd2c3c79688c5acea827fd |
 | [EMERGENCY-3525.mp4](https://aslsignbank.com/dictionary/gloss/3525.html) | 109 | 29.970 | 908f549718f60e540be4c23cf4e4c00bec8895662140453207965d3cb9c5e8b2 |
 | [FINE-3822.mp4](https://aslsignbank.com/dictionary/gloss/3822.html) | 131 | 29.970 | 0fa6223eee7b7488c7a064f7f8e04988de97d291ba0abc3aa934d80b3a239202 |
+| [BREAKFAST-50.mp4](https://aslsignbank.com/dictionary/gloss/50.html) | 65 | 23.976 | 06358186b8367047addba81344350796a2750d99944c9acc43c36717b97ce702 |
+| [DINNER-108.mp4](https://aslsignbank.com/dictionary/gloss/108.html) | 55 | 23.976 | d4c388bca5a12f14db0dc5918598c7dfd6b44dc52cf1f64ba1b3495ea0fb4940 |
+| [HOME-152.mp4](https://aslsignbank.com/dictionary/gloss/152.html) | 60 | 23.976 | 5e1c53909c215b59777297172d110247eedbbacedc74e646373359028463c7c6 |
+| [LUNCH-181.mp4](https://aslsignbank.com/dictionary/gloss/181.html) | 90 | 29.970 | 63b04c5ed4aa6edd73f64799b728b05197faee70c6203d69a3fe314cf06f579f |
+| [TOGETHER-300.mp4](https://aslsignbank.com/dictionary/gloss/300.html) | 63 | 23.976 | 2af2723dd8f0af30036db9e7732a95530d267f29313f7d3655c0448e9d5e2af9 |
+| [WITH-323.mp4](https://aslsignbank.com/dictionary/gloss/323.html) | 53 | 23.976 | 3b9997bfb863efa4bdb52ed91f4b2944f61f22107777861c395b88c0f52b42f6 |
+| [CAN-426.mp4](https://aslsignbank.com/dictionary/gloss/426.html) | 53 | 23.976 | e8da885b5f1302a3bb0809306b79b7a380d18238a74d6730fc6f28d1ec4c2801 |
+| [LIKE-498.mp4](https://aslsignbank.com/dictionary/gloss/498.html) | 62 | 23.976 | 620fb9ba3b5064d4a9c03336f5dfb81ede9a800eb56959ab4209906dccab6599 |
+| [MORE-508.mp4](https://aslsignbank.com/dictionary/gloss/508.html) | 67 | 23.976 | fdc37997a957eade7b6e67858de6b88a88b1e07bb3f09ae21acff7b308494932 |
+| [NOT-515.mp4](https://aslsignbank.com/dictionary/gloss/515.html) | 90 | 29.970 | baf85f9bfc4ea1612ec06de2b2809ae9dc7b5306da2df83fe7816c9d827ee703 |
+| [TICKET-610.mp4](https://aslsignbank.com/dictionary/gloss/610.html) | 59 | 23.976 | 9da03c40bee2ee1ef9f499734c70a7b303b11f3c8ae96c1b5d716b11acfbb152 |
+| [PIZZA-904.mp4](https://aslsignbank.com/dictionary/gloss/904.html) | 54 | 23.976 | 73b369078422a8605343d16fb1f51d1d33a4c3134371e68f77fa27b20cc5bf1c |
+| [TWO-OF-US-1341.mp4](https://aslsignbank.com/dictionary/gloss/1341.html) | 52 | 23.976 | 7d523e1e146a57f1f906a9e573fb2c9a8563ae2843b0f25e7796668b4b999c67 |
+| [WE-1416.mp4](https://aslsignbank.com/dictionary/gloss/1416.html) | 43 | 23.976 | d757fa9bda73319484465decc70c25e3856ef7afdf5d9fe0cf83c8d95fe94979 |
+| [WHEN-1426.mp4](https://aslsignbank.com/dictionary/gloss/1426.html) | 56 | 23.976 | 4b2e9a0039afe76023e9ad6844740ad4a3e60a8b65d5e6cd4846603970e90f54 |
+| [WHICH-1428.mp4](https://aslsignbank.com/dictionary/gloss/1428.html) | 54 | 23.976 | 8a05fc378aaf6f1a64a639c17325f2cc78fb588bc0ce833a7bf9ba0d25c1b0f6 |
+| [WHO-1430.mp4](https://aslsignbank.com/dictionary/gloss/1430.html) | 58 | 23.976 | 3ec3acb282dacda9077b16b350db454f9ee389b5d4bb6fd1b3b5cf00e4984d01 |
+| [WHY-1431.mp4](https://aslsignbank.com/dictionary/gloss/1431.html) | 51 | 23.976 | ff132752d7062a45b2574ad390a8abd42a48d58db263e13a7c84bad4988373e6 |
+| [WRITE-1467.mp4](https://aslsignbank.com/dictionary/gloss/1467.html) | 58 | 23.976 | e6c17165e74ceda7652ec5a96e8bd6719f3016f778b22003035ea284cd006c2d |
+
+## Online dictionary
+
+The searchable index in public/signbank.json adapts the public [ASL Signbank index](https://aslsignbank.com/signs/show_all/) under CC BY-NC-SA 4.0, with ID, label, English keywords and public recording path. The dictionary opens the original sources by ID. Online videos remain on the source host. A keyword can have multiple senses and an annotation label is not a translation.

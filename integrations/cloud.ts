@@ -75,6 +75,12 @@ window.sbCloud = {
       note
     }));
   },
+  ...(SB_GENERATE ? {
+    async generate(text:string) {
+      const result = await check(await client.functions.invoke('generate', {body:{text,consent:true}}));
+      return result.url;
+    }
+  } : {}),
   ...(SB_MATCH ? {
     async suggest(query) {
       const result = await check(await client.functions.invoke('match', {

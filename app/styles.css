@@ -108,3 +108,32 @@ html:not([style*="100%"])[style] .tile{align-items:flex-start;min-height:175px}
 html:not([style*="100%"])[style] .tile i{max-width:105px}
 @media(max-width:1100px){html:not([style*="100%"])[style] .split{grid-template-columns:minmax(0,1fr)}html:not([style*="100%"])[style] .direction{display:none}html:not([style*="100%"])[style] .mast{flex-wrap:wrap;height:auto;row-gap:0}html:not([style*="100%"])[style] nav{order:3;width:100%;min-height:60px;justify-content:space-around}html:not([style*="100%"])[style] .brand{min-height:60px}}
 @media(max-width:550px){html:not([style*="100%"])[style] .tiles{grid-template-columns:1fr}html:not([style*="100%"])[style] .tile{min-height:115px}html:not([style*="100%"])[style] nav button{font-size:.61rem}html:not([style*="100%"])[style] .brand{font-size:1.1rem}html:not([style*="100%"])[style] .inputActions{flex-wrap:wrap}}
+
+/* Passages and contextual dictionary lookups */
+.english textarea.longInput{font-size:1.1rem;letter-spacing:0;line-height:1.55;min-height:145px}
+.sentenceQueue{padding:16px 0;border-top:1px solid var(--line)}
+.sentenceQueue .icon{border:1px solid var(--line)}
+.sentences,.definitions{position:relative;max-height:180px;overflow:auto;overscroll-behavior:contain;padding:5px;margin:8px -5px}
+.sentences button,.definitions button{width:100%;text-align:left;display:flex;align-items:center;gap:10px;min-height:42px;border-radius:9px;padding:8px 10px;font-size:.94rem;overflow-wrap:anywhere}
+.sentences button>span:first-child{font-size:.8rem;color:var(--sub);min-width:1.4rem}
+.sentences button>small{margin-left:auto;font-size:.76rem;font-weight:600}
+.sentences button:hover,.definitions button:hover{background:var(--light)}
+.sentences button[aria-current=true]{background:var(--soft);color:var(--blue);font-weight:650}
+.nowReading{display:flex;align-items:baseline;gap:10px;padding-bottom:10px;overflow-wrap:anywhere;max-height:110px;overflow:auto}
+.nowReading strong{white-space:nowrap;color:var(--blue);font-size:.9rem}
+.modeLabel{color:var(--sub);font-size:.86rem;margin-bottom:10px}
+.modeLabel span{font-weight:600;color:var(--ink)}
+.wordStudy{background:var(--card);padding:16px;border:1px solid var(--line);border-radius:14px;max-width:100%;margin:12px 0;overflow-wrap:anywhere}
+.lookup .wordStudy{text-align:left;width:100%;margin:0;padding:0;border:none}
+.lookup .wordStudy p,.wordStudy p{margin:6px 0 12px;line-height:1.5;font-size:.9rem;max-width:none}
+.lookup:has(.wordStudy)>svg,.lookup:has(.wordStudy)>h2+p{display:none}
+.lookup:has(.wordStudy){align-items:flex-start;padding:5px 0 16px;justify-content:flex-start}
+.lookup:has(.wordStudy)>h2{font-size:1.15rem;letter-spacing:-.02em}
+.definitions{max-height:218px}
+.definitions:empty{display:none}
+.definitions button{border:1px solid var(--line);margin-bottom:6px}
+.definitions svg{color:var(--blue)}
+.definitions small{display:block}
+.wordList{max-height:114px;padding:4px;overflow:auto}
+.remoteClip{width:100%;max-height:360px;border-radius:12px;background:#135250;margin-bottom:10px}
+@media(max-width:760px){.sentences{max-height:120px}.sentenceQueue{padding:10px 0}.sentenceQueue h3{font-size:1rem}.english textarea.longInput{min-height:112px}.inputActions{gap:7px;flex-wrap:wrap}.inputActions span{font-size:.76rem}.inputActions .primary{min-width:unset;padding-inline:12px}.wordStudy{padding:10px}.sentences button{padding:7px;font-size:.88rem}}

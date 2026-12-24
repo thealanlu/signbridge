@@ -16,12 +16,14 @@ export function Player({
   entry,
   blind = false,
   compact = false,
-  auto = false
+  auto = false, onComplete, preferences
 }: {
   entry: Entry;
   blind?: boolean;
   compact?: boolean;
   auto?: boolean;
+  onComplete?: () => void;
+  preferences?: {speed: number; mirror: boolean; gloss:boolean};
 }) {
   const vid = useRef<HTMLVideoElement>(null),
     box = useRef<HTMLDivElement>(null),
@@ -30,14 +32,15 @@ export function Player({
     [time, setTime] = useState(0),
     [playing, setPlaying] = useState(false),
     [loop, setLoop] = useState(false),
-    [mirror, setMirror] = useState(false),
-    [speed, setSpeed] = useState(1),
+    [mirror, setMirror] = useState(preferences?.mirror ?? false),
+    [speed, setSpeed] = useState(preferences?.speed ?? 1),
     [full, setFull] = useState(false),
-    [show, setShow] = useState(true),
+    [show, setShow] = useState(preferences?.gloss ?? true),
     [error, setError] = useState(''),
     [alt, setAlt] = useState(false),
     [model, setModel] = useState(false),
     [started, setStarted] = useState(false);
+  useEffect(()=>{if(preferences) Object.assign(preferences,{speed,mirror,gloss:show})},[speed,mirror,show,preferences]);
   const ids = entry.ids.map(i => alt && alternatives[i] || i),
     id = ids[at],
     clip = media[id];
@@ -149,6 +152,7 @@ export function Player({
           if (at + 1 < ids.length) select(at + 1, 0, true);else if (loop) select(0, 0, true);else {
             setPlaying(false);
             setTime(clip.seconds);
+            onComplete?.();
           }
         }} />
  {!model && !started && id === 482 && <img className="poster" alt="" src={(process.env.NEXT_PUBLIC_BASE_PATH || '')+'/hello.jpg'} style={{

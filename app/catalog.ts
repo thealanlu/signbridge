@@ -196,6 +196,125 @@ groups.forEach((group, cat) => group.forEach(id => {
   const [title, usage] = info[id];
   add(cat, title, [id], usage, id === 1325 ? 51 : undefined);
 }));
+add(2, 'Together', [300], 'Doing something jointly.');
+tips[300] = '↻ Keep both fists together and move them in a small circle.';
+add(2, 'With', [323], 'Indicate company or accompaniment.');
+tips[323] = '→ Bring your two fists together in front of you.';
+add(1, 'Two of us|the two of us|both of us', [1341], 'Refer to yourself and one other person.');
+tips[1341] = '↔ Rock the K hand between yourself and the other person.';
+add(11, 'We|us', [1416], 'Include yourself in a group.');
+tips[1416] = '↔ Point at one side of your chest and sweep across to the other.';
+add(11, 'Can|able to', [426], 'Express ability or possibility.');
+tips[426] = '↓ Lower both closed fists together.';
+add(2, 'Breakfast', [50], 'The morning meal.');
+tips[50] = '→ Bring a B hand to the mouth as shown.';
+add(2, 'Lunch', [181], 'The midday meal.');
+tips[181] = '→ Bring an L hand to the mouth as shown.';
+add(2, 'Dinner|supper', [108], 'The evening meal.');
+tips[108] = '→ Bring a D hand to the mouth as shown.';
+add(2, 'Pizza', [904], 'One regional form for pizza.');
+tips[904] = '→ Watch the bent fingers and wrist near the mouth.';
+add(2, 'More', [508], 'Request an additional amount.');
+tips[508] = '↔ Touch the gathered fingertips of both hands together repeatedly.';
+add(11, 'Not', [515], 'Negate a statement.');
+tips[515] = '→ Move your thumb outward from under the chin with a head shake.';
+add(11, 'Like', [498], 'Express a preference for something.');
+tips[498] = '→ Draw your hand away from the chest as the thumb and middle finger meet.';
+add(1, 'Home', [152], 'Refer to home.');
+tips[152] = '↗ Touch gathered fingertips near the mouth and then farther back on the cheek.';
+add(11, 'When', [1426], 'Ask about time.');
+tips[1426] = '↻ Circle one index finger around the other and bring the tips together.';
+add(11, 'Which|which one', [1428], 'Ask someone to choose between options.');
+tips[1428] = '↕ Alternate two thumbs-up hands, palms facing each other.';
+add(11, 'Who', [1430], 'Ask about a person.');
+tips[1430] = '↕ Hold your thumb near your chin and bend your index finger.';
+add(11, 'Why', [1431], 'Ask for a reason.');
+tips[1431] = '→ Watch how the hand opens near the forehead and moves out.';
+add(3, 'Ticket', [610], 'A ticket for travel or admission.');
+tips[610] = '↓ Bend two fingers over the edge of the other hand like a ticket punch.';
+add(5, 'Write|writing', [1467], 'Refer to writing something down.');
+tips[1467] = '→ Move the fingertips across the other palm as if using a pen.';
+
+for (const [noun,id] of [['coffee',2035],['tea',1177],['milk',2906],['pizza',904],['water',1414]] as const) {
+  add(2,'I like '+noun+'.',[1751,498,id],'Describe a preference.');
+  add(2,'Do you like '+noun+'?',[1712,498,id],'Ask about a preference with raised eyebrows.');
+  add(2,'I don’t like '+noun+'.|i do not like '+noun,[1751,515,498,id],'Negative statement. Include a head shake during the negation.');
+}
+
+// Practice sets group independent recordings by meaning. They are not
+// full-sentence recordings and never receive a verified translation label.
+const practice = 'Practice the individual signs. A fluent signer connects them with movement and facial grammar.';
+const invitation = 'A casual invitation to share a meal. For a yes/no question, raise your eyebrows and lean forward slightly. The clips show separate signs and do not demonstrate the full question.';
+function group(cat:number, phrases:string[], ids:number[], usage=practice) {
+  add(cat,[...new Set(phrases)].join('|'),ids,usage);
+}
+group(2,['Can we eat together?', 'can we have food together','can we have some food together','could we eat together','can we have a meal together','can we grab a bite together','could we have food together','can we get food together','can we grab food together','can we eat together please','can we have something to eat together','can we have a bite together','can we grab a bite','can we share a meal','can we grab something to eat','can we get something to eat together'],[1416,426,399,300],invitation);
+const offers=['Do you want to','Would you like to','Want to','Wanna','Do you wanna'];
+const invite=(actions:string[])=>offers.flatMap(start=>actions.map(action=>start+' '+action+'?'));
+group(2,invite(['eat together','eat with me','grab a bite','grab a bite together','grab some food','grab something to eat','get food together','get something to eat with me','share a meal','grab food','grab a bite with me','have food together','join me for a meal','get some food together','get a bite to eat','grab a bite to eat']),[1712,1409,399,323,1751],invitation);
+group(2,["Let’s eat together!","lets have food together","lets get something to eat","lets grab a bite","lets go eat","lets grab some food","lets have a meal together","lets get food","lets grab a bite together"],[1341,399,300],'A suggestion for you and one other person. TWO-OF-US specifically includes two people. '+practice);
+for(const [meal,id] of [['breakfast',50],['lunch',181],['dinner',108]] as const){
+  group(2,invite(['have '+meal+' with me','eat '+meal+' with me','join me for '+meal,'grab '+meal,'get '+meal+' together','have '+meal+' together','grab '+meal+' together','eat '+meal+' together']),[1712,1409,id,323,1751],invitation);
+  group(2,['Can we have '+meal+' together?','can we grab '+meal,'can we eat '+meal+' together','could we have '+meal+' together','can we get '+meal+' together'],[1416,426,id,300],invitation);
+  group(2,['Let’s have '+meal+' together!','lets grab '+meal,'lets eat '+meal+' together','lets get '+meal+' together'],[1341,id,300],'A meal suggestion for two people. '+practice);
+}
+const yesNo='A yes/no question. Raise your eyebrows and lean forward slightly. '+practice;
+for(const [item,id] of [['water',1414],['coffee',2035],['tea',1177],['milk',2906],['pizza',904]] as const) {
+  const sizes=['','some ',...(['tea','coffee'].includes(item)?['a ','a cup of ']:['water','milk'].includes(item)?['a glass of ']:[])];
+  const variations=(starts:string[])=>starts.flatMap(s=>sizes.map(q=>s+q+item));
+  group(2,['I want '+item+'.',...variations(['i want ','i would like ',"i'd like "])],[1751,1409,id],'Express a preference. '+practice);
+  if(id!==1414)group(2,['I need '+item+'.',...variations(['i need '])],[1751,194,id]);
+  if(id!==1414)group(2,['Do you want '+item+'?',...variations(['do you want ','would you like ','want '])],[1712,1409,id],yesNo);
+  group(2,['Do you need '+item+'?',...variations(['do you need ','need '])],[1712,194,id],yesNo);
+  group(2,['More '+item+', please.', 'please more '+item,'some more '+item+' please'],[508,id,527]);
+  group(2,['I don’t want '+item+'.','i do not want '+item,'i dont want any '+item],[1751,515,1409,id],'Use a head shake with the negation of WANT. '+practice);
+  group(2,['I don’t need '+item+'.','i do not need '+item,'i dont need any '+item],[1751,515,194,id],'Use a head shake with the negation of NEED. '+practice);
+  const polite=[...variations(['can i have ','can i get ','could i get ','could i have ','may i have ','please can i have ','please may i have '])].flatMap(s=>[s,s+' please']);
+  const current=catalog.find(e=>e.ids[0]===id&&e.ids[1]===527);
+  if(current)current.aliases.push(...polite);
+  else group(2,[item[0].toUpperCase()+item.slice(1)+', please.',...polite],[id,527],'A polite request for '+item+'.');
+}
+for(const [name,id,cat] of [['restaurant',969,2],['school',247,5],['hospital',1759,6],['bus',60,3],['train',368,3],['car',428,3],['book',418,5]] as const) {
+  group(cat,['Where is the '+name+'?', 'wheres the '+name,'where can i find the '+name,'can you tell me where the '+name+' is','do you know where the '+name+' is'],[id,1427],'Ask where to find the '+name+'. Lower your brows for WHERE.');
+}
+for (const [emotion,id] of [['happy',476],['sad',245],['angry',15],['tired',297],['hungry',488],['thirsty',293],['sick',255]] as const) {
+  group([488,293].includes(id)?2:id===255?6:8,['Are you '+emotion+'?', 'are you feeling '+emotion,'do you feel '+emotion, 'you '+emotion+'?'],[1712,id],yesNo);
+  group(8,['I feel '+emotion+' today.', 'im '+emotion+' today','today i am '+emotion,'today i feel '+emotion],[299,1751,id],'Start with the time, then describe how you feel.');
+}
+group(11,['I don’t understand.','i do not understand','i dont get it'],[1751,515,311],'A negative statement. Shake your head while negating UNDERSTAND. The individual clips do not show continuous negation.');
+group(11,['Please sign slowly.','please sign slower','can you sign slower','could you sign more slowly','can you sign slowly please','please slow down your signing'],[527,256,261]);
+group(11,['Can you write that down?','please write it down','could you write that down for me','please write that down','can you write it down','write it down please'],[527,1467],'A request for written communication.');
+group(11,['Do you need help?','do you need assistance','need any help','do you need any help','need help?'],[1712,194,483],yesNo);
+group(2,['I want to eat.', 'i wanna eat','id like to eat','i would like to eat'],[1751,1409,399]);
+group(2,['Do you want to eat?', 'wanna eat','do you wanna eat','would you like to eat','want to eat'],[1712,1409,399],yesNo);
+group(2,['I need to eat.', 'i need food','i need some food'],[1751,194,399]);
+group(3,['I need a ticket.'],[1751,194,610]);
+group(11,['Which one do you want?','which do you want','which one would you like'],[1712,1409,1428],'Ask someone to choose from a set. Lower your brows on WHICH.');
+group(5,['Can you sign?','do you know how to sign'],[1712,426,256],yesNo);
+group(0,['See you tomorrow!','see ya tomorrow','ill see you tomorrow'],[538,1712,301],'A farewell when you expect to meet again tomorrow.');
+for(const [target,more] of Object.entries({
+  'How are you?':['how have you been','how are ya','hows it going','howre you','how you doing','how is everything','how are things going'],
+  'Hello, how are you?':['hey how are you doing','hi hows it going','hello hows it going','hey how are you','hi how are ya'],
+  'Nice to meet you!':['its nice to meet you','great to meet you','glad to meet you','nice meeting you'],
+  'Thank you!':['many thanks','thanks a bunch','thanks so much','thanks a ton','thank u','ty','much appreciated','thanks very much'],
+  'Where is the bathroom?':['where can i find the restroom','wheres the restroom','where can i find a bathroom','wheres the toilet','can you tell me where the bathroom is'],
+  'I am learning ASL.':['im learning sign language','im learning american sign language','i am studying asl','im studying asl'],
+  'Can you sign that again?':['can you please repeat that','could you repeat that','please repeat that','can you say that again in sign language','could you sign that again','can you repeat that please']
+}))catalog.find(e=>e.title===target)!.aliases.push(...more);
+group(2,["Let’s eat!","lets have something to eat"],[1416,399],'Suggest eating as a group. '+practice);
+group(1,['I am home.','im at home','i am at home'],[1751,152],'Say that you are at home.');
+group(1,['Are you home?','are you at home'],[1712,152],yesNo);
+group(8,['I am angry.','im angry','i feel angry'],[1751,15],'Use a facial expression that matches your feeling.');
+group(8,['I am excited.','im excited','i feel excited'],[1751,1344],'Let your expression reflect your excitement.');
+group(2,['I am hungry and thirsty.','im hungry and thirsty'],[1751,488,293],'Practice describing both feelings. '+practice);
+group(2,['I am not hungry.','im not hungry'],[1751,515,488],'Use a head shake with the negative statement. '+practice);
+group(2,['I am not thirsty.','im not thirsty'],[1751,515,293],'Use a head shake with the negative statement. '+practice);
+for(const [day,id] of [['today',299],['tomorrow',301]] as const) {
+  for (const meal of ['breakfast','lunch','dinner','a meal']) {
+    const base=catalog.find(e=>e.title==='Can we '+(meal==='a meal'?'eat':'have '+meal)+' together?')!;
+    group(2,['Can we have '+meal+' together '+day+'?', 'can we eat '+meal+' together '+day, ...(meal==='a meal'?['can we have food together '+day,'can we eat together '+day]:[])],[id,...base.ids],invitation);
+  }
+}
 const abc = 'Thumb rests beside a closed fist.|Four fingers upright together, thumb folded across the palm.|Curve all fingers and thumb into a C.|Index up, other fingertips gathered at the thumb.|Bend the fingertips toward the folded thumb.|Join index and thumb, three fingers extended.|Extend index and thumb sideways in parallel.|Extend index and middle fingers together sideways.|Extend only the little finger.|Trace a J with the little finger.|Spread index and middle fingers with the thumb between them.|Make a right angle with index and thumb.|Tuck the thumb beneath three fingers.|Tuck the thumb beneath two fingers.|Curve the fingers to touch the thumb.|Turn a K hand downward.|Point the index and thumb downward in parallel.|Cross the middle and index fingers.|Fold the thumb across the front of a fist.|Place the thumb between the index and middle fingers.|Extend index and middle fingers together.|Separate the raised index and middle fingers.|Spread index, middle and ring fingers.|Hook the index finger.|Extend the thumb and little finger.|Trace a Z with the index finger.';
 abc.split('|').forEach((tip, i) => tips[letters[i]] = tip);
 export function normalize(value: string) {

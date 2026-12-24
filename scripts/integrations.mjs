@@ -28,6 +28,7 @@ await build({
     'process.env.NEXT_PUBLIC_BASE_PATH': JSON.stringify(process.env.NEXT_PUBLIC_BASE_PATH || ''),
     SB_URL: JSON.stringify(url || ''),
     SB_KEY: JSON.stringify(key || ''),
+    SB_GENERATE: String(process.env.SB_GENERATE === '1'),
     SB_MATCH: String(SB_MATCH === '1'),
     SB_TAKES: JSON.stringify(takes),
     'process.env.NODE_ENV': '"production"'
