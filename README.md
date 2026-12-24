@@ -14,9 +14,15 @@ An educational English-to-ASL phrase finder for noncommercial use. [Open SignBri
 - Open Learn to explore A–Z, daily practice, flashcards, recognition questions and a local mirrored camera. Camera feedback measures brightness only. The site does not record, upload, recognize or evaluate a learner’s signs.
 - Saved phrases, reviewed vocabulary and appearance preferences persist locally when browser storage is available. Private browsing and file URLs may limit persistence. Voice input uses browser speech recognition where supported and may transmit audio to the browser vendor. Use keyboard dictation elsewhere.
 
+## Playing a sequence
+
+Try **what’s in your mind today**. The four linked recordings share a scrubber, speed, loop, mirror and active sign indicator. Select any sign to begin there. The player prepares the next two clips, retains the outgoing frame while buffering, and skips a few checked neutral frames at internal joins for eight recordings. Standalone clips retain the entire source. Signers can change at cuts. No hand positions are interpolated.
+
+If the phrase is missing, the vocabulary player offers the matching words in English order, in sets of up to 32. Common English function words are excluded. Word examples are not an ASL translation. Review the selected meanings and any gaps, then choose Play all to stream selected online media. For multiple keyword options with no matching gloss or local mapping, select a meaning first. The player uses sign positions until all durations are available. Online videos without local frame-rate metadata offer 0.1-second steps. An unmatched sentence still stops automatic passage playback.
+
 ## Coverage and integrity
 
-The built-in catalog has 261 entries in 12 topics (113 one-sign entries and 148 practice sequences), with 1,171 distinct normalized English forms and 145 embedded recordings including letters and variants. The separate public ASL Signbank index has 3,446 video references, including variants and entries that overlap our catalog. It is loaded on demand for dictionary choices, never automatically assembled into translations. Source availability can change. Only the 145 embedded recordings work offline.
+The built-in catalog has 264 entries in 12 topics (114 one-sign entries and 150 practice sequences), with 1,192 distinct normalized English forms and 146 embedded recordings including letters and variants. The separate public ASL Signbank index has 3,446 video references, including variants and entries that overlap our catalog. It is loaded on demand for dictionary choices, used for optional vocabulary playlists only. Source availability can change. Only the 146 bundled recordings work offline.
 
 Input allows 20,000 characters. Sentence punctuation, newlines and semicolons split passages. The matcher uses complete catalog phrases, bounded paraphrase families and an explicit name pattern. Some coordinated and unpunctuated phrases can split only when the entire expression is covered. Unknowns stop automatic playback and show vocabulary suggestions. Pronouns and discourse references are not resolved across sentences. This is not unrestricted English-to-ASL translation. See `app/catalog.ts` for exact coverage. Fingerspelling handles A–Z, up to 24 letters in a single word. A repeated letter plays twice as a teaching aid.
 

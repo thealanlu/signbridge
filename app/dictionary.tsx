@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ExternalLink, Play } from 'lucide-react';
-import { media, normalize } from './catalog';
+import type { OnlineClip } from './sequence';
+import { gloss,media, normalize } from './catalog';
 import { vocabulary } from './passage';
 import { Player } from './player';
 
@@ -19,56 +20,114 @@ const video = (row:RecordRow) => media[row[0]]
   ? (window.sbMedia?.(media[row[0]].file) || (process.env.NEXT_PUBLIC_BASE_PATH||'')+'/clips/'+media[row[0]].file)
   : 'https://aslsignbank.com/dictionary/protected_media/glossvideo/ASL/'+row[3];
 
-export function findRecords(rows: RecordRow[], term: string) {
-  const query=normalize(term);
-  if (!query || query.length>100) return [];
-  const direct:RecordRow[]=[], equivalent:RecordRow[]=[];
-  for(const row of rows) {
-    if(normalize(row[1])===query) direct.push(row);
-    else if(row[2].split(', ').some(t=>normalize(t)===query)) equivalent.push(row);
+type Word = {word:string; ids:number[]};
+type Bank = {byTerm:Map<string,number[]>; records:Map<number,RecordRow>};
+const cache = new WeakMap<RecordRow[],Bank>();
+function buildIndex(rows:RecordRow[]){
+  const cached=cache.get(rows);
+  if(cached)return cached;
+  const byTerm=new Map<string,number[]>(), records=new Map<number,RecordRow>();
+  for (const row of rows) {
+    records.set(row[0],row);
+    const title=normalize(row[1]);
+    for(const term of new Set([title,...row[2].split(', ').map(normalize)])){
+      if(!term)continue;
+      const ids=byTerm.get(term) || [];
+      if(title===term)ids.unshift(row[0]);else ids.push(row[0]);
+      byTerm.set(term,ids);
+    }
   }
-  return [...direct,...equivalent];
+  const bank={byTerm,records};
+  cache.set(rows,bank);
+  return bank;
+}
+
+export function findRecords(rows:RecordRow[],term:string){
+  const {byTerm,records}=buildIndex(rows);
+  return (byTerm.get(normalize(term)) || []).map(id=>records.get(id)!);
+}
+
+export function sequenceFor(text:string,rows:RecordRow[]){
+  const {byTerm,records}=buildIndex(rows);
+  const missing:string[]=[], words:Word[]=[];
+  for(const {word,entry} of vocabulary(text)){
+    const related=byTerm.get(word)||[];
+    // Prefer a local mapping, then the exact gloss. When several keyword
+    // matches remain without either, ask for a choice before playback.
+    const ids=entry ? [entry.ids[0],...related.filter(n=>n!==entry.ids[0])] : related;
+    if(ids.length)words.push({word,ids});else missing.push(word);
+  }
+  return {words,missing:[...new Set(missing)],records};
+}
+
+function Practice({text,rows}:{text:string;rows:RecordRow[]}){
+  const {words,missing,records}=useMemo(()=>sequenceFor(text,rows),[text,rows]);
+  const [choices,change]=useState<Record<number,number>>({});
+  const [started,start]=useState(false);
+  const [page,setPage]=useState(0);
+  const size=32;
+  const items=words.slice(page*size,(page+1)*size);
+  const ids=items.map((w,i)=>choices[page*size+i]??w.ids[0]);
+  const online:Record<number,OnlineClip>={};
+  const needsChoice=items.map((w,i)=>!media[ids[i]] && w.ids.length>1 && choices[page*size+i]===undefined && normalize(records.get(ids[i])![1])!==w.word);
+  const uncertain=needsChoice.filter(Boolean).length;
+  for(const id of ids)if(!media[id]) {
+    const row=records.get(id)!;
+    online[id]={label:row[1],url:video(row)};
+  }
+  const network=Object.keys(online).length>0;
+  if(!ids.length)return <div className="noSigns"><h3>No matching signs yet</h3><p>Try a shorter expression or explore the phrase library.</p></div>;
+  const displayName=(id:number)=>media[id]?gloss(id):records.get(id)![1];
+  const editable=items.some(w=>w.ids.length>1);
+  return <div className="practice">
+    <div className="practiceTitle"><strong>Vocabulary practice</strong><span>{ids.length} {ids.length===1?'sign':'signs'}</span></div>
+    <p className="practiceNote">Individual signs in English order. No full ASL translation.</p>
+    {missing.length>0 && <div className="omitted">No recording for {missing.slice(0,6).join(', ')}{missing.length>6?' and '+(missing.length-6)+' more':''}.</div>}
+    {words.length>size&&<div className="spread"><button className="link" disabled={!page} onClick={()=>{start(false);setPage(page-1)}}>Previous</button><span>{page+1} / {Math.ceil(words.length/size)}</span><button className="link" disabled={(page+1)*size>=words.length} onClick={()=>{start(false);setPage(page+1)}}>Next</button></div>}
+    {(!network || started) && !uncertain ?
+      <Player key={ids.join('-')+page} compact auto={started} online={online} entry={{title:'Vocabulary practice',cat:11,usage:'',aliases:[],ids}}/> :
+      <div className="sequenceStart">
+        <div className="sequencePreview">{items.map((w,i)=><span key={i}>{needsChoice[i]?w.word+' ?':displayName(ids[i])}</span>)}</div>
+        {!uncertain?<><button className="primary" onClick={()=>start(true)}><Play size={17} fill="currentColor"/>Play {ids.length===1?'sign':'all '+ids.length+' signs'}</button>
+        <small>Loads recordings from ASL Signbank</small></>:<strong>Choose {uncertain===1?'a meaning':uncertain+' meanings'} below to play.</strong>}
+      </div>}
+    {editable&&<details className="meaningPicker" key={page} open={uncertain>0 || undefined}>
+      <summary>Choose meanings</summary>
+      {items.map((w,i)=>w.ids.length>1 && <label key={i}>{w.word}
+        <select className="field" value={needsChoice[i]?'':ids[i]} onChange={e=>{
+          start(false);
+          change({...choices,[page*size+i]:Number(e.target.value)});
+        }}>
+          {needsChoice[i]&&<option value="" disabled>Choose a meaning</option>}
+          {w.ids.map(id=><option key={id} value={id}>{displayName(id)} · {records.get(id)?.[2] || w.word}</option>)}
+        </select>
+      </label>)}
+    </details>}
+  </div>;
 }
 
 export function Dictionary({text,library=false}:{text:string;library?:boolean}) {
   const [rows,setRows]=useState<RecordRow[]>([]), [failed,setFailed]=useState(false);
-  const [chosen,choose]=useState(''),[watch,setWatch]=useState<RecordRow>(),[error,setError]=useState(false);
+  const [watch,setWatch]=useState<RecordRow>();
   useEffect(()=>{
     let disposed=false;
     index().then(r=>{if(!disposed)setRows(r)}).catch(()=>{if(!disposed)setFailed(true)});
     return ()=>{disposed=true};
   },[]);
-  const words=useMemo(()=>vocabulary(text),[text]);
   const exact=useMemo(()=>findRecords(rows,text),[rows,text]);
-  const options=useMemo(()=>{
-    if (library) return [];
-    const keys=new Set(words.map(w=>w.word));
-    const known=new Set<string>();
-    for(const [,label,terms] of rows) for(const s of [label,...terms.split(', ')]) {
-      const key=normalize(s);
-      if(keys.has(key))known.add(key);
-    }
-    return words.filter(w=>w.entry||known.has(w.word));
-  },[words,rows,library]);
-  const term=chosen || (exact.length ? text : options[0]?.word);
-  const local=options.find(o=>o.word===term)?.entry;
-  const matches=useMemo(()=>term===text ? exact : term ? findRecords(rows,term) : [],[term,rows,text,exact]);
   if (!failed&&!rows.length) return <p role="status">Looking up signs…</p>;
-  if (!term || (library && !exact.length)) return failed?<a href="https://aslsignbank.com/" target="_blank" rel="noreferrer">Search ASL Signbank</a>:null;
+  if(!library && (!exact.length || normalize(text).split(' ').length>2))return <Practice text={text} rows={rows}/>;
+  if (!exact.length) return failed?<a href="https://aslsignbank.com/" target="_blank" rel="noreferrer">Search ASL Signbank</a>:null;
   return <div className="wordStudy">
-    <h3>{library?'ASL Signbank matches':exact.length?'Dictionary matches':'Individual signs'}</h3>
-    <p>Choose the meaning that fits. These are individual examples. Online clips load from ASL Signbank when selected.</p>
-    {!library && options.length>0 && !exact.length && <div className="chips wordList">
-      {options.map(({word})=><button key={word} aria-current={term===word} onClick={()=>{choose(word);setWatch(undefined)}}>{word}</button>)}
-    </div>}
     {watch ? <div>
       <div className="spread"><strong>{watch[1]}</strong><button className="link" onClick={()=>setWatch(undefined)}>Back to matches</button></div>
       <p>{watch[2]}</p>
-      {error?<p role="alert">Video unavailable here. Open the original entry below.</p>:<video controls playsInline muted autoPlay className="remoteClip" src={video(watch)} aria-label={watch[1]+' dictionary video'} onError={()=>setError(true)}/>}
-      <a href={source(watch[0])} target="_blank" rel="noreferrer">ASL Signbank, 2026 <ExternalLink size={14}/></a>
+      <Player compact auto online={{[watch[0]]:{label:watch[1],url:video(watch)}}}
+        entry={{title:watch[1],cat:11,usage:'',aliases:[],ids:[watch[0]]}}/>
     </div>:<>
-    {local && !library && !exact.length && <Player key={term} entry={local} compact/>}
-    <div className="definitions">{matches.filter(r=>library||exact.length||!local?.ids.includes(r[0])).map(row=><button key={row[0]} onClick={()=>{setError(false);setWatch(row)}}><Play size={16}/><span><strong>{row[1]}</strong><small>{row[2]}</small></span></button>)}</div>
+      <h3>{library?'ASL Signbank matches':'Choose a meaning'}</h3>
+      <p>Select a recording to play it from ASL Signbank.</p>
+      <div className="definitions">{exact.map(row=><button key={row[0]} onClick={()=>setWatch(row)}><Play size={16}/><span><strong>{row[1]}</strong><small>{row[2]}</small></span></button>)}</div>
     </>}
   </div>
 }

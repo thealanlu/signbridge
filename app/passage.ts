@@ -66,7 +66,10 @@ for (const e of catalog) {
   }
 }
 export function vocabulary(text:string) {
-  return [...new Set(normalize(text).match(/[a-z]+/g) || [])]
-    .filter(t=>!['i','you','my','your','me','mine','yours','am','is','was','the','of','are','a','an','and','to','at','it','for','from','do','does','did','be','on','in','or','that','this'].includes(t))
+  // Keep repetitions and pronouns in the vocabulary playlist. Expand
+  // negative contractions so that NOT is never mistaken for a positive.
+  const tokens=normalize(text).replace(/\b(?:dont|doesnt|didnt|isnt|arent|wasnt|werent|wont|wouldnt|shouldnt|havent|hasnt|hadnt)\b/g,'not')
+    .replace(/\b(?:cant|cannot|couldnt)\b/g,'can not').match(/[\p{L}\p{N}]+/gu) || [];
+  return tokens.filter(t=>!['am','is','was','the','of','are','a','an','and','to','at','it','for','from','do','does','did','be','on','in','or','that','this'].includes(t))
     .map(word=>({word,entry:words.get(word)}));
 }

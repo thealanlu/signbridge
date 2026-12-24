@@ -315,6 +315,12 @@ for(const [day,id] of [['today',299],['tomorrow',301]] as const) {
     group(2,['Can we have '+meal+' together '+day+'?', 'can we eat '+meal+' together '+day, ...(meal==='a meal'?['can we have food together '+day,'can we eat together '+day]:[])],[id,...base.ids],invitation);
   }
 }
+add(11,'Think|thinking|thought', [398], 'Refer to thinking or a thought.');
+tips[398]='→ Bring your extended index finger to your forehead as shown.';
+const thoughts='Ask what someone is thinking about. Use a questioning expression with brows drawn together. The separate recordings do not show facial grammar across the whole question.';
+const thoughtForms=['what is on your mind','what is in your mind','whats on your mind','whats in your mind','what are you thinking about','what are you thinking of','what are you thinking','what is going through your mind'];
+group(11,['What’s on your mind today?',...thoughtForms.map(s=>s+' today'),...thoughtForms.map(s=>'today '+s)],[299,1712,398,1425],thoughts);
+group(11,['What’s on your mind?',...thoughtForms],[1712,398,1425],thoughts);
 const abc = 'Thumb rests beside a closed fist.|Four fingers upright together, thumb folded across the palm.|Curve all fingers and thumb into a C.|Index up, other fingertips gathered at the thumb.|Bend the fingertips toward the folded thumb.|Join index and thumb, three fingers extended.|Extend index and thumb sideways in parallel.|Extend index and middle fingers together sideways.|Extend only the little finger.|Trace a J with the little finger.|Spread index and middle fingers with the thumb between them.|Make a right angle with index and thumb.|Tuck the thumb beneath three fingers.|Tuck the thumb beneath two fingers.|Curve the fingers to touch the thumb.|Turn a K hand downward.|Point the index and thumb downward in parallel.|Cross the middle and index fingers.|Fold the thumb across the front of a fist.|Place the thumb between the index and middle fingers.|Extend index and middle fingers together.|Separate the raised index and middle fingers.|Spread index, middle and ring fingers.|Hook the index finger.|Extend the thumb and little finger.|Trace a Z with the index finger.';
 abc.split('|').forEach((tip, i) => tips[letters[i]] = tip);
 export function normalize(value: string) {

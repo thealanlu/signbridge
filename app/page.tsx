@@ -40,7 +40,7 @@ const empty: Profile = {
   saved: [],
   reviewed: []
 };
-const suggestions = ['Can we have food together?', 'What is your name?', 'Nice to meet you!', 'Thank you!', 'I am learning ASL.', 'Can you repeat that?'];
+const suggestions = ['What’s on your mind today?', 'Can we have food together?', 'What is your name?', 'Nice to meet you!', 'Thank you!', 'I am learning ASL.', 'Can you repeat that?'];
 const credit = 'https://aslsignbank.com/about/conditions/';
 function remember(name: string, value: unknown) {
   try {
@@ -301,10 +301,10 @@ export default function Home() {
   const relatedMeal=/^(?:are you|will you be|r u) (?:free|available) for (breakfast|lunch|dinner)$/i.exec(normalize(selection))?.[1];
   const report = 'SignBridge correction\nPhrase: ' + (entry?.title || '') + '\nRecordings: ' + entry?.ids.join(', ') + '\n' + note;
   const localSpell = spell(selection.trim());
-  const emptyResult = <div className="unavailable lookup"><BookMarked size={39} /><h2>{prompt ? 'Ready to sign' : selection.trim().includes(' ')? 'No full phrase match':'Word lookup'}</h2><p>{prompt ? 'Type an English word or phrase to begin.' : 'This wording is outside the practice library.'}</p>
+  const emptyResult = <div className="unavailable lookup">{prompt ? <><BookMarked size={39}/><h2>Ready to sign</h2><p>Enter an English word or sentence to begin.</p></> : <Dictionary key={revision} text={selection}/>}
  {cloud?.generate && !prompt && <Generation key={"ai"+revision} text={selection} generate={cloud.generate}/> }
  {relatedMeal && <div className="wordStudy"><h3>Asking someone to join you?</h3><p>This related phrase is an invitation. It does not ask about availability.</p><button className="outline" onClick={()=>{const q='Would you like to join me for '+relatedMeal+'?';load(match(q)!,q)}}>Would you like to join me for {relatedMeal}?</button></div>}
- {!prompt && <Dictionary key={revision} text={selection}/>}
+
  {!prompt && localSpell && <button className="outline" onClick={() => load(localSpell, 'Spell ' + localSpell.title)}>Fingerspell “{localSpell.title}”</button>}
  {cloud?.suggest && !prompt && selection.length<=500 && <><button disabled={busy} className="outline" onClick={async () => {
         const key = ++request.current;
@@ -363,8 +363,8 @@ export default function Home() {
                 }}><Share2 /></button></div></div>
  <div className="result">
  {parts.length>1 && <div className="nowReading" aria-live="polite"><strong>{position+1} / {parts.length}</strong><span>{selection}</span></div>}
- {entry && !review && (revision>0 || entry.ids.length>1) && <div className="modeLabel">{entry.spell?'Fingerspelling practice':entry.ids.length>1?'Sign-by-sign practice · Unreviewed':'Dictionary recording'}{!entry.spell && normalize(selection)!==normalize(entry.title) && <span> · {entry.title}</span>}</div>}
- <span className="sr-only" role="status">{entry ? 'Showing ' + entry.title : dirty || prompt ? '' : 'No reliable match'}</span>{review ? <Approved key={revision} review={review} onComplete={()=>showPart(position+1)}/> : entry ? <Player key={revision} entry={entry} compact preferences={playback.current} onComplete={()=>{if(position+1<parts.length)showPart(position+1)}} auto={revision > 0 && !prefs.motion && typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches} /> : dirty && input.trim() ? <div className="unavailable"><h2>Ready to translate</h2><p>Select Translate or press Enter.</p></div> : emptyResult}</div></section>
+ {entry && !review && (revision>0 || entry.ids.length>1) && <div className="modeLabel">{entry.spell?'Fingerspelling practice':entry.ids.length>1?'Practice sequence · Unreviewed':'Dictionary recording'}{!entry.spell && normalize(selection)!==normalize(entry.title) && <span> · {entry.title}</span>}</div>}
+ <span className="sr-only" role="status">{entry ? 'Showing ' + entry.title : dirty || prompt ? '' : 'Individual signs available for study when matched'}</span>{review ? <Approved key={revision} review={review} onComplete={()=>showPart(position+1)}/> : entry ? <Player key={revision} entry={entry} compact prefetch={parts[position+1]?.entry?.ids[0]} preferences={playback.current} onComplete={()=>{if(position+1<parts.length)showPart(position+1)}} auto={revision > 0 && !prefs.motion && typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches} /> : dirty && input.trim() ? <div className="unavailable"><h2>Ready to translate</h2><p>Select Translate or press Enter.</p></div> : emptyResult}</div></section>
  </div>
  {entry && <div className="infoRow"><button className="textbutton" onClick={() => setDialog('Sign breakdown')}><Info size={16} />{entry.ids.length > 1 ? 'Sign-by-sign practice' : 'Dictionary video'} · Sign breakdown</button>
  {entry.lesson && <a target="_blank" rel="noreferrer" href={'https://www.youtube.com/watch?v=' + entry.lesson + 's'}>Full phrase lesson <ExternalLink size={14} /></a>}

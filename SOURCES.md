@@ -149,6 +149,7 @@ Hochgesang, J. A., Crasborn, O., & Lillo-Martin, D. (2017–2026). [ASL Signbank
 | [WHO-1430.mp4](https://aslsignbank.com/dictionary/gloss/1430.html) | 58 | 23.976 | 3ec3acb282dacda9077b16b350db454f9ee389b5d4bb6fd1b3b5cf00e4984d01 |
 | [WHY-1431.mp4](https://aslsignbank.com/dictionary/gloss/1431.html) | 51 | 23.976 | ff132752d7062a45b2574ad390a8abd42a48d58db263e13a7c84bad4988373e6 |
 | [WRITE-1467.mp4](https://aslsignbank.com/dictionary/gloss/1467.html) | 58 | 23.976 | e6c17165e74ceda7652ec5a96e8bd6719f3016f778b22003035ea284cd006c2d |
+| [THINK-398.mp4](https://aslsignbank.com/dictionary/gloss/398.html) | 61 | 23.976 | 1bd0812571d2957e66751e869a94bb479d44d5d63b65c84acbff41efb11cb535 |
 
 ## Online dictionary
 

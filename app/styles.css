@@ -137,3 +137,44 @@ html:not([style*="100%"])[style] .tile i{max-width:105px}
 .wordList{max-height:114px;padding:4px;overflow:auto}
 .remoteClip{width:100%;max-height:360px;border-radius:12px;background:#135250;margin-bottom:10px}
 @media(max-width:760px){.sentences{max-height:120px}.sentenceQueue{padding:10px 0}.sentenceQueue h3{font-size:1rem}.english textarea.longInput{min-height:112px}.inputActions{gap:7px;flex-wrap:wrap}.inputActions span{font-size:.76rem}.inputActions .primary{min-width:unset;padding-inline:12px}.wordStudy{padding:10px}.sentences button{padding:7px;font-size:.88rem}}
+
+/* Keep the demonstration and one set of controls in the same place for
+   both a phrase and a collection of vocabulary recordings. */
+.lookup:has(.practice){padding:0 0 14px;align-items:stretch;justify-content:flex-start;text-align:left}
+.lookup .practice{width:100%;min-width:0;text-align:left}
+.practiceTitle{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:1rem}
+.practiceTitle span{color:var(--blue);font-size:.86rem;font-weight:600}
+.lookup .practiceNote,.omitted{font-size:.86rem;max-width:100%;line-height:1.45;margin:4px 0 12px;color:var(--sub);overflow-wrap:anywhere}
+.omitted{padding:9px 12px;background:var(--light);border-radius:10px}
+.lookup .noSigns{padding:20px 0;text-align:center}
+.sequenceStart{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px 12px;background:var(--light);border:1px solid var(--line);border-radius:14px;text-align:center;min-height:clamp(190px,20vw,280px)}
+.sequencePreview{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-height:138px;overflow:auto}
+.sequencePreview span{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:.83rem;font-weight:620;overflow-wrap:anywhere}
+.sequenceStart small{font-size:.82rem}
+.meaningPicker{border-block:1px solid var(--line);margin:12px 0 0;font-size:.9rem}
+.meaningPicker summary{padding:12px 0;color:var(--blue);font-weight:600}
+.meaningPicker label{display:flex;gap:12px;align-items:center;padding-bottom:10px;overflow-wrap:anywhere}
+.meaningPicker select{width:70%;margin:0 0 0 auto;min-width:0;text-overflow:ellipsis}
+.clipSource{font-size:.82rem;font-weight:550;display:inline-flex;align-items:center;gap:6px}
+.film video{pointer-events:none}
+.film .hit{display:grid;place-items:center}
+.hit .playCue{display:inline-flex;align-items:center;gap:8px;background:#091832d9;border:1px solid #ffffff8c;color:white;padding:10px 18px;border-radius:50px;font-weight:630;font-size:.93rem;box-shadow:0 2px 10px #0002}
+.film>.loadHint{left:50%!important;top:50%!important;transform:translate(-50%,-50%);width:max-content!important;height:auto!important;padding:7px 12px;border-radius:10px;background:#071a32d9;color:#fff;pointer-events:none;font-size:.87rem;animation:waitHint .28s step-end}
+@keyframes waitHint{from{opacity:0}to{opacity:1}}
+.film .error{background:#08162be8;font-size:.88rem;width:100%;text-align:center}
+.film .error button,.film .error a{color:white;text-decoration:underline}
+.gloss .signStrip{position:relative;display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding:4px;scrollbar-width:thin;gap:7px}
+.signStrip button{flex:none;white-space:nowrap}
+.signStrip button[aria-current=true]{background:var(--button);color:white;border-color:var(--button)}
+.gloss:has(.signStrip){gap:5px 12px}
+.gloss .switch{flex:none}
+.gloss .signStrip button{padding:7px 11px}
+.gloss .signStrip button+button{position:relative}
+.modeLabel{overflow-wrap:anywhere}
+@media(max-width:550px){
+  .gloss .signStrip button{font-size:.78rem;padding:7px 9px}
+  .lookup .practiceNote,.modeLabel,.omitted{font-size:.81rem}
+  .gloss .signStrip{gap:5px}
+  .sequenceStart{min-height:175px;padding:18px 10px}
+  .meaningPicker select{font-size:1rem}
+}
