@@ -1,0 +1,230 @@
+import metadata from './media.json';
+export const media: Record<number, {
+  file: string;
+  seconds: number;
+  fps: number;
+  count: number;
+}> = metadata;
+export const categories = ['Greetings & Introductions', 'Family & Relationships', 'Food & Dining', 'Travel & Transportation', 'Shopping', 'School & Education', 'Healthcare & Hospitals', 'Emergencies', 'Feelings & Emotions', 'Church & Faith', 'Numbers, Dates & Time', 'Everyday Conversations'];
+export const letters = [493, 1674, 1673, 494, 1672, 1671, 1670, 1669, 495, 1668, 1667, 1666, 1665, 1664, 1663, 1662, 1661, 1660, 1659, 1658, 1657, 1656, 1655, 1654, 1653, 1652];
+export const labels: Record<number, string> = {
+  1712: 'YOU',
+  1751: 'I',
+  919: 'YOUR',
+  2154: 'MY',
+  488: 'HUNGRY',
+  1325: "WHAT’S-UP",
+  833: 'EXCUSE-ME'
+};
+export function gloss(id: number) {
+  return labels[id] || media[id].file.replace(/-\d+.mp4$/, '').replace('LETTER-', '');
+}
+export const alternatives: Record<number, number> = {
+  1590: 509,
+  764: 452,
+  344: 573,
+  103: 104,
+  169: 1688,
+  455: 3822,
+  482: 425
+};
+export type Entry = {
+  title: string;
+  ids: number[];
+  cat: number;
+  usage: string;
+  aliases: string[];
+  lesson?: string;
+  spell?: boolean;
+};
+export const catalog: Entry[] = [];
+export const tips: Record<number, string> = {};
+function add(cat: number, titles: string, ids: number[], usage: string, lesson?: number | string) {
+  const [title, ...aliases] = titles.split('|');
+  catalog.push({
+    title,
+    aliases,
+    cat,
+    ids,
+    usage,
+    lesson: typeof lesson === 'number' ? 'rVS2i71xWfU&t=' + lesson : lesson
+  });
+}
+const greet = 'A casual check-in. Look at the other person and raise your brows slightly. For a serious question about how someone feels, lower your brows.';
+add(0, 'Hello, how are you?|hi how are you|hey how are you|hello how are you doing|hi how are you doing|hey how is it going', [482, 487, 1712], greet, 'jmskDeBVpn0&t=577');
+add(0, 'How are you?|how are you doing|how is it going|how are things|how r u', [487, 1712], greet, 'nJx-XsxeajQ&t=121');
+add(0, 'What is your name?|whats your name|your name', [919, 511, 1425], 'Ask at an introduction. Lower your brows and lean slightly forward for the question.', 29);
+add(0, 'Nice to meet you!|pleased to meet you|it is nice to meet you', [198, 1620, 1712], 'Use when introduced. The two upright fingers represent people meeting. Finish by indicating the person you just met.', 41);
+add(0, 'Good morning!|morning greeting', [472, 190], 'Greet someone early in the day with a friendly expression.');
+add(0, 'See you later!|see you later|catch you later|see ya', [538, 169], 'A casual farewell. Direct the SEE sign toward the person you are addressing.', 327);
+add(0, 'Thank you, goodbye!|thanks bye|thank you bye', [1198, 425], 'Use to end a conversation politely.', 'jmskDeBVpn0&t=724');
+add(0, 'I am Deaf.|im deaf', [1751, 103], 'A way to introduce yourself as Deaf. Use the identity term the person prefers.');
+add(1, 'My family', [2154, 1379], 'Use when introducing your family or pointing to a photo.');
+add(1, 'My friend', [2154, 462], 'Use when introducing a friend.');
+add(2, 'I need water.|i need some water', [1751, 194, 1414], 'State a need for water. NEED and WANT express different intentions.', 249);
+add(2, 'Water, please.|some water please', [1414, 527], 'A brief request when ordering a drink.');
+add(2, 'Coffee, please.|a coffee please', [2035, 527], 'Ask for coffee when ordering.');
+add(2, 'Tea, please.|a tea please', [1177, 527], 'Ask for tea when ordering.');
+add(2, 'I am hungry.|im hungry|i feel hungry', [1751, 488], 'Describe hunger in a food context.');
+add(2, 'I am thirsty.|im thirsty|i feel thirsty', [1751, 293], 'Tell someone you would like something to drink.');
+add(3, 'Where is the bathroom?|where is the restroom|where is the toilet|wheres the bathroom|where is the washroom|bathroom where', [32, 1427], 'Name the place first. Furrow your brows as you ask WHERE.');
+add(3, 'Where is my car?|wheres my car', [2154, 428, 1427], 'Ask about your parked car. Lower your brows on WHERE.');
+add(4, 'How much is it?|how much does it cost|how much is this|how much|price|cost', [931], 'Ask about price with a questioning expression. Use this for a cost, not a count of items.');
+add(5, 'Where is my book?|wheres my book', [2154, 418, 1427], 'Ask about a missing book. Lower your eyebrows during WHERE.', 'nJx-XsxeajQ&t=452');
+add(5, 'I am learning ASL.|im learning asl|i am learning american sign language|i am learning sign language', [1751, 170, 493, 1659, 1666], 'Introduce yourself as a learner. The final three letters spell the abbreviation ASL.');
+add(5, 'Do you understand?|you understand', [1712, 311], 'Raise your eyebrows and lean forward slightly to ask a yes or no question.', 128);
+add(6, 'I need an interpreter.|i need a sign language interpreter', [1751, 194, 1722], 'Request communication support. Ask for a qualified interpreter for healthcare decisions.');
+add(6, 'I need a doctor.', [1751, 194, 344], 'Practice requesting a physician. Seek professional help directly for urgent concerns.');
+add(6, 'I am sick.|im sick|i feel sick', [1751, 255], 'Describe feeling unwell in general.');
+add(7, 'Please stop.|stop please', [527, 544], 'Make a firm request to stop. Match the urgency with your expression.');
+add(7, 'I need help.|i need assistance', [1751, 194, 483], 'State a need for help. The direction of HELP can convey who helps whom.');
+add(8, 'I am happy.|im happy|i feel happy', [1751, 476], 'Pair the sign with an expression of happiness.');
+add(8, 'I am tired.|im tired|i feel tired', [1751, 297], 'Let your shoulders and expression convey tiredness.');
+add(8, 'I am sad.|im sad|i feel sad', [1751, 245], 'Let your face reflect the feeling.');
+add(8, 'I am fine.|im fine|i am okay|im ok|im okay|i am good', [1751, 455], 'Reply to a casual check-in.', 'nJx-XsxeajQ&t=130');
+add(9, 'Where is the church?|wheres the church', [2296, 1427], 'Ask for directions. Furrow your brows on WHERE.');
+add(10, 'What time is it?|what is the time|whats the time', [1233, 1425], 'Ask for the current time, with lowered brows.', 'nJx-XsxeajQ&t=301');
+add(11, 'Yes, please.|yeah please', [1472, 527], 'Accept an offer politely.', 287);
+add(11, 'No, thank you.|no thanks|nah thanks', [512, 1198], 'Decline an offer politely.', 297);
+add(11, 'Can you sign that again?|can you repeat that|please repeat|please sign again|please sign that again|again please', [527, 256, 400], 'Ask the person to repeat what they signed.', 118);
+add(11, 'Please wait.|wait please', [527, 1405], 'Ask someone to pause for a moment.');
+add(11, 'Do you want water?|would you like water|would you like some water', [1712, 1409, 1414], 'Offer water with raised brows and a slight forward lean.');
+add(11, 'I understand.', [1751, 311], 'Acknowledge that you understand, with a nod.');
+const groups = [[482, 425, 1198, 1325, 198, 1620, 511, 103, 1773, 487], [156, 1379, 1590, 764, 462], [1414, 2035, 1177, 2906, 969, 399, 488, 293], [32, 60, 401, 428, 368, 1427], [424, 2399, 630], [247, 170, 418, 792, 256, 311, 1722], [344, 1759, 343, 489, 255], [483, 544, 3525, 457, 346], [476, 245, 297, 1344, 15, 455, 1860], [2296, 1871, 2116], [1233, 190, 299, 301, 327, 519, 1336, 1216, 461, 459, 603, 641, 635, 1570, 612], [527, 566, 1472, 512, 833, 400, 1405, 261, 472, 1409, 194, 538, 169, 1450, 1425, 1712, 1751, 2154, 919]];
+const data = `482 Hello!|hi|hey|hello there|hey there|hi there;Open with a greeting.;↗ Bring a flat hand near your temple, then move it forward and away in a small salute.
+425 Goodbye!|bye|bye bye;A wave can be a greeting or a farewell.;↔ Face your palm outward and move the fingers as in the recording.
+1198 Thank you!|thanks|thank you very much|thanks a lot|thanks so much|thank you so much|thx;Express appreciation.;↗ Bring the fingertips of your flat hand to your chin, then extend the hand toward the other person.
+1325 What’s up?|sup|whats new|wassup;An informal check-in with someone you know.;↑ Bring both bent middle fingers up from your chest with a questioning face.
+198 Nice;Describe something pleasant.;→ Slide one flat hand across the other palm.
+1620 Meet;Show two people coming together.;→ Bring both raised index fingers toward each other.
+511 Name;Use to identify a person or ask what they are called.;↓ Tap one pair of extended index and middle fingers across the other pair.
+103 Deaf;Refer to a Deaf person or identity.;↓ Move an index finger from near the ear toward the mouth.
+104 Deaf;Another recorded form.;→ Watch how the signer forms the two letters D and F.
+1773 Hearing;Refer to a hearing person.;↻ Circle your index finger in front of your mouth.
+487 How;Ask about manner or well-being.;↻ Touch the knuckles of two curved hands and roll them forward, opening the palms upward.
+156 I love you!|ily|love you;An affectionate expression.;↑ Raise your thumb, index and little finger, with the middle and ring fingers folded and palm facing out.
+1379 Family;Refer to relatives or family.;↻ Start with two F hands together and trace a circle until the little fingers meet.
+1590 Mother|mom|mum|mama;Refer to a mother.;→ Touch the thumb of a spread hand to your chin.
+509 Mother;Another recorded form.;↔ Watch the fingers move while the thumb is near the chin.
+764 Father|dad|daddy|papa;Refer to a father.;→ Touch the thumb of a spread hand to your forehead.
+452 Father;Another recorded form.;↔ Notice the finger movement near the forehead.
+462 Friend|friends;Describe a friendship.;↕ Hook the two index fingers together, then switch their positions.
+1414 Water;Ask for or identify water.;→ Form a W with three fingers and tap the index side near your chin.
+2035 Coffee;Order or offer coffee.;↻ Circle one fist above the other like a hand grinder.
+1177 Tea;Order or offer tea.;↻ Move a pinched hand inside the other curved hand as if steeping tea.
+2906 Milk;Refer to milk.;↕ Squeeze both hands into fists and release.
+969 Restaurant;Identify a place to eat.;↔ Touch an R hand near each corner of your mouth.
+399 Eat|food;Refer to eating.;→ Gather your fingertips and bring them toward your mouth.
+488 Hungry|hunger;Describe the feeling of hunger.;↓ Draw a curved hand down the front of your torso.
+293 Thirsty|thirst;Describe thirst.;↓ Trace a short line down your throat with your index finger.
+32 Bathroom|restroom|toilet|washroom;Ask about a restroom.;↔ Make a T with the thumb between the first two fingers and shake gently.
+60 Bus;Refer to public transit.;→ Watch the fingers change between B, U and S.
+401 Airplane|plane|flight;Refer to air travel.;↗ Extend the thumb and last two fingers and move forward like a plane.
+428 Car|drive;Refer to a car or driving.;↻ Turn two fists as if holding a steering wheel.
+368 Train;Refer to rail transportation.;↔ Slide two extended fingers across the other pair like tracks.
+1427 Where;Ask about location.;↔ Hold your index finger upright and move it side to side with brows lowered.
+424 Buy|purchase|shopping;Talk about buying an item.;→ Move gathered fingers off the opposite upturned palm and forward.
+2399 Expensive|pricey;Describe a high price.;↓ Touch gathered fingertips to the other palm and open the hand as it moves away.
+630 Cheap|inexpensive;Describe a low price.;↓ Brush a bent hand down the edge of the other upright hand.
+931 Price;Ask about cost.;↑ Watch the change in finger position and the questioning face.
+247 School|campus;Talk about school.;↓ Clap your flat dominant hand onto the other upturned palm.
+170 Learn;Refer to gaining knowledge.;↑ Gather your fingertips from the other palm and bring them to your forehead.
+418 Book|textbook;Refer to a book.;↔ Start with palms together and open them like a book with the little fingers touching.
+792 Teacher|educator;Identify an educator.;→ Move both hands forward from near your forehead, then lower parallel open hands.
+256 Sign|sign language|signing;Refer to signed communication.;↻ Circle both extended index fingers around one another.
+311 Understand;Indicate comprehension.;↑ Flick your index finger up from a closed hand near your temple.
+1722 Interpreter;Identify someone interpreting between languages.;↻ Watch the hands rotate, then move straight down in parallel.
+344 Doctor|physician;Identify a physician.;↓ Tap bent fingertips at your other wrist as if checking a pulse.
+573 Doctor;An initialized form.;↓ Tap a D hand against your other wrist.
+1759 Hospital|clinic;Refer to a healthcare facility.;↓ Trace a cross on the upper arm using two extended fingers.
+343 Nurse;Identify a nurse.;↓ Place two extended fingers on the opposite wrist.
+489 Pain|hurt|ache;Describe pain. Location can convey where it hurts.;→ Bring two extended index fingers toward each other.
+255 Sick|ill|unwell;Describe illness.;→ Bring bent middle fingers toward the forehead and stomach.
+483 Help!|help|assistance;Request or discuss help. Direction depends on the people involved.;↑ Set a fist with thumb up on an open palm and lift both hands.
+544 Stop!;Ask someone to halt.;↓ Bring the little-finger edge of one flat hand down onto the other open palm.
+3525 Emergency;Identify an urgent situation.;↔ Watch both E hands shake at shoulder height.
+457 Fire!|fire;Identify flames.;↑ Alternate the hands upward while wiggling the fingers.
+346 Police|police officer;Identify a police officer.;→ Place a C hand near the opposite upper chest like a badge.
+476 Happy|glad;Express happiness.;↑ Brush the upper chest upward with relaxed open hands.
+245 Sad|unhappy;Express sadness.;↓ Lower open hands in front of your face with a sad expression.
+297 Tired|exhausted;Express fatigue.;↓ Let bent hands drop near your chest as your shoulders sink.
+1344 Excited|thrilled;Express enthusiasm.;↑ Alternate the middle fingers brushing up the chest.
+15 Angry|mad;Express anger.;↑ Lift curved hands outward with a tense expression.
+455 Fine|okay|ok|no problem;Respond that things are all right.;→ Tap the thumb of a spread hand against your chest.
+3822 Fine;A different recorded form for all right.;→ Watch the spread hand move forward from the chest.
+1860 Great!|awesome|amazing|wonderful;Show enthusiasm.;→ Move two open hands forward with a positive expression.
+2296 Church;Identify a church or place of worship.;↓ Tap a C hand on the back of the other fist.
+1871 God;Refer to God in a religious context.;↓ Bring a flat hand down in front of your face from above.
+2116 Bless you!|bless|blessing;Express a blessing.;↘ Watch both hands open and move forward.
+1233 Time|clock;Refer to time.;↓ Tap your wrist where a watch would sit.
+190 Morning;Refer to the early part of the day.;↑ Lift a palm-up forearm like the rising sun with the opposite hand near the elbow.
+299 Today;Refer to the current day.;↓ Lower both Y hands together.
+301 Tomorrow;Refer to the next day.;↗ Bring the thumb forward in a short arc from near your cheek.
+327 Yesterday;Refer to the previous day.;↖ Move the thumb back along the cheek.
+527 Please;Make a polite request.;↻ Rub a flat hand in a circle on your upper chest.
+566 Sorry|i am sorry|im sorry|my bad;Apologize.;↻ Circle a closed fist on your chest.
+1472 Yes!|yeah|yep|sure;Respond affirmatively.;↕ Nod a closed fist up and down at the wrist.
+512 No|nope|nah;Decline or negate.;↓ Close the index and middle fingers against the thumb.
+833 Excuse me|pardon me;Politely get attention.;→ Brush the fingers of one hand across the other palm.
+400 Again|repeat;Ask for repetition.;↓ Bring curved fingers down into the other palm.
+1405 Wait|hold on;Ask someone to pause.;↔ Wiggle the fingers of two open hands facing up.
+261 Slow|slowly;Refer to a slower pace.;↓ Draw one hand slowly along the back of the opposite hand.
+472 Good|well;Express approval.;↘ Move a flat hand from your chin outward and down.
+1409 Want;Express desire.;← Draw both palms toward you while curving the fingers.
+194 Need;State necessity.;↓ Bend the index finger and lower the hand at the wrist.
+538 See;Refer to vision.;→ Move a V hand forward from near your eye.
+169 Later;Refer to a future time.;↻ Watch the L hand turn forward.
+1688 Later;Another recorded form.;→ Follow the change in handshape and direction in the clip.
+1450 Work|job;Talk about employment or work.;↓ Tap one fist on the back of the opposite wrist.
+1425 What;Ask an open question.;↔ Move open palms slightly side to side with lowered brows.
+1712 You;Indicate the person being addressed.;→ Point your index finger toward the person you mean.
+1751 I|me;Refer to yourself.;← Point to your chest with your index finger.
+2154 My|mine;Express possession.;← Place your flat palm against your chest.
+919 Your|yours;Indicate possession by the person addressed.;→ Direct an open palm toward the person you mean.`;
+const info: Record<number, string[]> = {};
+for (const line of data.split('\n')) {
+  const [id, ...rest] = line.split(' ');
+  info[+id] = rest.join(' ').split(';');
+  tips[+id] = info[+id][2];
+}
+const digits = [519, 1336, 1216, 461, 459, 603, 641, 635, 1570, 612];
+digits.forEach((id, i) => {
+  tips[id] = ['Raise the index finger.', 'Raise the index and middle fingers.', 'Extend the thumb, index and middle fingers.', 'Extend all fingers except the thumb.', 'Spread all five digits.', 'Touch the thumb and little finger.', 'Touch the thumb and ring finger.', 'Touch the thumb and middle finger.', 'Touch the thumb and index finger.', 'Shake a fist with the thumb raised.'][i];
+  info[id] = [gloss(id)[0] + gloss(id).slice(1).toLowerCase() + '|' + (i + 1), 'Count ' + (i + 1) + '. Palm orientation varies by use.'];
+});
+groups.forEach((group, cat) => group.forEach(id => {
+  const [title, usage] = info[id];
+  add(cat, title, [id], usage, id === 1325 ? 51 : undefined);
+}));
+const abc = 'Thumb rests beside a closed fist.|Four fingers upright together, thumb folded across the palm.|Curve all fingers and thumb into a C.|Index up, other fingertips gathered at the thumb.|Bend the fingertips toward the folded thumb.|Join index and thumb, three fingers extended.|Extend index and thumb sideways in parallel.|Extend index and middle fingers together sideways.|Extend only the little finger.|Trace a J with the little finger.|Spread index and middle fingers with the thumb between them.|Make a right angle with index and thumb.|Tuck the thumb beneath three fingers.|Tuck the thumb beneath two fingers.|Curve the fingers to touch the thumb.|Turn a K hand downward.|Point the index and thumb downward in parallel.|Cross the middle and index fingers.|Fold the thumb across the front of a fist.|Place the thumb between the index and middle fingers.|Extend index and middle fingers together.|Separate the raised index and middle fingers.|Spread index, middle and ring fingers.|Hook the index finger.|Extend the thumb and little finger.|Trace a Z with the index finger.';
+abc.split('|').forEach((tip, i) => tips[letters[i]] = tip);
+export function normalize(value: string) {
+  return value.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9\s!?.,-]/g, x => ' ' + x + ' ').replace(/[!?.,-]/g, ' ').trim().replace(/\s+/g, ' ').replace(/\b(im|i m)\b/g, 'i am').replace(/\bwhats\b/g, 'what is').replace(/\bwheres\b/g, 'where is');
+}
+const lookup = new Map<string, Entry>();
+catalog.forEach(e => [e.title, ...e.aliases].forEach(a => lookup.set(normalize(a), e)));
+export function spell(word: string): Entry | null {
+  if (!/^[a-z]{1,24}$/i.test(word)) return null;
+  return {
+    title: word.toUpperCase(),
+    cat: 5,
+    ids: [...word.toUpperCase()].map(c => letters[c.charCodeAt(0) - 65]),
+    usage: 'Letter practice with separate recordings. Fluent fingerspelling uses connected motion and distinct cues for repeated letters.',
+    aliases: [],
+    spell: true
+  };
+}
+export function match(value: string): Entry | null {
+  const direct = lookup.get(normalize(value));
+  if (direct) return direct;
+  const name = value.trim().match(/^my name is ([a-z]{1,24})[.!]?$/i);
+  if (name) return {
+    ...spell(name[1])!,
+    title: 'My name is ' + name[1],
+    ids: [2154, 511, ...spell(name[1])!.ids],
+    usage: 'Introduce yourself with MY NAME and fingerspell your name. These are individual letter examples.'
+  };
+  const fs = value.trim().match(/^(?:spell|fingerspell) ([a-z]{1,24})[.!]?$/i);
+  if (fs) return spell(fs[1]);
+  return null;
+}
