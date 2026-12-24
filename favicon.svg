@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>SignBridge</title>
+  <rect width="64" height="64" rx="14" fill="#fff"/>
+  <path transform="translate(4 16) scale(.875)" fill="none" stroke="#1358ed" stroke-width="7"
+        d="M4 28C10 6 34 3 44 28M21 28C30 4 54 5 60 28"/>
+</svg>
