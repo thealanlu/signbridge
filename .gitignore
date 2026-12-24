@@ -1,9 +1,0 @@
-node_modules
-*.tsbuildinfo
-.next
-.env*
-out
-SignBridge.html
-.DS_Store
-.openai/
-next-env.d.ts
