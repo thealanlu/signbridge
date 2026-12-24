@@ -11,6 +11,7 @@ for (const {
 } of Object.values(meta)) assert.ok(files.get(file)?.equals(readFileSync('public/clips/' + file)), file);
 const js = scripts.at(-1)[2];
 new Script(js);
+assert.ok(markup.includes('data:image/svg+xml;base64,' + readFileSync('public/favicon.svg').toString('base64')));
 assert.ok(js.includes('data:image/jpeg;base64,'));
 assert.ok(markup.includes('data:image/webp;base64,'));
 assert.ok(!js.includes('process.env.NEXT_PUBLIC'));

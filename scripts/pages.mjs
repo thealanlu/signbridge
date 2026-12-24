@@ -12,7 +12,7 @@ copyFileSync('SOURCES.md','out/SOURCES.md')
 copyFileSync('NOTICE','out/NOTICE')
 copyFileSync('LICENSE','out/LICENSE')
 const html=readFileSync('out/index.html','utf8')
-for(const name of ['/_next/static/', '/hello.jpg', '/topics.webp', '/clips/HELLO-482.mp4']){
+for(const name of ['/_next/static/', '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png', '/hello.jpg', '/topics.webp', '/clips/HELLO-482.mp4']){
   assert.ok(html.includes(basePath + name), 'Missing base path for '+name)
 }
 for (const [,p] of html.matchAll(/(?:src|href)="(\/[^"]+)"/g)) {
