@@ -2,7 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import { catalog, letters, spell, Entry, gloss, tips } from './catalog';
 import { Player } from './player';
 import { Camera, ChevronRight } from 'lucide-react';
-const vocab = catalog.filter(e => e.ids.length === 1);
+import { cslVocabulary,cslBase } from './csl';
+const aslVocabulary = catalog.filter(e => e.ids.length === 1);
 function CameraPractice() {
   const [live, setLive] = useState(false),
     [msg, setMsg] = useState(''),
@@ -60,15 +61,17 @@ function CameraPractice() {
  <p>{msg}</p><small>Mirrored preview with local lighting feedback only. No recording or sign grading.</small></div>;
 }
 export function Learn({
-  reviewed,
+  csl=false, reviewed,
   mark,
   open
 }: {
-  reviewed: number[];
+  csl?:boolean; reviewed: number[];
   mark: (n: number) => void;
   open: (e: Entry) => void;
 }) {
-  const [mode, setMode] = useState(0),
+  const vocab=csl?cslVocabulary:aslVocabulary;
+  const progress=reviewed.filter(n=>csl?vocab.some(e=>e.ids[0]===n):n<cslBase).length;
+  const [mode, setMode] = useState(csl?1:0),
     [word, setWord] = useState(''),
     [seq, setSeq] = useState(spell('A')!),
     [index, setIndex] = useState(0),
@@ -79,14 +82,21 @@ export function Learn({
   const date = new Date(),
     day = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
   const e = mode === 0 ? seq : vocab[(mode === 1 ? day : mode === 3 ? index * 17 + offset : index) % vocab.length];
-  const choices = [e, ...[7, 19, 34].map(n => vocab[(vocab.indexOf(e) + n) % vocab.length])].sort((a, b) => a.title.localeCompare(b.title));
+  const choices = [e];
+  const start=vocab.indexOf(e);
+  // A variant can share a label with the answer. Never show a duplicate choice.
+  for(let n=0;choices.length<4 && n<vocab.length;n++){
+    const option=vocab[(start+7+n*12+Math.floor(n/3))%vocab.length];
+    if(!choices.some(item=>item.title===option.title || (csl && item.zh===option.zh)))choices.push(option);
+  }
+  choices.sort((a,b)=>a.title.localeCompare(b.title));
   const blind = (mode === 2 || mode === 3) && !reveal;
   function reset() {
     setReveal(false);
     setGuess('');
   }
-  return <section><h1>Learn ASL</h1>
- <div className="tabs">{['Alphabet & fingerspelling', 'Daily challenge', 'Flashcards', 'Recognition quiz', 'Practice'].map((m, i) => <button key={m} aria-pressed={mode === i} onClick={() => {
+  return <section><h1>Learn {csl?'CSL':'ASL'}</h1>
+ <div className="tabs">{['Alphabet & fingerspelling', 'Daily challenge', 'Flashcards', 'Recognition quiz', 'Practice'].map((m, i) => csl && i===0 ? null : <button key={m} aria-pressed={mode === i} onClick={() => {
         setMode(i);
         setIndex(0);
         setOffset(Math.floor(Math.random() * vocab.length));
@@ -113,9 +123,9 @@ export function Learn({
                 const right = c === e;
                 setScore([score[0] + Number(right), score[1] + 1]);
                 if (right) mark(e.ids[0]);
-              }}>{c.title}</button>)}</div>{reveal && <b role="status">{guess === e.title ? 'Correct!' : 'The answer is ' + e.title}</b>}</>}
+              }}>{c.title}{csl?' · '+c.zh:''}</button>)}</div>{reveal && <b role="status">{guess === e.title ? 'Correct!' : 'The answer is ' + e.title}</b>}</>}
  {mode === 2 && blind && <button className="primary" onClick={() => setReveal(true)}>Reveal answer</button>}
- {!blind && <><p>{tips[e.ids[0]]}</p><button className="link" onClick={() => open(e)}>Open in translator <ChevronRight size={16} /></button></>}
+ {!blind && <><p>{csl?e.zh:tips[e.ids[0]]}</p><button className="link" onClick={() => open(e)}>Open in translator <ChevronRight size={16} /></button></>}
  {mode === 4 && <CameraPractice />}
  <div className="row wrap">{mode !== 3 && !blind && <button className="outline" onClick={() => mark(e.ids[0])}>{reviewed.includes(e.ids[0]) ? 'Practiced ✓' : 'Mark as practiced'}</button>}
  {mode !== 1 && (mode === 4 || reveal) && <button className="primary" onClick={() => {
@@ -123,6 +133,6 @@ export function Learn({
               reset();
             }}>Next sign <ChevronRight size={18} /></button>}</div></>}
  </div><div className="pad"><Player key={mode + '-' + index + '-' + e.title} entry={e} blind={blind} compact={mode !== 0} /></div></div>
- <div className="progress"><h3>Practice progress</h3><p>{reviewed.length} of {vocab.length} vocabulary signs practiced</p><progress max={vocab.length} value={reviewed.length} /></div>
+ <div className="progress"><h3>Practice progress</h3><p>{progress} of {vocab.length} vocabulary signs practiced</p><progress max={vocab.length} value={progress} /></div>
  </section>;
 }

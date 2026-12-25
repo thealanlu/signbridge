@@ -154,3 +154,13 @@ Hochgesang, J. A., Crasborn, O., & Lillo-Martin, D. (2017–2026). [ASL Signbank
 ## Online dictionary
 
 The searchable index in public/signbank.json adapts the public [ASL Signbank index](https://aslsignbank.com/signs/show_all/) under CC BY-NC-SA 4.0, with ID, label, English keywords and public recording path. The dictionary opens the original sources by ID. Online videos remain on the source host. A keyword can have multiple senses and an annotation label is not a translation.
+
+## Chinese Sign Language
+
+Siyuan Jing (2024). [NationalCSL-DP, version 3](https://doi.org/10.6084/m9.figshare.27261843.v3). Figshare. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Version-specific DataCite rights metadata](https://api.datacite.org/dois/10.6084/m9.figshare.27261843.v3). [Dataset methods, participant consent, verification and numbering](https://doi.org/10.1038/s41597-025-04986-x).
+
+Only the publicly deposited frames and glosses are used. No restricted full-resolution research videos are redistributed. Each file in `public/csl/` uses the four-digit source ID as its filename. For example, `1325.mp4` uses `Participant_02/front/1325/*.jpg` in original frame order. The zero-based array index in `app/csl-data.json` is the same ID. Each row has the Chinese gloss, English gloss and front-view frame count.
+
+The original 256 × 256 front-view JPEG frames are encoded in H.264 with no audio, interpolation or generated movements. Playback uses a study rate of 5 sampled frames per second. It approximates the timing of the sampled material. There is no frame-accurate timing metadata in individual JPEGs. This is lower temporal resolution than full-motion video. The interface adds bilingual search, short labels, aliases and unreviewed practice combinations. Source numbers distinguish meanings and forms. A native CSL review is still needed for the search aliases, contextual meanings and all combinations.
+
+To rebuild, download [Pics/Participant_02.zip](https://ndownloader.figshare.com/files/53410649) and [gloss.csv](https://ndownloader.figshare.com/files/53281958) from that version. With Python 3 and FFmpeg including libx264 installed, run `python3 scripts/import-csl.py Participant_02.zip gloss.csv` from the repository root. The importer checks both original checksums. Then run `npm run build:pages` to validate sample counts for every file.

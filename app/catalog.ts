@@ -34,6 +34,8 @@ export type Entry = {
   cat: number;
   usage: string;
   aliases: string[];
+  zh?: string;
+  gap?: string;
   lesson?: string;
   spell?: boolean;
 };

@@ -1,3 +1,4 @@
+import { cslMedia,cslSource,cslWord } from './csl';
 import { bufferWindow, makeTrack, type OnlineClip } from './sequence';
 import { useLayoutEffect, useMemo, useEffect, useRef, useState } from 'react';
 import { Play, Pause, RotateCcw, StepBack, StepForward, Repeat, FlipHorizontal2, Maximize, Minimize, ChevronDown, ExternalLink, ArrowRight } from 'lucide-react';
@@ -12,6 +13,11 @@ declare global {
   }
 }
 const src = (file: string) => typeof window !== 'undefined' && window.sbMedia ? window.sbMedia(file) : (process.env.NEXT_PUBLIC_MEDIA_ROOT || (process.env.NEXT_PUBLIC_BASE_PATH || '') + '/clips') + '/' + file;
+function fileUrl(id:number,online?:Record<number,OnlineClip>){
+  const csl=cslMedia(id);
+  if(csl)return (typeof window!=='undefined' && window.sbMedia?'https://thealanlu.github.io/signbridge':process.env.NEXT_PUBLIC_BASE_PATH||'')+'/csl/'+csl.file;
+  return media[id]?src(media[id].file):online![id].url;
+}
 const clock = (t: number) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
 export function Player({
   entry,
@@ -49,7 +55,7 @@ export function Player({
   const [durations,setDurations]=useState<Record<number,number>>({});
   const ids=entry.ids.map(i=>alt && alternatives[i] || i), id=ids[at];
   const {items,total,complete}=useMemo(()=>makeTrack(entry.ids.map(i=>alt && alternatives[i] || i),online,durations,!model),[entry.ids,alt,online,durations,model]);
-  const clip=items[at];
+  const clip=items[at], csl=!!cslMedia(id);
   const pending=useRef({t:0,play:auto}), serial=useRef(0);
   const active=useRef(at);
   const videos=useRef(new Map<number,HTMLVideoElement>());
@@ -191,17 +197,17 @@ export function Player({
         step(e.key === 'ArrowRight' ? 1 : -1);
       }
     }}>
- <div className="film">
+ <div className={csl?'film cslFilm':'film'}>
  {bufferWindow(at,visible,items.length,loop).map(i=>{
     const track=items[i], current=i===at;
     return <video muted playsInline preload="auto" key={i+'-'+track.id}
       ref={v=>{if(v)videos.current.set(i,v);else videos.current.delete(i)}}
-      src={media[track.id]?src(media[track.id].file):online![track.id].url}
-      aria-hidden={!current} aria-label={blind?'Identify this sign':track.label+' in ASL'}
+      src={fileUrl(track.id,online)}
+      aria-hidden={!current} aria-label={blind?'Identify this sign':track.label+(csl?' in Chinese Sign Language':' in ASL')}
       style={{transform:mirror?'scaleX(-1)':undefined,opacity:visible===i&&!model?1:0}}
       onLoadedMetadata={e=>{
         const v=e.currentTarget;
-        if(!media[track.id] && Number.isFinite(v.duration))setDurations(prev=>({...prev,[track.id]:v.duration}));
+        if(online && !media[track.id] && Number.isFinite(v.duration))setDurations(prev=>({...prev,[track.id]:v.duration}));
         if(current && active.current===i){vid.current=v;seek(pending.current.t,pending.current.play)}
         else if(track.start)v.currentTime=track.start;
       }}
@@ -213,7 +219,7 @@ export function Player({
       onEnded={()=>{if(i===active.current)advance()}}
       onError={()=>{if(i===active.current){setError('Recording unavailable.');setWaiting(false);setPlaying(false)}}}/>;
  })}
- {prefetch && at===ids.length-1 && !loop && <video muted playsInline aria-hidden="true" preload="auto" style={{opacity:0}} src={src(media[prefetch].file)}/>}
+ {prefetch && at===ids.length-1 && !loop && <video muted playsInline aria-hidden="true" preload="auto" style={{opacity:0}} src={fileUrl(prefetch)}/>}
  {!model && !started && id === 482 && <img className="poster" alt="" src={(process.env.NEXT_PUBLIC_BASE_PATH || '')+'/hello.jpg'} style={{
           transform: mirror ? 'scaleX(-1)' : undefined
         }} />}
@@ -223,7 +229,7 @@ export function Player({
  {!model && <button aria-label={playing ? 'Pause demonstration' : 'Play demonstration'} className="hit" onClick={toggle}>{!playing && !waiting && !error && ids.length>1 && !blind && (!started || time>=clip.seconds-.01) && <span className="playCue"><Play fill="currentColor" size={17}/>{started?'Replay':'Play all '+ids.length+' signs'}</span>}</button>}
  <span className="badge"><i />{model ? '3D' : ids.length > 1 ? 'Sign ' + (at + 1) + ' of ' + ids.length : 'Video'}</span>
  {waiting && !error && <span className="loadHint" role="status">Loading {blind?'video':clip.label}…</span>}
- {error && <p className="error" role="alert">{error} <button onClick={toggle}>Retry</button> · <a href={'https://aslsignbank.com/dictionary/gloss/'+id+'.html'} target="_blank" rel="noreferrer">Open source</a></p>}
+ {error && <p className="error" role="alert">{error} <button onClick={toggle}>Retry</button> · <a href={csl?cslSource:'https://aslsignbank.com/dictionary/gloss/'+id+'.html'} target="_blank" rel="noreferrer">Open source</a></p>}
  </div>
  <div className="timeline" aria-live="off"><input type="range" aria-label="Playback position" aria-valuetext={positionText} min={0} max={maximum} value={Math.min(maximum, pos)} step=".001" style={{
           background: 'linear-gradient(to right,var(--blue) ' + pos / maximum * 100 + '%,var(--line) 0)'
@@ -250,17 +256,17 @@ export function Player({
  </div>
  </div>
  {!blind && <>
- <div className="gloss"><button className="switch" role="switch" aria-checked={show} onClick={() => setShow(!show)}>{online?'Signs':'ASL gloss'} <span /></button>
- {show && <div className="chips signStrip" ref={strip}>{ids.map((n, i) => <button key={i} aria-current={i === at} onClick={() => select(i, 0, true)}>{label(i)}</button>)}</div>}
+ <div className="gloss"><button className="switch" role="switch" aria-checked={show} onClick={() => setShow(!show)}>{csl?'CSL signs':online?'Signs':'ASL gloss'} <span /></button>
+ {show && <div className="chips signStrip" ref={strip}>{ids.map((n, i) => <button key={i} aria-current={i === at} onClick={() => select(i, 0, true)}>{label(i)}{csl && <span className="cslMeaning">{cslWord(n).title}</span>}</button>)}</div>}
  {!show && <span className="muted">{entry.title}</span>}</div>
  {available && <button className="link" onClick={() => setModel(!model)}>{model ? 'Show video' : 'Rotate 3D signer'}</button>}
- {online && <a className="clipSource" target="_blank" rel="noreferrer" href={'https://aslsignbank.com/dictionary/gloss/'+id+'.html'}>ASL Signbank · {label(at)} <ExternalLink size={13}/></a>}
+ {online && <a className="clipSource" target="_blank" rel="noreferrer" href={csl?cslSource:'https://aslsignbank.com/dictionary/gloss/'+id+'.html'}>ASL Signbank · {label(at)} <ExternalLink size={13}/></a>}
  {!online && entry.ids.length === 1 && alternatives[entry.ids[0]] !== undefined && <button className="link" onClick={() => {
         select(0, 0, true);
         setAlt(!alt);
       }}>{alt ? 'Original' : 'Alternative'} form <ArrowRight size={15} /></button>}
  {alt && <p>{tips[id]} <a href={'https://aslsignbank.com/dictionary/gloss/' + id + '.html'} target='_blank' rel='noreferrer'>Source</a></p>}
- {!compact && <details className="breakdown"><summary>Sign breakdown &amp; sources</summary>
+ {!compact && !csl && <details className="breakdown"><summary>Sign breakdown &amp; sources</summary>
  <p>{entry.usage}</p>
  {ids.map((n, i) => <div className="instruction" key={i}><button onClick={() => select(i, 0, true)} aria-current={i === at}>{i + 1}. {gloss(n)}</button> <p>{tips[n]}</p><a href={'https://aslsignbank.com/dictionary/gloss/' + n + '.html'} target="_blank" rel="noreferrer">ASL Signbank, 2026 <ExternalLink size={13} /></a></div>)}
  </details>}</>}

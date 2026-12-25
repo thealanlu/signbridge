@@ -1,7 +1,7 @@
 import { catalog, match, normalize, type Entry } from './catalog';
 
 export const limit = 20000;
-export type Part = { text: string; entry: Entry | null };
+export type Part = { text: string; entry: Entry | null; choices?: Entry[]; missing?:string[] };
 
 // Do not pull out a matching clause inside an unsupported sentence. In
 // particular a dropped negative or conditional can reverse the meaning.

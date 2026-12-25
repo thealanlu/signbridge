@@ -25,3 +25,19 @@ for(const item of Object.values(JSON.parse(readFileSync('app/media.json','utf8')
   assert.ok(existsSync('out/clips/'+item.file), item.file)
 }
 console.log('GitHub Pages paths and clips verified.')
+// Confirm each encoded front view has the expected number of samples.
+// The encoder produces one silent AVC track per sign, with a fast-start header.
+const cslRows=JSON.parse(readFileSync('app/csl-data.json','utf8'))
+assert.equal(cslRows.length,6707)
+for(const [id,[,,count]] of cslRows.entries()){
+  const path='out/csl/'+String(id).padStart(4,'0')+'.mp4'
+  const buffer=readFileSync(path)
+  const size=buffer.indexOf('stsz')
+  assert.ok(size>0 && buffer.indexOf('avc1')>0 && buffer.indexOf('moov')<buffer.indexOf('mdat'),path)
+  assert.equal(buffer.readUInt32BE(size+12),count,path)
+  const body=buffer.indexOf('mdat'),timing=buffer.indexOf('mdhd')
+  assert.ok(body>4 && timing>4,path)
+  assert.equal(buffer.readUInt32BE(body-4)+body-4,buffer.length,path)
+  assert.equal(buffer.readUInt32BE(timing+20)*5,buffer.readUInt32BE(timing+16)*count,path)
+}
+console.log('CSL sample counts verified for all',cslRows.length,'recordings.')

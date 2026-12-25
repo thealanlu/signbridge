@@ -1,6 +1,14 @@
 # SignBridge
 
-An educational English-to-ASL phrase finder for noncommercial use. [Open SignBridge](https://thealanlu.github.io/signbridge/). The source is on `main` and the production export is on `gh-pages`. You can generate a standalone HTML edition for offline use. On phones, serve the export over HTTPS. Files apps and chat attachment previews may disable JavaScript.
+An educational American and Chinese Sign Language reference for noncommercial use. [Open SignBridge](https://thealanlu.github.io/signbridge/). The source is on `main` and the production export is on `gh-pages`. You can generate a standalone HTML edition with offline ASL playback and online CSL playback. On phones, serve the export over HTTPS. Files apps and chat attachment previews may disable JavaScript.
+
+## Chinese Sign Language
+
+Choose **Chinese Sign Language (CSL) · 中国手语** in the output header or [open the CSL translator](https://thealanlu.github.io/signbridge/#lang=csl&phrase=Hello). Try “Thank you” or “谢谢”, “I love you” or “我爱你”, and “你好！谢谢。再见！”. The input language control sets the dictation language. Text lookup works in both English and Simplified Chinese. Shared URLs preserve the language and selected dictionary entry. Saved signs and practice progress are scoped by language.
+
+The bilingual index contains 6,707 NationalCSL-DP entries. These are isolated signs from the mainland Chinese national vocabulary. Source glosses may be ambiguous or have several forms. Inspect the Chinese label and source number when choosing a meaning. Phrase examples are unreviewed vocabulary practice sets. Unrecognized phrases use longest-match vocabulary lookup in input order. Missing or ambiguous terms are flagged, and partial sequences wait for a play action. These features cannot establish grammatical CSL sentence translations.
+
+The Pages build serves MP4s on demand from `public/csl/`. The standalone HTML uses the public Pages URL for CSL media to avoid embedding thousands of videos. See [CSL source and import steps](SOURCES.md#chinese-sign-language). The ASL alphabet, fingerspelling, reviewed translation and optional generation services stay in ASL mode.
 
 ## Try it
 

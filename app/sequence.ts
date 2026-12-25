@@ -1,3 +1,4 @@
+import { cslMedia,cslGloss } from './csl';
 import { media,gloss } from './catalog';
 
 export type OnlineClip = {label:string; url:string};
@@ -11,12 +12,13 @@ const rest: Record<number, [number, number]> = {
 export function makeTrack(ids:number[], online:Record<number,OnlineClip>={},durations:Record<number,number>={}, trim=true) {
   let total=0;
   const items=ids.map((id,i)=>{
-    const file=media[id];
+    const csl=cslMedia(id);
+    const file=csl || media[id];
     const [head,tail]=(trim && file && rest[id]) || [0,0];
     const start=i && file ? head/file.fps : 0;
     const end=file ? file.seconds-(i===ids.length-1?0:tail/file.fps) : durations[id];
     const seconds=end ? end-start : 0;
-    const item={id,start,seconds,offset:total, label:file?gloss(id):online[id].label,
+    const item={id,start,seconds,offset:total, label:csl?cslGloss(id):file?gloss(id):online[id].label,
       fps:file?.fps, last:file?Math.min((file.count-1)/file.fps-start,seconds-1/file.fps):Math.max(0,seconds-.1)};
     total+=seconds;
     return item;

@@ -9,8 +9,8 @@ export const metadata = {
     ],
     apple: { url: basePath + '/apple-touch-icon.png', sizes: '180x180' }
   },
-  title: 'SignBridge | English to ASL',
-  description: 'Explore American Sign Language with real signers, a phrase library and fingerspelling practice.'
+  title: 'SignBridge | ASL & Chinese Sign Language',
+  description: 'Explore American and Chinese Sign Language with signer recordings, bilingual CSL search and vocabulary practice.'
 };
 export default function Layout({
   children
