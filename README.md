@@ -1,12 +1,20 @@
 # SignBridge
 
-An educational American and Chinese Sign Language reference for noncommercial use. [Open SignBridge](https://thealanlu.github.io/signbridge/). The source is on `main` and the production export is on `gh-pages`. You can generate a standalone HTML edition with offline ASL playback and online CSL playback. On phones, serve the export over HTTPS. Files apps and chat attachment previews may disable JavaScript.
+An educational American, British and Chinese Sign Language reference for noncommercial use. [Open SignBridge](https://thealanlu.github.io/signbridge/). The source is on `main` and the production export is on `gh-pages`. You can generate a standalone HTML edition with offline ASL playback and online BSL and CSL playback. On phones, serve the export over HTTPS. Files apps and chat attachment previews may disable JavaScript.
 
 ## Input and output languages
 
-Choose English or 中文 · Mandarin on the left and American Sign Language or Chinese Sign Language on the right. Dictation uses the selected spoken language. The translator recognizes either writing system, including some common Traditional Chinese variants. Changing the sign language reruns the current text. Both preferences are stored locally. Shared links specify the input and output choices.
+Choose English or 中文 · Mandarin on the left and American, British or Chinese Sign Language on the right. Dictation uses the selected spoken language. The translator recognizes either writing system, including some common Traditional Chinese variants. Changing the sign language reruns the current text. Both preferences are stored locally. Shared links specify the input and output choices.
 
-The ASL catalog includes Chinese aliases for all 264 entries. Whole phrases take priority over vocabulary lookup, including negatives and requests. For example, [我不需要水](https://thealanlu.github.io/signbridge/#from=zh&lang=asl&phrase=我不需要水) and [你需要水吗](https://thealanlu.github.io/signbridge/#from=zh&lang=csl&phrase=你需要水吗) resolve to distinct practice sequences. Without a phrase match, Chinese-to-ASL vocabulary lookup uses local aliases and bilingual text labels from NationalCSL-DP to suggest ASL Signbank meanings. All ASL clips come from the ASL catalog or ASL Signbank. Neither language uses the other’s recordings. Unknown terms and partial coverage remain visible. Review word senses before playback. No unrestricted machine translation or automatic ASL-to-CSL conversion is provided.
+The ASL catalog includes Chinese aliases for all 264 entries. Whole phrases take priority over vocabulary lookup, including negatives and requests. For example, [我不需要水](https://thealanlu.github.io/signbridge/#from=zh&lang=asl&phrase=我不需要水) and [你需要水吗](https://thealanlu.github.io/signbridge/#from=zh&lang=csl&phrase=你需要水吗) resolve to distinct practice sequences. Without a phrase match, Chinese-to-ASL vocabulary lookup uses local aliases and bilingual text labels from NationalCSL-DP to suggest ASL Signbank meanings. All ASL clips come from the ASL catalog or ASL Signbank. The three sign languages have separate media catalogs. Unknown terms and partial coverage remain visible. Review word senses before playback. No unrestricted machine translation or automatic ASL-to-CSL conversion is provided.
+
+## British Sign Language
+
+Select **British Sign Language (BSL)** or try [你好吗？](https://thealanlu.github.io/signbridge/#lang=bsl&from=zh&phrase=你好吗) and [one, two, three](https://thealanlu.github.io/signbridge/#lang=bsl&from=en&phrase=one+two+three). The BSL dictionary contains 280 entries with English and Chinese labels, including whole recorded expressions. Unmatched sentences can offer vocabulary practice with explicit coverage gaps. A sequence of dictionary signs is not a reviewed BSL translation.
+
+Type “Spell Alice” or use Learn to practice the British manual alphabet. The 26 letter diagrams and number videos 1–10 are served with the Pages export. SignBSL hosts the other videos including alternative signers. Its official embed needs internet access and may be unavailable on networks subject to provider verification. The player offers retry, other recordings when available, and a direct dictionary link. Topic lessons open separately on YouTube.
+
+The app looks up words locally. The sandboxed player sends dictionary identifiers, word hints and the referring origin to SignBSL. It can preload one sign ahead. No API key is needed. To expand the catalog, append rows to `app/bsl-data.json` with the dictionary page slug, English label, Chinese label, category index and video references from SignBSL’s embed dialog. Check the meaning and keep existing rows in place for saved progress. Keep third-party credits visible. See SOURCES.md for terms.
 
 ## Chinese Sign Language
 

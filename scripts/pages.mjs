@@ -41,3 +41,17 @@ for(const [id,[,,count]] of cslRows.entries()){
   assert.equal(buffer.readUInt32BE(timing+20)*5,buffer.readUInt32BE(timing+16)*count,path)
 }
 console.log('CSL sample counts verified for all',cslRows.length,'recordings.')
+assert.ok(existsSync('out/bsl-player.html'))
+for (const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
+  const png=readFileSync('out/bsl/'+letter+'.png')
+  assert.equal(png.readUInt32BE(0),0x89504e47)
+  assert.equal(png.readUInt32BE(16),250)
+}
+const bslNumbers=JSON.parse(readFileSync('app/bsl-numbers.json','utf8'))
+assert.equal(Object.keys(bslNumbers).length,10)
+for(const sign of Object.keys(bslNumbers)){
+  const webm=readFileSync('out/bsl/'+sign+'.webm')
+  assert.equal(webm.readUInt32BE(0),0x1a45dfa3)
+  assert.ok(webm.includes('V_VP8')||webm.includes('V_VP9'))
+}
+console.log('BSL player, number videos and alphabet images verified.')

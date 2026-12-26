@@ -5,6 +5,8 @@ import { ChevronDown, Languages, MessageCircle, BookOpen, GraduationCap, Bookmar
 import { catalog, categories, Entry, normalize, match, spell, tips, gloss } from './catalog';
 import { cslCatalog, cslPassage, cslSearch, cslSaved, cslKey, cslWord, cslCode, cslSource, cslExamples, cslCategories, cslChoices } from './csl';
 import {chineseForms,hasHan,zhKey} from './bilingual';
+import {bslSpell,bslVocabulary,bslExamples,bslWord,bslUrl,bslSaved,bslSearch,bslKey,bslPassage} from './bsl';
+import {BslPlayer} from './bsl-player';
 import { Player } from './player';
 import { Generation } from './generation';
 import { Approved, approved } from './approved';
@@ -42,8 +44,12 @@ const empty: Profile = {
   saved: [],
   reviewed: []
 };
+const targets={asl:'American Sign Language',csl:'Chinese Sign Language',bsl:'British Sign Language'};
+type Target=keyof typeof targets;
+function targetFor(value:string|null):Target{return value==='bsl'||value==='csl'?value:'asl'}
 const suggestions = ['What’s on your mind today?', 'Can we have food together?', 'What is your name?', 'Nice to meet you!', 'Thank you!', 'I am learning ASL.', 'Can you repeat that?'];
 function displayText(e:Entry,zh:boolean){
+  if(bslWord(e.ids[0]))return e.spell?'Spell '+e.title:zh&&e.zh?e.zh:e.title;
   if(!zh)return e.title;
   if(e.zh)return cslSaved(cslKey(e))===e?e.zh:e.title;
   return chineseForms(e.title)[0]??e.title;
@@ -108,9 +114,9 @@ function MyDialog({
   }}><div className="modal"><div className="spread"><h2>{title}</h2><button className="icon" aria-label="Close" onClick={close}><X /></button></div>{children}</div></dialog>;
 }
 export default function Home() {
-  const [csl,setCsl]=useState(false),[mandarin,setMandarin]=useState(false);
+  const [lang,setLang]=useState<Target>('asl'),csl=lang==='csl',bsl=lang==='bsl',asl=lang==='asl',[mandarin,setMandarin]=useState(false);
   const [pageSize,setPageSize]=useState(48);
-  const library=csl?cslCatalog:catalog;
+  const library=bsl?bslVocabulary:csl?cslCatalog:catalog;
   const topics=csl?cslCategories:categories;
   const [parts,setParts]=useState<Part[]>([]), [position,setPosition]=useState(0);
   const playback=useRef({speed:1,mirror:false,gloss:true});
@@ -136,7 +142,7 @@ export default function Home() {
     [link, setLink] = useState(''),
     [portable, setPortable] = useState(false);
   const selection=parts[position]?.text ?? input;
-  const review = !csl && !dirty && entry && approved(selection);
+  const review = asl && !dirty && entry && approved(selection);
   const timer = useRef<number>(0),
     audio = useRef<{
       abort: () => void; stop: () => void;
@@ -181,10 +187,10 @@ export default function Home() {
     setEntry(list[i].entry);
     setRevision(r=>r+1);
   }
-  function translate(text=input,chinese=csl){
+  function translate(text=input,output=lang){
     if(audio.current){audio.current.stop();return}
     if (!text.trim())return;
-    const list=chinese?cslPassage(text):passage(text);
+    const list=output==='bsl'?bslPassage(text):output==='csl'?cslPassage(text):passage(text);
     setDirty(false);
     setInput(text);
     setParts(list);
@@ -200,13 +206,13 @@ export default function Home() {
       setInput(displayText(entry,zh));
     }
   }
-  function switchLanguage(chinese:boolean){
+  function switchLanguage(output:Target){
     cancelVoice();
-    setCsl(chinese);
-    remember('target',chinese?'csl':'asl');
+    setLang(output);
+    remember('target',output);
     setQuery('');setPageSize(48);setCat(-1);
     request.current++;setAi([]);
-    if(input.trim()) translate(input,chinese);
+    if(input.trim()) translate(input,output);
     else {setEntry(null);setParts([]);setPosition(0)}
   }
   function persist(p: Profile) {
@@ -237,16 +243,18 @@ export default function Home() {
     function route(event?: Event) {
       const params=new URLSearchParams(location.hash.slice(1));
       const q=params.get('phrase');
-      const chinese=params.get('lang')==='csl'||(!params.has('lang')&&!q&&read<string>('target','asl')==='csl');
-      setCsl(chinese);
+      const output=targetFor(params.get('lang')??(q?'asl':read<string>('target','asl')));
+      const chinese=output==='csl';
+      setLang(output);
       const source=params.get('from');
       const zh=source==='zh'||(source!=='en'&&(q?hasHan(q):read<string>('input-language','en')==='zh'));
       setMandarin(zh);
       if(q && q.length<=limit){
         const selected=chinese && cslSaved(params.get('key')||'');
         if(selected && [selected.title,selected.zh,...selected.aliases].includes(q))load(selected,q);
-        else {navigate(0);translate(q,chinese)}
-      }else if(chinese)load(cslExamples[0],displayText(cslExamples[0],zh));
+        else {navigate(0);translate(q,output)}
+      }else if(output==='bsl')load(bslExamples[0],displayText(bslExamples[0],zh));
+      else if(chinese)load(cslExamples[0],displayText(cslExamples[0],zh));
       else if(event)load(first,displayText(first,zh));
       else if(zh)setInput(displayText(first,true));
 
@@ -336,23 +344,24 @@ export default function Home() {
       listen(true);
     }catch{audio.current=null;listen(false);toast('Dictation unavailable. Try keyboard dictation.')}
   }
-  const savedKey = (e: Entry) => e.zh ? (cslSaved(cslKey(e))===e ? cslKey(e) : 'csl-text:'+e.title) : e.spell && !e.title.startsWith('My name') ? 'Spell ' + e.title : e.title;
+  const savedKey = (e: Entry) => bsl?bslKey(e):e.zh ? (cslSaved(cslKey(e))===e ? cslKey(e) : 'csl-text:'+e.title) : e.spell && !e.title.startsWith('My name') ? 'Spell ' + e.title : e.title;
   const active = entry && profile.saved.includes(savedKey(entry));
   const saved=tab===3 ? profile.saved.flatMap(t=>{
-    const item=csl ? (t.startsWith('csl-text:')?cslPassage(t.slice(9))[0]?.entry:cslSaved(t)) : /^(csl:|csl-text:)/.test(t)?null:match(t)||spell(t);
+    const item=bsl?bslSaved(t):csl ? (t.startsWith('csl-text:')?cslPassage(t.slice(9))[0]?.entry:cslSaved(t)) : /^(?:csl|bsl)(?:-text|-spell)?:/.test(t)?null:match(t)||spell(t);
     return item?[item]:[];
   }):[];
   const items=tab===3?saved:library;
   const filterKey=hasHan(query)?zhKey(query):normalize(query);
-  const filtered=tab!==1&&tab!==3?[]:csl?cslSearch(items,cat,query):items.filter(e =>
+  const filtered=tab!==1&&tab!==3?[]:bsl?bslSearch(items,cat,query):csl?cslSearch(items,cat,query):items.filter(e =>
     (cat === -1 || e.cat === cat) && (hasHan(query)
       ? chineseForms(e.title).some(x=>zhKey(x).includes(filterKey))
       : [e.title,...e.aliases,categories[e.cat]].some(x=>normalize(x).includes(filterKey))));
   const target=<label className="targetSelect">
     <span className="hands"><Hand /><Hand /></span>
-    <span>{csl?'Chinese Sign Language':'American Sign Language'}</span><ChevronDown size={17} aria-hidden="true"/>
-    <select aria-label="Sign language" value={csl?'csl':'asl'} onChange={ev=>switchLanguage(ev.target.value==='csl')}>
+    <span>{targets[lang]}</span><ChevronDown size={17} aria-hidden="true"/>
+    <select aria-label="Sign language" value={lang} onChange={ev=>switchLanguage(targetFor(ev.target.value))}>
       <option value="asl">American Sign Language (ASL)</option>
+      <option value="bsl">British Sign Language (BSL) · 英国手语</option>
       <option value="csl">Chinese Sign Language (CSL) · 中国手语</option>
     </select>
   </label>;
@@ -362,9 +371,12 @@ export default function Home() {
   const waiting = entry === null;
   const prompt = waiting && !input.trim();
   const relatedMeal=/^(?:are you|will you be|r u) (?:free|available) for (breakfast|lunch|dinner)$/i.exec(normalize(selection))?.[1];
-  const report = (csl?'NationalCSL-DP · ':'ASL · ')+'SignBridge correction\nPhrase: ' + (entry?.title || '') + '\nRecordings: ' + (csl?entry?.ids.map(cslCode):entry?.ids)?.join(', ') + '\n' + note;
-  const localSpell = csl?null:spell(selection.trim());
-  const emptyResult = csl ? <div className="unavailable lookup"><BookMarked size={36}/>
+  const report = (bsl?'BSL · ':csl?'NationalCSL-DP · ':'ASL · ')+'SignBridge correction\nPhrase: ' + (entry?.title || '') + '\nRecordings: ' + (bsl?entry?.ids.map(bslUrl):csl?entry?.ids.map(cslCode):entry?.ids)?.join(', ') + '\n' + note;
+  const localSpell = !asl?null:spell(selection.trim());
+  const emptyResult = bsl ? <div className="unavailable lookup"><BookMarked size={36}/>
+ <h2>{prompt?'Ready to sign':'No reliable BSL match'}</h2>
+ <p>{prompt?'Enter a word or phrase in English or Chinese.':'Try a shorter phrase, or type “Spell” followed by a name in Latin letters.'}</p>
+ <button className="link" onClick={()=>navigate(1)}>Browse BSL dictionary <ArrowRight size={16}/></button></div> : csl ? <div className="unavailable lookup"><BookMarked size={36}/>
  <h2>{prompt?'Ready to sign':variants.length?'Choose a meaning':'No Chinese Sign Language match'}</h2>
  <p>{prompt?'Type in English or Chinese to look up a sign.':variants.length?'Select a dictionary entry below to see the recording.':'Try a shorter phrase or search the bilingual dictionary.'}</p>
  <button className="link" onClick={()=>navigate(1)}>Browse CSL dictionary <ArrowRight size={16}/></button></div> : <div className="unavailable lookup">{prompt ? <><BookMarked size={39}/><h2>Ready to sign</h2><p>Enter a word or sentence in English or Chinese.</p></> : <Dictionary key={revision} text={selection}/>}
@@ -393,7 +405,7 @@ export default function Home() {
  <Top tab={tab} navigate={navigate} dialog={setDialog} cloud={!!cloud} />
  <main>
  {tab!==0 && <div className="libraryLanguage">{target}</div>}
- {tab === 0 ? <><h1 className="sr-only">{(mandarin?'Chinese':'English')+' to '+(csl?'Chinese Sign Language':'American Sign Language')}</h1>
+ {tab === 0 ? <><h1 className="sr-only">{(mandarin?'Chinese':'English')+' to '+(targets[lang])}</h1>
  <div className="split translate">
  <section className="english">
  <div className="head"><h2><label className="targetSelect">{mandarin?<Languages size={21}/>:<FlagUS />}{mandarin?'中文 · Mandarin':'English'}<ChevronDown size={17}/>
@@ -420,16 +432,22 @@ export default function Home() {
               }} />
  <div className="inputActions"><button className="mic icon" aria-label={listening ? 'Stop listening' : 'Voice input'} title={mic ? mandarin?'Dictate in Mandarin':'Dictate in English' : 'Voice input options'} aria-pressed={listening} onClick={dictate}>{listening ? <Square fill="currentColor" /> : <Mic />}</button><span>{listening ? 'Listening…' : input.length.toLocaleString('en-US') + ' / 20,000'}</span>
  <button className="primary" disabled={listening || !input.trim()} onClick={() => translate()}>Translate <ArrowRight size={20} /></button></div>
- {parts.length>1 ? <Queue parts={parts} position={position} select={showPart}/> : <div className="suggest"><h3><Lightbulb />{mandarin?'试试这些短语':'Try a phrase'}</h3><div className="chips">{csl?cslExamples.map(e=><button key={e.title} onClick={()=>load(e)}>{mandarin?e.zh:e.title}</button>):suggestions.map(t => {
+ {parts.length>1 ? <Queue parts={parts} position={position} select={showPart}/> : <div className="suggest"><h3><Lightbulb />{mandarin?'试试这些短语':'Try a phrase'}</h3><div className="chips">{!asl?(bsl?bslExamples:cslExamples).map(e=><button key={e.title} onClick={()=>load(e)}>{mandarin?e.zh:e.title}</button>):suggestions.map(t => {
    const e=match(t)!;
    const label=mandarin?displayText(e,true):t;
    return <button key={t} onClick={()=>load(e,label)}>{label}</button>
- })}</div></div>}
+ })}{bsl&&<>
+   <button onClick={()=>translate(mandarin?'一、二、三':'One, two, three')}>{mandarin?'一、二、三':'One, two, three'}</button>
+   <button onClick={()=>translate(mandarin?'拼写 Emma':'Spell Emma')}>{mandarin?'拼写 Emma':'Spell Emma'}</button>
+ </>}</div></div>}
  </div></section>
  <section className="asl"><div className="head"><h2>{target}</h2>
  <div className="row"><button className="icon" aria-label={active ? 'Remove from saved' : 'Save phrase'} title={active ? 'Unsave' : 'Save'} disabled={!entry} aria-pressed={!!active} onClick={() => entry && save(entry)}><Bookmark fill={active ? 'currentColor' : 'none'} /></button><button className="icon" aria-label="Share" title="Share" disabled={!entry} onClick={() => {
                   if (entry) {
-                    if(csl){
+                    if(bsl){
+                      const params=new URLSearchParams({lang,from:mandarin?'zh':'en',phrase:selection});
+                      setLink((portable?'https://thealanlu.github.io/signbridge/':location.origin+location.pathname)+'#'+params);
+                    }else if(csl){
                       const params=new URLSearchParams({lang:'csl',from:mandarin?'zh':'en',phrase:mandarin && entry.zh && cslSaved(cslKey(entry))===entry?entry.zh:entry.title});
                       if(cslSaved(cslKey(entry))===entry)params.set('key',cslKey(entry));
                       setLink((portable?'https://thealanlu.github.io/signbridge/':location.origin+location.pathname)+'#'+params);
@@ -441,9 +459,9 @@ export default function Home() {
  {parts.length>1 && <div className="nowReading" aria-live="polite"><strong>{position+1} / {parts.length}</strong><span>{selection}</span></div>}
  {csl && entry && <div className="cslLabel"><strong>{entry.title} <span lang="zh">{entry.ids.length===1 || cslSaved(cslKey(entry))===entry?entry.zh:''}</span></strong>
  <small>{partial?.length?'Partial vocabulary practice':entry.ids.length===1?'CSL dictionary recording':'Vocabulary practice · Unreviewed sequence'}</small></div>}
- {csl && !!partial?.length && entry && <p className="cslMissing">Not covered here — {partial.join(' · ')}. Only the available signs will play.</p>}
- {!csl && entry && !review && (revision>0 || entry.ids.length>1) && <div className="modeLabel">{entry.spell?'Fingerspelling practice':entry.ids.length>1?'Practice sequence · Unreviewed':'Dictionary recording'}{!entry.spell && normalize(selection)!==normalize(entry.title) && <span> · {entry.title}</span>}</div>}
- <span className="sr-only" role="status">{entry ? 'Showing ' + entry.title : dirty || prompt ? '' : 'Individual signs available for study when matched'}</span>{review ? <Approved key={revision} review={review} onComplete={()=>showPart(position+1)}/> : entry ? <Player key={String(csl)+revision} entry={entry} compact prefetch={parts[position+1]?.entry?.ids[0]} preferences={playback.current} onComplete={()=>{if(position+1<parts.length)showPart(position+1)}} auto={revision > 0 && !partial?.length && !prefs.motion && typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches} /> : dirty && input.trim() ? <div className="unavailable"><h2>Ready to translate</h2><p>Select Translate or press Enter.</p></div> : emptyResult}
+ {!asl && !!partial?.length && entry && <p className="cslMissing">Not covered here — {partial.join(' · ')}. Only the available signs will play.</p>}
+ {asl && entry && !review && (revision>0 || entry.ids.length>1) && <div className="modeLabel">{entry.spell?'Fingerspelling practice':entry.ids.length>1?'Practice sequence · Unreviewed':'Dictionary recording'}{!entry.spell && normalize(selection)!==normalize(entry.title) && <span> · {entry.title}</span>}</div>}
+ <span className="sr-only" role="status">{entry ? 'Showing ' + entry.title : dirty || prompt ? '' : 'Individual signs available for study when matched'}</span>{review ? <Approved key={revision} review={review} onComplete={()=>showPart(position+1)}/> : entry && bsl ? <BslPlayer key={'bsl'+revision} entry={entry} auto={revision>0 && !partial?.length && !prefs.motion && typeof window!=='undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches} onSpell={entry.zh && !entry.spell && bslSpell(entry.title)?()=>load(bslSpell(entry.title)!):undefined} onComplete={()=>showPart(position+1)}/> : entry ? <Player key={lang+revision} entry={entry} compact prefetch={parts[position+1]?.entry?.ids[0]} preferences={playback.current} onComplete={()=>{if(position+1<parts.length)showPart(position+1)}} auto={revision > 0 && !partial?.length && !prefs.motion && typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches} /> : dirty && input.trim() ? <div className="unavailable"><h2>Ready to translate</h2><p>Select Translate or press Enter.</p></div> : emptyResult}
  {!!variants.length && <div className="cslVariants"><small>Dictionary entries</small><div className="chips">{variants.map(v=>
    <button key={cslKey(v)} aria-pressed={entry===v} onClick={()=>{
      if(parts.length){const updated=parts.map((p,i)=>i===position?{...p,entry:v,choices:variants,missing:v.gap?[v.gap]:undefined}:p);setParts(updated);showPart(position,updated)}
@@ -451,7 +469,7 @@ export default function Home() {
    }}>{v.zh} · {v.title} · {v.ids.length>1?'Practice':'#'+cslCode(v.ids[0])}</button>)}</div></div>}
  </div></section>
  </div>
- {entry && <div className="infoRow"><button className="textbutton" onClick={() => setDialog('Sign breakdown')}><Info size={16} />{entry.ids.length > 1 ? 'Sign-by-sign practice' : 'Dictionary video'} · Sign breakdown</button>
+ {entry && <div className="infoRow"><button className="textbutton" onClick={() => setDialog('Sign breakdown')}><Info size={16} />{bsl&&entry.spell?'BSL fingerspelling':entry.ids.length > 1 || entry.gap ? 'Sign-by-sign practice' : 'Dictionary video'} · Sign breakdown</button>
  {entry.lesson && <a target="_blank" rel="noreferrer" href={'https://www.youtube.com/watch?v=' + entry.lesson + 's'}>Full phrase lesson <ExternalLink size={14} /></a>}
  <button className="textbutton" onClick={() => {
             setNote('');
@@ -459,33 +477,35 @@ export default function Home() {
           }}><Flag size={15} />Report</button></div>}
  <div className="spread explore"><h2>Explore phrases</h2><button className="link" onClick={() => navigate(1)}>View library <ArrowRight size={18} /></button></div>
  <div className="tiles">{['Greetings|& Introductions', 'Family|& Relationships', 'Food|& Dining', 'Travel|& Transportation'].map((t, i) => <button key={i} className={'tile t' + i} onClick={() => navigate(1, i)}><span>{t.split('|')[0]}<br />{t.split('|')[1]}</span><i aria-hidden="true" style={{backgroundImage:'url('+(process.env.NEXT_PUBLIC_BASE_PATH || '')+'/topics.webp)'}} /></button>)}</div>
- {entry && <section className="notes"><h2>{entry.title}</h2><p>{csl?entry.ids.map(n=>cslWord(n).usage).join(' → '):entry.usage}</p><button className="link" onClick={() => setDialog('Sign breakdown')}>{csl?'View signs and sources':'View signing instructions'} <ArrowRight size={16} /></button>
- <h3>{csl?'More in this topic':'Related phrases'}</h3><div className="chips">{library.filter(x => x.cat === entry.cat && x.title !== entry.title).slice(0, 4).map(x => <button key={csl?cslKey(x):x.title} onClick={() => load(x)}>{displayText(x,mandarin)}</button>)}</div></section>}
- </> : tab === 2 ? <Learn key={String(csl)} csl={csl} open={load} reviewed={profile.reviewed} mark={n => persist({
+ {entry && <section className="notes"><h2>{entry.title}</h2><p>{csl?entry.ids.map(n=>cslWord(n).usage).join(' → '):entry.usage}</p><button className="link" onClick={() => setDialog('Sign breakdown')}>{!asl?'View signs and sources':'View signing instructions'} <ArrowRight size={16} /></button>
+ <h3>{!asl?'More in this topic':'Related phrases'}</h3><div className="chips">{library.filter(x => x.cat === entry.cat && x.title !== entry.title).slice(0, 4).map(x => <button key={csl?cslKey(x):x.title} onClick={() => load(x)}>{displayText(x,mandarin)}</button>)}</div></section>}
+ </> : tab === 2 ? <Learn key={lang} csl={csl} bsl={bsl} open={load} reviewed={profile.reviewed} mark={n => persist({
         ...profile,
         reviewed: [...new Set([...profile.reviewed, n])]
       })} /> : <section>
  <div className="spread"><h1>{navigation[tab]}</h1>{filtered.length > 0 && <button className="link" onClick={() => load(filtered[Math.floor(Math.random() * filtered.length)])}><Shuffle size={18} />Random phrase</button>}</div>
  {tab === 3 && <p>{user ? 'Synced with your account.' : 'Saved in this browser on this device.'}</p>}
  <div className="search"><Search /><input aria-label="Search phrases" value={query} onChange={e => {setQuery(e.target.value);setPageSize(48)}} placeholder="Search in English or Chinese · 搜索手语"  /></div>
+ {tab===1 && bsl && <p>Explore {bslVocabulary.length} BSL words and phrases in English or Chinese. Number videos 1–10 play here. Other videos stream from SignBSL.</p>}
  {tab===1 && csl && <p>Explore 6,707 Chinese Sign Language entries and everyday practice sequences. Search by English meaning or Chinese characters.</p>}
- {tab===1 && !csl && !query.trim() && <p>Search {catalog.length} ASL words and phrases in English or Chinese, or look up individual signs in ASL Signbank.</p>}
- {tab===1 && !csl && cat===-1 && query.trim() && <Dictionary key={query} text={query} library/>}
+ {tab===1 && asl && !query.trim() && <p>Search {catalog.length} ASL words and phrases in English or Chinese, or look up individual signs in ASL Signbank.</p>}
+ {tab===1 && asl && cat===-1 && query.trim() && <Dictionary key={query} text={query} library/>}
  <div className="tabs">{['All topics', ...topics].map((c, i) => <button key={i} aria-pressed={cat === i - 1} onClick={() => {setCat(i - 1);setPageSize(48)}}>{c}</button>)}</div>
  <p role="status">{filtered.length} {filtered.length === 1 ? 'entry' : 'entries'}</p>
- {!filtered.length ? <div className="unavailable"><Bookmark /><h2>{tab === 3 && !saved.length ? 'Save your first phrase' : 'No local phrase matches'}</h2><button className="link" onClick={() => navigate(1)}>Browse all phrases <ArrowRight size={16} /></button></div> : <div className="library">{filtered.slice(0,csl?pageSize:filtered.length).map(e => <div className="entry" key={csl?savedKey(e):e.title}><button onClick={() => load(e)}><small>{topics[e.cat]}{csl && e.ids.length===1?' · #'+cslCode(e.ids[0]):''}</small><h3>{e.title}</h3><p>{csl?(e.gap?'Partial practice · '+e.zh:e.zh):chineseForms(e.title)[0]||e.usage}</p></button><button className="icon" aria-label={'Save ' + e.title} aria-pressed={profile.saved.includes(savedKey(e))} onClick={() => save(e)}><Bookmark fill={profile.saved.includes(savedKey(e)) ? 'currentColor' : 'none'} /></button></div>)}</div>}
- {csl && pageSize<filtered.length && <button className="outline" onClick={()=>setPageSize(n=>n+48)}>Show more signs</button>}
+ {!filtered.length ? <div className="unavailable"><Bookmark /><h2>{tab === 3 && !saved.length ? 'Save your first phrase' : 'No local phrase matches'}</h2><button className="link" onClick={() => navigate(1)}>Browse all phrases <ArrowRight size={16} /></button></div> : <div className="library">{filtered.slice(0,!asl?pageSize:filtered.length).map(e => <div className="entry" key={savedKey(e)}><button onClick={() => load(e)}><small>{topics[e.cat]}{csl && e.ids.length===1?' · #'+cslCode(e.ids[0]):''}</small><h3>{e.title}</h3><p>{bsl?e.zh||e.usage:csl?(e.gap?'Partial practice · '+e.zh:e.zh):chineseForms(e.title)[0]||e.usage}</p></button><button className="icon" aria-label={'Save ' + e.title} aria-pressed={profile.saved.includes(savedKey(e))} onClick={() => save(e)}><Bookmark fill={profile.saved.includes(savedKey(e)) ? 'currentColor' : 'none'} /></button></div>)}</div>}
+ {!asl && pageSize<filtered.length && <button className="outline" onClick={()=>setPageSize(n=>n+48)}>Show more signs</button>}
  </section>}
  <footer><p>For learning only. SignBridge cannot replace a qualified interpreter in medical, legal or emergency settings.</p>
- {csl?<><p>Chinese Sign Language vocabulary from Siyuan Jing’s <a href={cslSource}>NationalCSL-DP</a> (2024). Front-view frames encoded for playback at 5 fps · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p><p>Practice sequences combine separate recordings. A fluent signer has not reviewed them as complete CSL sentences.</p></>:<><p>Individual videos (ASL Signbank, 2026). Sign-by-sign practice uses separate clips. These sequences have not been reviewed by Deaf signers or ASL linguists.</p>
+ {bsl?<><p>British Sign Language videos via <a href="https://www.signbsl.com/about">SignBSL</a>. An internet connection is required. See each player for contributor credits.</p><p>BSL has regional variation. Vocabulary combinations are for practice and haven’t been reviewed as complete sentences.</p></>:csl?<><p>Chinese Sign Language vocabulary from Siyuan Jing’s <a href={cslSource}>NationalCSL-DP</a> (2024). Front-view frames encoded for playback at 5 fps · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p><p>Practice sequences combine separate recordings. A fluent signer has not reviewed them as complete CSL sentences.</p></>:<><p>Individual videos (ASL Signbank, 2026). Sign-by-sign practice uses separate clips. These sequences have not been reviewed by Deaf signers or ASL linguists.</p>
  <p>Hochgesang, J. A., Crasborn, O., &amp; Lillo-Martin, D. (2017–2026). <a href="https://aslsignbank.com">ASL Signbank</a>. <a href="https://doi.org/10.6084/m9.figshare.9741788">DOI</a> · <a href={credit}>Usage terms</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Full phrase lessons by Learn How to Sign.</p></>}</footer>
  </main>
  {dialog && <MyDialog title={dialog} close={() => setDialog('')}>
  {dialog === 'Sign breakdown' && csl && entry && <><h3>{entry.title}</h3><p>These are individual CSL vocabulary recordings. Watch the hands and face together. Use the frame controls to study the sampled positions.</p>{entry.ids.map((n,i)=><div className="instruction" key={i}><b>{i+1}. {cslWord(n).usage}</b><p>NationalCSL-DP · Front view · #{cslCode(n)}</p></div>)}<a href={cslSource} target="_blank" rel="noreferrer">View dataset <ExternalLink size={14}/></a></>}
- {dialog === 'Sign breakdown' && !csl && entry && <><p>Individual dictionary recordings. A fluent signer may connect these signs differently.</p><h3>{entry.title}</h3><p>{entry.usage}</p>{entry.ids.map((n, i) => <div className="instruction" key={i}><b>{i + 1}. {gloss(n)}</b><p>{tips[n]}</p><a href={'https://aslsignbank.com/dictionary/gloss/' + n + '.html'} target="_blank" rel="noreferrer">ASL Signbank, 2026 <ExternalLink size={13} /></a></div>)}</>}
+ {dialog === 'Sign breakdown' && bsl && entry && <><h3>{entry.title}</h3><p>Watch both hands and facial expressions. Where available, switch recordings to compare how different people sign.</p>{entry.ids.map((n,i)=><div className="instruction" key={i}><b>{i+1}. {bslWord(n).title} · {bslWord(n).zh}</b><p><a href={bslUrl(n)} target="_blank" rel="noreferrer">View on SignBSL <ExternalLink size={14}/></a></p></div>)}</>}
+ {dialog === 'Sign breakdown' && asl && entry && <><p>Individual dictionary recordings. A fluent signer may connect these signs differently.</p><h3>{entry.title}</h3><p>{entry.usage}</p>{entry.ids.map((n, i) => <div className="instruction" key={i}><b>{i + 1}. {gloss(n)}</b><p>{tips[n]}</p><a href={'https://aslsignbank.com/dictionary/gloss/' + n + '.html'} target="_blank" rel="noreferrer">ASL Signbank, 2026 <ExternalLink size={13} /></a></div>)}</>}
  {dialog === 'Settings' && <><label>Appearance<select className="field" value={prefs.theme} onChange={e => change({
             theme: e.target.value
-          })}>{['Automatic', 'Light', 'Dark'].map(t => <option key={t}>{t}</option>)}</select></label><button className="link" onClick={() => setDialog('Accessibility')}>Accessibility <ArrowRight size={16} /></button><p>Text matching runs on this device. {csl?'CSL recordings load from GitHub Pages.':'Selecting an online dictionary recording contacts ASL Signbank.'} Voice input may use your browser’s speech service.</p><p>{user ? 'Progress and saved signs sync with your account.' : 'Progress and saved signs stay in this browser.'}</p></>}
+          })}>{['Automatic', 'Light', 'Dark'].map(t => <option key={t}>{t}</option>)}</select></label><button className="link" onClick={() => setDialog('Accessibility')}>Accessibility <ArrowRight size={16} /></button><p>Text matching runs on this device. {bsl?'BSL videos load via SignBSL’s embedded player.':csl?'CSL recordings load from GitHub Pages.':'Selecting an online dictionary recording contacts ASL Signbank.'} Voice input may use your browser’s speech service.</p><p>{user ? 'Progress and saved signs sync with your account.' : 'Progress and saved signs stay in this browser.'}</p></>}
  {dialog === 'Accessibility' && <><label>Text size<select className="field" value={prefs.size} onChange={e => change({
             size: e.target.value
           })}>{['Default', 'Large', 'Larger'].map(t => <option key={t}>{t}</option>)}</select></label>
@@ -494,9 +514,9 @@ export default function Home() {
           })} /> High contrast</label>
  <label><input type="checkbox" checked={prefs.motion} onChange={e => change({
             motion: e.target.checked
-          })} /> Reduce motion</label><p>Choose English or Mandarin for dictation and suggestions. Typed text can use either language. Press Enter to translate or Shift+Enter for a new line. With a playback button focused, use the left and right arrow keys to step through frames.</p></>}
+          })} /> Reduce motion</label><p>Choose English or Mandarin for dictation and suggestions. Typed text can use either language. Press Enter to translate or Shift+Enter for a new line. {bsl?'Use the video controls to slow down or loop a recording.':'With a playback button focused, use the left and right arrow keys to step through frames.'}</p></>}
  {dialog === 'Voice input' && <p>Speech recognition is unavailable in this browser. Use the dictation key on your keyboard in the text box.</p>}
- {dialog === 'Share' && <><p>{portable && !csl ? 'Share the original sign recordings in sequence.' : 'Anyone with site access can open this phrase.'}</p><textarea readOnly className="field" value={link} onFocus={e => e.target.select()} aria-label="Share text" /><div className="row"><button className="primary" onClick={async () => {
+ {dialog === 'Share' && <><p>{portable && asl ? 'Share the original sign recordings in sequence.' : 'Anyone with site access can open this phrase.'}</p><textarea readOnly className="field" value={link} onFocus={e => e.target.select()} aria-label="Share text" /><div className="row"><button className="primary" onClick={async () => {
             try {
               await navigator.clipboard.writeText(link);
               setDialog('');
@@ -512,7 +532,7 @@ export default function Home() {
  {cloud ? <button disabled={!note.trim() || busy} className="primary" onClick={async () => {
           setBusy(true);
           try {
-            await cloud.report((csl?'[CSL] ':'')+entry!.title, note);
+            await cloud.report((bsl?'[BSL] ':csl?'[CSL] ':'')+entry!.title, note);
             setDialog('');
             toast('Report submitted');
           } catch {

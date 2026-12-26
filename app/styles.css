@@ -212,3 +212,21 @@ html:not([style*="100%"])[style] .tile i{max-width:105px}
 .english .targetSelect>svg:first-child:not(.lucide){border-radius:3px;box-shadow:0 0 0 1px var(--line);margin-right:4px}
 .english .targetSelect .lucide-languages{color:var(--blue)}
 .english textarea:lang(zh-CN){line-height:1.55;letter-spacing:0}
+
+.bslPlayer{position:relative;overflow:hidden;max-width:520px;margin:auto;min-width:0}
+.bslPlayer iframe:not([hidden]){display:block}
+.bslPlayer .cslLabel{margin-bottom:0}
+.bslLoading{min-height:190px;display:grid;place-content:center;text-align:center;gap:12px;color:var(--sub)}
+.bslLoading button{justify-self:center}
+.bslActions{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;font-size:.9rem;margin-bottom:6px}
+.bslActions a{margin-left:auto;color:var(--blue)}
+.bslActions select{background:var(--panel,transparent);color:inherit;font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px}
+.bslActions .icon[aria-pressed=true],.bslSteps button[aria-current=true]{color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.bslSteps{position:relative;max-height:110px;overflow:auto;padding:3px;margin:10px 0 0}
+.bslPlayer>small{display:block;color:var(--sub);line-height:1.5}
+.bslNumber video{width:100%;border-radius:14px;margin:12px 0 4px}
+.bslNumber small,.bslDiagram small,.bslLesson{display:block;color:var(--sub);margin:6px 0 12px;font-size:.82rem;line-height:1.5}
+.bslLesson{color:var(--blue);width:fit-content}
+.bslDiagram img{display:block;box-sizing:content-box;margin:12px auto;padding:10px;background:white;max-width:90%;height:auto;border-radius:12px}
+.bslDiagram{text-align:center}
+.bslPlayer .tabs{margin:12px 0}

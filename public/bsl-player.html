@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="origin">
+<title>British Sign Language recording</title>
+<style>
+  html,body,#host{margin:0;width:100%;min-width:0;display:flow-root;overflow:hidden}
+  blockquote{visibility:hidden;margin:0}
+</style>
+<body>
+<div id="host"></div>
+<script>
+  // This frame runs in an opaque origin. Only dictionary keys reach the provider.
+  const options=new URLSearchParams(location.hash.slice(1));
+  const ref=options.get('ref'), word=options.get('word');
+  const host=document.getElementById('host');
+  const send=(type,value)=>parent.postMessage({channel:'signbridge-bsl',type,value},'*');
+  let player;
+  const fail=()=>send('error');
+  function setup(){
+    if(player)return;
+    const root=host.firstElementChild?.shadowRoot;
+    player=root?.querySelector('video');
+    if(!player)return;
+    player.addEventListener('ended',()=>send('ended'));
+    player.addEventListener('error',fail);
+    if(player.error)return fail();
+    player.muted=true;
+    send('widget');
+    const ready=()=>send('ready');
+    if(player.readyState>=1)ready();
+    else player.addEventListener('loadedmetadata',ready,{once:true});
+    player.addEventListener('playing',()=>send('playing'));
+    player.addEventListener('waiting',()=>send('waiting'));
+    player.addEventListener('pause',()=>send('paused'));
+  }
+  addEventListener('message',event=>{
+    if(event.source!==parent)return;
+    if(event.data?.width>0 && event.data.width<=520)host.style.maxWidth=event.data.width+'px';
+    if(!player)return;
+    if(event.data==='play')player.play().catch(()=>send('blocked'));
+    if(event.data==='mirror')player.style.transform='scaleX(-1)';
+    if(event.data==='normal')player.style.transform='';
+  });
+  new ResizeObserver(()=>send('resize',document.body.offsetHeight)).observe(document.body);
+  new MutationObserver(setup).observe(host,{childList:true,subtree:true});
+  host.addEventListener('signbsl:embed-error',fail);
+  if(/^[a-z0-9]{10}$/.test(ref||'')&&/^[a-z-]{1,60}$/.test(word||'')){
+    const quote=document.createElement('blockquote');
+    quote.className='signbsldata-embed';
+    quote.setAttribute('data-vidref',ref);
+    quote.setAttribute('data-wordhint',word);
+    quote.setAttribute('data-eager','');
+    if(options.has('quiz'))quote.setAttribute('data-sd-mode','quiz');
+    const link=document.createElement('a');
+    link.href='https://www.signbsl.com/sign/'+word;
+    link.textContent='Watch on SignBSL';
+    quote.append(link);
+    host.append(quote);
+    const script=document.createElement('script');
+    script.src='https://embed.signbsl.com/widgets.js';
+    script.async=true;
+    script.onerror=fail;
+    document.head.append(script);
+  }else fail();
+</script>
+</body>
+</html>
