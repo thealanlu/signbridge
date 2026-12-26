@@ -4,7 +4,7 @@ An educational American, British and Chinese Sign Language reference for noncomm
 
 ## Input and output languages
 
-Choose English or 中文 · Mandarin on the left and American, British or Chinese Sign Language on the right. Dictation uses the selected spoken language. The translator recognizes either writing system, including some common Traditional Chinese variants. Changing the sign language reruns the current text. Both preferences are stored locally. Shared links specify the input and output choices.
+Choose English or Mandarin Chinese on the left and American, British or Chinese Sign Language on the right. English is the default. The interface stays in English when you select Mandarin for suggestions and dictation. Library search accepts English and Chinese. The translator recognizes either writing system, including some common Traditional Chinese variants. Changing the sign language reruns the current text. Both preferences are stored locally. Shared links specify the input and output choices.
 
 The ASL catalog includes Chinese aliases for all 264 entries. Whole phrases take priority over vocabulary lookup, including negatives and requests. For example, [我不需要水](https://thealanlu.github.io/signbridge/#from=zh&lang=asl&phrase=我不需要水) and [你需要水吗](https://thealanlu.github.io/signbridge/#from=zh&lang=csl&phrase=你需要水吗) resolve to distinct practice sequences. Without a phrase match, Chinese-to-ASL vocabulary lookup uses local aliases and bilingual text labels from NationalCSL-DP to suggest ASL Signbank meanings. All ASL clips come from the ASL catalog or ASL Signbank. The three sign languages have separate media catalogs. Unknown terms and partial coverage remain visible. Review word senses before playback. No unrestricted machine translation or automatic ASL-to-CSL conversion is provided.
 
@@ -18,7 +18,7 @@ The app looks up words locally. The sandboxed player sends dictionary identifier
 
 ## Chinese Sign Language
 
-Choose **Chinese Sign Language (CSL) · 中国手语** in the output header or [open the CSL translator](https://thealanlu.github.io/signbridge/#lang=csl&phrase=Hello). Try “Thank you” or “谢谢”, “I love you” or “我爱你”, and “你好！谢谢。再见！”. The input language control sets the dictation language. Text lookup works in both English and Simplified Chinese. Shared URLs preserve the language and selected dictionary entry. Saved signs and practice progress are scoped by language.
+Choose **Chinese Sign Language (CSL)** in the output header or [open the CSL translator](https://thealanlu.github.io/signbridge/#lang=csl&phrase=Hello). Try “Thank you” or “谢谢”, “I love you” or “我爱你”, and “你好！谢谢。再见！”. The input language control sets the dictation language. Text lookup works in both English and Simplified Chinese. Shared URLs preserve the language and selected dictionary entry. Saved signs and practice progress are scoped by language.
 
 The bilingual index contains 6,707 NationalCSL-DP entries. These are isolated signs from the mainland Chinese national vocabulary. Source glosses may be ambiguous or have several forms. Inspect the Chinese label and source number when choosing a meaning. Phrase examples are unreviewed vocabulary practice sets. Unrecognized phrases use longest-match vocabulary lookup in input order. Missing or ambiguous terms are flagged, and partial sequences wait for a play action. These features cannot establish grammatical CSL sentence translations.
 

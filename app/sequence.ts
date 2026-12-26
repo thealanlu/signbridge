@@ -1,4 +1,4 @@
-import { cslMedia,cslGloss } from './csl';
+import { cslMedia,cslWord } from './csl';
 import { media,gloss } from './catalog';
 
 export type OnlineClip = {label:string; url:string};
@@ -18,7 +18,7 @@ export function makeTrack(ids:number[], online:Record<number,OnlineClip>={},dura
     const start=i && file ? head/file.fps : 0;
     const end=file ? file.seconds-(i===ids.length-1?0:tail/file.fps) : durations[id];
     const seconds=end ? end-start : 0;
-    const item={id,start,seconds,offset:total, label:csl?cslGloss(id):file?gloss(id):online[id].label,
+    const item={id,start,seconds,offset:total, label:csl?cslWord(id).title:file?gloss(id):online[id].label,
       fps:file?.fps, last:file?Math.min((file.count-1)/file.fps-start,seconds-1/file.fps):Math.max(0,seconds-.1)};
     total+=seconds;
     return item;

@@ -29,7 +29,7 @@ const aliases:Record<string,string[]>={
 // Rows are append-only. The numeric IDs are used exclusively for study progress.
 const signs:Sign[]=(recordings as Row[]).map(([slug,title,zh,cat,refs],index)=>{
   const letter=zh.startsWith('字母');
-  return {slug,title,zh,cat,refs,ids:[base+index],usage:zh+' · '+title,
+  return {slug,title,zh,cat,refs,ids:[base+index],usage:refs.length===1?'1 recording':refs.length+' recordings',
     aliases:letter?[]:[...new Set([...(aliases[slug]??[]),...(chinese.get(key(title))??[])])]};
 });
 export const bslWord=(id:number)=>signs[id-base];

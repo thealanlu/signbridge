@@ -121,7 +121,7 @@ export function BslPlayer({entry,blind=false,auto=false,onComplete,onSpell}:{
     if(el&&button)el.scrollTop=button.offsetTop-(el.clientHeight-button.offsetHeight)/2;
   },[index]);
   return <section className="bslPlayer" aria-label="British Sign Language video">
-    {!blind&&<div className="cslLabel"><strong>{word.title} <span lang="zh">{word.zh}</span></strong>
+    {!blind&&<div className="cslLabel"><strong>{word.title}</strong>
       <small>{entry.spell?'BSL fingerspelling':multiple||entry.gap?'Vocabulary practice':'BSL dictionary'}</small></div>}
     {multiple&&<div className="chips bslSteps" ref={chips}>
       {ids.map((id,i)=><button key={i} aria-current={i===index} onClick={()=>jump(i)}>{bslWord(id).title}</button>)}

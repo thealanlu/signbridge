@@ -59,9 +59,10 @@ export function cslMedia(id:number){
 const words:Entry[] = rows.map(([chinese,english],i)=>{
   const zh=String(chinese).replace(/[12]-\d+$/,'');
   const en=String(english).replace(/ \(sign \d-\d\)$/i,'').replace(/\s*\([^)]*$/,'').trim();
-  const [title,...aliases]=(everyday[i]||en||zh).split('|');
+  // This source row contains only the beginning of the English gloss.
+  const [title,...aliases]=(everyday[i]||en||(zh==='决口'?'Breach in a dike':zh)).split('|');
   const cat=topics.findIndex(ids=>ids.includes(i));
-  return {ids:[i+cslBase],title,zh,aliases:[zh,...aliases],usage:zh+' · '+title,cat:cat<0?12:cat};
+  return {ids:[i+cslBase],title,zh,aliases:[zh,...aliases],usage:'CSL dictionary recording',cat:cat<0?12:cat};
 });
 export const cslWord=(id:number)=>words[id-cslBase];
 export const cslGloss=(id:number)=>cslWord(id).zh!;
@@ -71,7 +72,7 @@ allWords.forEach(index);
 const practices:Entry[]=[];
 function phrase(cat:number,en:string,chinese:string,...codes:number[]){
   const [title,...aliases]=en.split('|'),[zh,...other]=chinese.split('|');
-  const e={title,zh,cat,aliases:[zh,...aliases,...other],ids:codes.map(x=>cslBase+x),usage:zh+' · Vocabulary practice'};
+  const e={title,zh,cat,aliases:[zh,...aliases,...other],ids:codes.map(x=>cslBase+x),usage:codes.length+' signs for practice'};
   practices.push(index(e));
 }
 phrase(0,'Hello|Hi|Hey','你好|您好',1925,2092);
@@ -109,7 +110,7 @@ phrase(2,'Do you like coffee?','你喜欢咖啡吗|你喜歡咖啡嗎',1925,2462
 phrase(2,'Do you like tea?','你喜欢茶吗|你喜歡茶嗎',1925,2462,2533);
 phrase(2,'Would you like water?|Do you want water?','你要水吗|你想喝水吗',1925,317,1879);
 phrase(2,'Can we have food together?|Can we eat together?|Can we have a meal together?','我们可以一起吃饭吗|我们可以一起用餐吗',488,2498,3388);
-practices[practices.length-1].gap='together · 一起';
+practices[practices.length-1].gap='together';
 // Whole intents take priority over literal fragments such as 叫 (shout)
  // in a name introduction or 想 (think/want) in a drink request.
 phrase(5,'American Sign Language|ASL','美国手语',832,3545);

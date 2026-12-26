@@ -189,12 +189,11 @@ html:not([style*="100%"])[style] .tile i{max-width:105px}
 .libraryLanguage .targetSelect{padding:5px 13px;background:var(--card);border:1px solid var(--line);border-radius:13px}
 .cslLabel{display:flex;align-items:baseline;gap:3px 12px;flex-wrap:wrap;justify-content:space-between;margin-bottom:12px;overflow-wrap:anywhere}
 .cslLabel strong{font-size:1.1rem;line-height:1.4;max-height:5.8em;overflow:auto}
-.cslLabel strong span{color:var(--teal);margin-left:5px}
 .cslLabel small,.cslMissing{font-size:.84rem;color:var(--sub)}
 .cslMissing{overflow-wrap:anywhere}
 .player:not(.expanded) .cslFilm{aspect-ratio:1.4}
 .cslFilm{background:#10231f}
-.cslMeaning{display:block;font-size:.78rem;line-height:1.25;font-weight:500;max-width:15rem;white-space:normal}
+.cslFilm~.gloss .signStrip button{max-width:15rem;white-space:normal;overflow-wrap:anywhere}
 .cslVariants{padding:0 0 16px}.cslVariants .chips{margin-top:8px}
 .cslVariants [aria-pressed=true]{color:var(--blue);border-color:var(--blue);background:var(--soft)}
 .entry h3,.notes h2,.notes p,.entry p{overflow-wrap:anywhere}

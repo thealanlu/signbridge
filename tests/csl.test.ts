@@ -45,7 +45,8 @@ test('CSL playback and timing never fall through to ASL assets',()=>{
   assert.ok(!/aslsignbank|ASL gloss|in ASL|\/clips\//.test(html));
   const track=makeTrack(entry.ids);
   assert.ok(track.complete && track.items.every(t=>t.fps===5 && t.start===0));
-  assert.equal(track.items[0].label,'我');
+  assert.equal(track.items[0].label,'I');
+  assert.doesNotMatch(html,/\p{Script=Han}/u);
   assert.ok(match('hello')!.ids.every(i=>i<cslBase));
 });
 test('everyday questions preserve CSL practice labels and explicit coverage gaps',()=>{
@@ -53,7 +54,7 @@ test('everyday questions preserve CSL practice labels and explicit coverage gaps
   assert.equal(question,cslPassage("今天你在想什么？")[0].entry);
   assert.equal(question.ids.length,4);
   const meal=cslPassage('Can we have food together?')[0];
-  assert.ok(meal.missing?.includes('together · 一起'));
+  assert.ok(meal.missing?.includes('together'));
   assert.equal(cslSaved(cslKey(meal.entry!))?.gap,meal.entry?.gap);
   assert.ok(!cslSaved('csl:0000-9999'));
 });

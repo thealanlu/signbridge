@@ -1,4 +1,4 @@
-import { cslMedia,cslSource,cslWord } from './csl';
+import { cslMedia,cslSource } from './csl';
 import { bufferWindow, makeTrack, type OnlineClip } from './sequence';
 import { useLayoutEffect, useMemo, useEffect, useRef, useState } from 'react';
 import { Play, Pause, RotateCcw, StepBack, StepForward, Repeat, FlipHorizontal2, Maximize, Minimize, ChevronDown, ExternalLink, ArrowRight } from 'lucide-react';
@@ -257,7 +257,7 @@ export function Player({
  </div>
  {!blind && <>
  <div className="gloss"><button className="switch" role="switch" aria-checked={show} onClick={() => setShow(!show)}>{csl?'CSL signs':online?'Signs':'ASL gloss'} <span /></button>
- {show && <div className="chips signStrip" ref={strip}>{ids.map((n, i) => <button key={i} aria-current={i === at} onClick={() => select(i, 0, true)}>{label(i)}{csl && <span className="cslMeaning">{cslWord(n).title}</span>}</button>)}</div>}
+ {show && <div className="chips signStrip" ref={strip}>{ids.map((n, i) => <button key={i} aria-current={i === at} onClick={() => select(i, 0, true)}>{label(i)}</button>)}</div>}
  {!show && <span className="muted">{entry.title}</span>}</div>
  {available && <button className="link" onClick={() => setModel(!model)}>{model ? 'Show video' : 'Rotate 3D signer'}</button>}
  {online && <a className="clipSource" target="_blank" rel="noreferrer" href={csl?cslSource:'https://aslsignbank.com/dictionary/gloss/'+id+'.html'}>ASL Signbank · {label(at)} <ExternalLink size={13}/></a>}

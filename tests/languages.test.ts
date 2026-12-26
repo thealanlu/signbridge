@@ -6,14 +6,19 @@ import Home from '../app/page';
 import {catalog,gloss,match,media} from '../app/catalog';
 import {chineseForms} from '../app/bilingual';
 import {passage} from '../app/passage';
-import {cslPassage,cslMedia} from '../app/csl';
+import {bslVocabulary,bslPassage} from '../app/bsl';
+import {BslPlayer} from '../app/bsl-player';
+import {Learn} from '../app/learn';
+import {cslCatalog,cslPassage,cslMedia} from '../app/csl';
 import {sequenceFor,findRecords,type RecordRow} from '../app/dictionary';
 import {readFileSync} from 'node:fs';
 const rows=JSON.parse(readFileSync('public/signbank.json','utf8')) as RecordRow[];
 
 test('the ASL default exposes both independent language selectors',()=>{
   const html=renderToStaticMarkup(createElement(Home));
-  for (const label of ['Input language','Sign language','中文 · Mandarin','American Sign Language (ASL)','Chinese Sign Language (CSL)'])assert.ok(html.includes(label));
+  for (const label of ['Input language','Sign language','Mandarin Chinese','British Sign Language (BSL)','American Sign Language (ASL)','Chinese Sign Language (CSL)'])assert.ok(html.includes(label));
+  assert.doesNotMatch(html,/\p{Script=Han}/u);
+  assert.match(html,/<option value="en" selected="">English/);
 });
 test('all ASL catalog items resolve from Chinese without altering recording IDs',()=>{
   for(const entry of catalog){
@@ -51,4 +56,19 @@ test('Chinese vocabulary preserves gaps, negatives, repeated words and selectabl
   assert.deepEqual(result.missing,['xyzzyq']);
   assert.ok(findRecords(rows,'苹果').length>1);
   assert.ok(sequenceFor('最近的地铁站在哪里？',rows).missing.includes('subway station'));
+});
+
+test('library, player and study labels stay in English while Mandarin lookup works',()=>{
+  for (const entry of [...catalog,...cslCatalog,...bslVocabulary]){
+    assert.doesNotMatch(entry.title+' '+entry.usage,/\p{Script=Han}/u);
+  }
+  const entry=bslPassage('谢谢')[0].entry!;
+  assert.equal(entry.title,'Thank you');
+  const result=renderToStaticMarkup(createElement(BslPlayer,{entry}));
+  assert.match(result,/Thank you/);
+  assert.doesNotMatch(result,/\p{Script=Han}/u);
+  for(const options of [{csl:true},{bsl:true},{}]){
+    const learn=renderToStaticMarkup(createElement(Learn,{...options,reviewed:[],mark:()=>{},open:()=>{}}));
+    assert.doesNotMatch(learn,/\p{Script=Han}/u);
+  }
 });

@@ -127,9 +127,9 @@ export function Learn({
                 const right = c === e;
                 setScore([score[0] + Number(right), score[1] + 1]);
                 if (right) mark(e.ids[0]);
-              }}>{c.title}{bsl||csl?' · '+c.zh:''}</button>)}</div>{reveal && <b role="status">{guess === e.title ? 'Correct!' : 'The answer is ' + e.title}</b>}</>}
+              }}>{c.title}</button>)}</div>{reveal && <b role="status">{guess === e.title ? 'Correct!' : 'The answer is ' + e.title}</b>}</>}
  {mode === 2 && blind && <button className="primary" onClick={() => setReveal(true)}>Reveal answer</button>}
- {!blind && <><p>{bsl||csl?e.zh:tips[e.ids[0]]}</p><button className="link" onClick={() => open(e)}>Open in translator <ChevronRight size={16} /></button></>}
+ {!blind && <>{!bsl&&!csl&&<p>{tips[e.ids[0]]}</p>}<button className="link" onClick={() => open(e)}>Open in translator <ChevronRight size={16} /></button></>}
  {mode === 4 && <CameraPractice />}
  <div className="row wrap">{mode !== 3 && !blind && <button className="outline" onClick={() => mark(e.ids[0])}>{reviewed.includes(e.ids[0]) ? 'Practiced ✓' : 'Mark as practiced'}</button>}
  {mode !== 1 && (mode === 4 || reveal) && <button className="primary" onClick={() => {
