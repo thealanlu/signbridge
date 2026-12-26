@@ -209,3 +209,6 @@ html:not([style*="100%"])[style] .tile i{max-width:105px}
   .libraryLanguage{margin-bottom:12px}
 }
 @media(max-width:410px){.targetSelect .hands{display:none}}
+.english .targetSelect>svg:first-child:not(.lucide){border-radius:3px;box-shadow:0 0 0 1px var(--line);margin-right:4px}
+.english .targetSelect .lucide-languages{color:var(--blue)}
+.english textarea:lang(zh-CN){line-height:1.55;letter-spacing:0}

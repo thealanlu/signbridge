@@ -1,5 +1,6 @@
 import rows from './csl-data.json';
-import type {Entry} from './catalog';
+import {match,type Entry} from './catalog';
+import {chineseForms,simplify} from './bilingual';
 import type {Part} from './passage';
 
 export const cslSource='https://doi.org/10.6084/m9.figshare.27261843.v3';
@@ -38,7 +39,7 @@ const everyday:Record<number,string>={
   1925:'You',488:'We|Us',317:'Want|Wants|Would like|想要',3687:'Church|Church building',2498:'Can',
   1224:'Morning|早上',1603:'Morning|早上',2092:'Good',3441:'Birthday',5687:'Birthday'
 };
-const clean=(s:string)=>s.normalize('NFKC').toLowerCase().replace(/[’']/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const clean=(s:string)=>simplify(s).replace(/[’']/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const lookup=new Map<string,Entry[]>();
 function index(e:Entry){
   for(const key of new Set([e.title,...e.aliases].map(clean).filter(Boolean))){
@@ -109,10 +110,47 @@ phrase(2,'Do you like tea?','你喜欢茶吗|你喜歡茶嗎',1925,2462,2533);
 phrase(2,'Would you like water?|Do you want water?','你要水吗|你想喝水吗',1925,317,1879);
 phrase(2,'Can we have food together?|Can we eat together?|Can we have a meal together?','我们可以一起吃饭吗|我们可以一起用餐吗',488,2498,3388);
 practices[practices.length-1].gap='together · 一起';
+// Whole intents take priority over literal fragments such as 叫 (shout)
+ // in a name introduction or 想 (think/want) in a drink request.
+phrase(5,'American Sign Language|ASL','美国手语',832,3545);
+phrase(5,'I am learning ASL.|I am learning American Sign Language','我在学美国手语',1928,4462,832,3545);
+phrase(0,'Hello, how are you?','你好，你好吗？',1925,2092,1925,4525);
+phrase(0,'Thank you, goodbye!','谢谢，再见！',1325,4046);
+phrase(7,'I need help.','我需要帮助。',1928,5610,5094);
+phrase(7,'Do you need help?','你需要帮助吗？',1925,5610,5094);
+phrase(11,'Do you understand?','你明白吗？',1925,1906);
+phrase(11,'Please wait.','请等一下。',3903,3735);
+phrase(2,'I am not hungry.','我不饿。',1928,927,4249);
+phrase(2,'I am not thirsty.','我不渴。',1928,927,5807);
+phrase(8,'I am tired.','我累了。',1928,2455);
+for(const [drink,zh,id] of [['water','水',1879],['tea','茶',2533],['coffee','咖啡',5353]] as const){
+  phrase(2,'I need '+drink,'我需要'+zh,1928,5610,id);
+  phrase(2,'Do you need '+drink+'?','你需要'+zh+'吗',1925,5610,id);
+  phrase(2,'I do not want '+drink+'|I don’t want '+drink,'我不想喝'+zh+'|我不要'+zh,1928,927,317,id);
+  phrase(2,'I do not need '+drink+'|I don’t need '+drink,'我不需要'+zh,1928,927,5610,id);
+  phrase(2,'I do not like '+drink+'|I don’t like '+drink,'我不喜欢'+zh,1928,1201,id);
+  phrase(2,drink+', please','请给我'+zh,3903,id);
+}
+phrase(2,'I want tea|I would like tea','我想喝茶|我要茶',1928,317,2533);
+phrase(2,'Do you want tea?|Would you like tea?','你想喝茶吗',1925,317,2533);
+phrase(2,'Do you want coffee?|Would you like coffee?','你想喝咖啡吗',1925,317,5353);
 export const cslCatalog=[...practices,...allWords];
 export const cslExamples= [practices[0],words[1325],practices[1],practices[6],practices[15],words[4046]];
 // Prefer a curated sense for common words. Otherwise ask the learner to choose.
 export function cslChoices(s:string){return lookup.get(clean(s)) || []}
+// Resolve equivalent wording against CSL entries only. Never copy sign IDs,
+// ordering or alphabet spellings across sign languages.
+function contextualChoices(s:string){
+  const direct=cslChoices(s);
+  if(direct.length)return direct;
+  const intent=match(s);
+  if(!intent||intent.spell)return [];
+  for(const wording of [...chineseForms(intent.title),intent.title]){
+    const equivalents=cslChoices(wording).filter(e=>e.cat!==12);
+    if(equivalents.length)return equivalents;
+  }
+  return [];
+}
 function pick(options:Entry[]){
   if(options.length===1)return options[0];
   return options.find(e=>e.cat<12 && (e.ids.length>1 || everyday[e.ids[0]-cslBase]));
@@ -122,15 +160,16 @@ const byKey=new Map(cslCatalog.map(e=>[cslKey(e),e]));
 export const cslSaved=(key:string)=>byKey.get(key);
 export function cslSearch(list:Entry[],cat:number,query:string){
   const q=clean(query);
-  const hits=list.filter(e=>(cat<0||cat===e.cat)&&(!q||[e.title,...e.aliases,cslCategories[e.cat]].some(x=>clean(x).includes(q))));
-  const exact=new Set(cslChoices(query));
+  const exact=new Set(contextualChoices(query));
+  const hits=list.filter(e=>(cat<0||cat===e.cat)&&(!q||exact.has(e)||[e.title,...e.aliases,cslCategories[e.cat]].some(x=>clean(x).includes(q))));
   return q ? hits.sort((a,b)=>Number(exact.has(b))-Number(exact.has(a))) : hits;
 }
 
 function segments(s:string):Part[]{
   const text=s.trim();
   if(!text)return [];
-  const choices=cslChoices(text);
+  if(/^(?:我叫|我的名字是|my name is\b)/i.test(simplify(text)))return [{text,entry:null}];
+  const choices=contextualChoices(text);
   if(choices.length){
     const entry=pick(choices)??null;
     const missing=entry?.gap?[entry.gap]:undefined;

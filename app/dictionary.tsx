@@ -1,3 +1,5 @@
+import {hasHan,zhKey} from './bilingual';
+import {chineseVocabulary,lookupChinese} from './zh-vocabulary';
 import { useEffect, useMemo, useState } from 'react';
 import { ExternalLink, Play } from 'lucide-react';
 import type { OnlineClip } from './sequence';
@@ -20,7 +22,7 @@ const video = (row:RecordRow) => media[row[0]]
   ? (window.sbMedia?.(media[row[0]].file) || (process.env.NEXT_PUBLIC_BASE_PATH||'')+'/clips/'+media[row[0]].file)
   : 'https://aslsignbank.com/dictionary/protected_media/glossvideo/ASL/'+row[3];
 
-type Word = {word:string; ids:number[]};
+type Word = {word:string; ids:number[];local?:boolean};
 type Bank = {byTerm:Map<string,number[]>; records:Map<number,RecordRow>};
 const cache = new WeakMap<RecordRow[],Bank>();
 function buildIndex(rows:RecordRow[]){
@@ -44,18 +46,20 @@ function buildIndex(rows:RecordRow[]){
 
 export function findRecords(rows:RecordRow[],term:string){
   const {byTerm,records}=buildIndex(rows);
-  return (byTerm.get(normalize(term)) || []).map(id=>records.get(id)!);
+  const key=hasHan(term)?lookupChinese(zhKey(term))?.word:normalize(term);
+  if(!key)return [];
+  return (byTerm.get(key) || []).map(id=>records.get(id)!);
 }
 
 export function sequenceFor(text:string,rows:RecordRow[]){
   const {byTerm,records}=buildIndex(rows);
   const missing:string[]=[], words:Word[]=[];
-  for(const {word,entry} of vocabulary(text)){
+  for(const {word,entry} of hasHan(text)?chineseVocabulary(text):vocabulary(text)){
     const related=byTerm.get(word)||[];
     // Prefer a local mapping, then the exact gloss. When several keyword
     // matches remain without either, ask for a choice before playback.
     const ids=entry ? [entry.ids[0],...related.filter(n=>n!==entry.ids[0])] : related;
-    if(ids.length)words.push({word,ids});else missing.push(word);
+    if(ids.length)words.push({word,ids,...(entry?{local:true}:{})});else missing.push(word);
   }
   return {words,missing:[...new Set(missing)],records};
 }
@@ -69,7 +73,9 @@ function Practice({text,rows}:{text:string;rows:RecordRow[]}){
   const items=words.slice(page*size,(page+1)*size);
   const ids=items.map((w,i)=>choices[page*size+i]??w.ids[0]);
   const online:Record<number,OnlineClip>={};
-  const needsChoice=items.map((w,i)=>!media[ids[i]] && w.ids.length>1 && choices[page*size+i]===undefined && normalize(records.get(ids[i])![1])!==w.word);
+  const needsChoice=items.map((w,i)=>choices[page*size+i]===undefined &&
+    (hasHan(text)?!w.local:!media[ids[i]] && w.ids.length>1) &&
+    normalize(records.get(ids[i])?.[1]??'')!==w.word);
   const uncertain=needsChoice.filter(Boolean).length;
   for(const id of ids)if(!media[id]) {
     const row=records.get(id)!;
@@ -78,10 +84,10 @@ function Practice({text,rows}:{text:string;rows:RecordRow[]}){
   const network=Object.keys(online).length>0;
   if(!ids.length)return <div className="noSigns"><h3>No matching signs yet</h3><p>Try a shorter expression or explore the phrase library.</p></div>;
   const displayName=(id:number)=>media[id]?gloss(id):records.get(id)![1];
-  const editable=items.some(w=>w.ids.length>1);
+  const editable=!!uncertain||items.some(w=>w.ids.length>1);
   return <div className="practice">
     <div className="practiceTitle"><strong>Vocabulary practice</strong><span>{ids.length} {ids.length===1?'sign':'signs'}</span></div>
-    <p className="practiceNote">Individual signs in English order. No full ASL translation.</p>
+    <p className="practiceNote">Individual signs in {hasHan(text)?'input':'English'} order. No full ASL translation.</p>
     {missing.length>0 && <div className="omitted">No recording for {missing.slice(0,6).join(', ')}{missing.length>6?' and '+(missing.length-6)+' more':''}.</div>}
     {words.length>size&&<div className="spread"><button className="link" disabled={!page} onClick={()=>{start(false);setPage(page-1)}}>Previous</button><span>{page+1} / {Math.ceil(words.length/size)}</span><button className="link" disabled={(page+1)*size>=words.length} onClick={()=>{start(false);setPage(page+1)}}>Next</button></div>}
     {(!network || started) && !uncertain ?
@@ -93,7 +99,7 @@ function Practice({text,rows}:{text:string;rows:RecordRow[]}){
       </div>}
     {editable&&<details className="meaningPicker" key={page} open={uncertain>0 || undefined}>
       <summary>Choose meanings</summary>
-      {items.map((w,i)=>w.ids.length>1 && <label key={i}>{w.word}
+      {items.map((w,i)=>(w.ids.length>1 || needsChoice[i]) && <label key={i}>{w.word}
         <select className="field" value={needsChoice[i]?'':ids[i]} onChange={e=>{
           start(false);
           change({...choices,[page*size+i]:Number(e.target.value)});

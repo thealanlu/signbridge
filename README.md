@@ -2,6 +2,12 @@
 
 An educational American and Chinese Sign Language reference for noncommercial use. [Open SignBridge](https://thealanlu.github.io/signbridge/). The source is on `main` and the production export is on `gh-pages`. You can generate a standalone HTML edition with offline ASL playback and online CSL playback. On phones, serve the export over HTTPS. Files apps and chat attachment previews may disable JavaScript.
 
+## Input and output languages
+
+Choose English or 中文 · Mandarin on the left and American Sign Language or Chinese Sign Language on the right. Dictation uses the selected spoken language. The translator recognizes either writing system, including some common Traditional Chinese variants. Changing the sign language reruns the current text. Both preferences are stored locally. Shared links specify the input and output choices.
+
+The ASL catalog includes Chinese aliases for all 264 entries. Whole phrases take priority over vocabulary lookup, including negatives and requests. For example, [我不需要水](https://thealanlu.github.io/signbridge/#from=zh&lang=asl&phrase=我不需要水) and [你需要水吗](https://thealanlu.github.io/signbridge/#from=zh&lang=csl&phrase=你需要水吗) resolve to distinct practice sequences. Without a phrase match, Chinese-to-ASL vocabulary lookup uses local aliases and bilingual text labels from NationalCSL-DP to suggest ASL Signbank meanings. All ASL clips come from the ASL catalog or ASL Signbank. Neither language uses the other’s recordings. Unknown terms and partial coverage remain visible. Review word senses before playback. No unrestricted machine translation or automatic ASL-to-CSL conversion is provided.
+
 ## Chinese Sign Language
 
 Choose **Chinese Sign Language (CSL) · 中国手语** in the output header or [open the CSL translator](https://thealanlu.github.io/signbridge/#lang=csl&phrase=Hello). Try “Thank you” or “谢谢”, “I love you” or “我爱你”, and “你好！谢谢。再见！”. The input language control sets the dictation language. Text lookup works in both English and Simplified Chinese. Shared URLs preserve the language and selected dictionary entry. Saved signs and practice progress are scoped by language.

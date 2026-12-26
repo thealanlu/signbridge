@@ -1,3 +1,4 @@
+import {englishFor,hasHan} from './bilingual';
 import metadata from './media.json';
 export const media: Record<number, {
   file: string;
@@ -342,6 +343,13 @@ export function spell(word: string): Entry | null {
   };
 }
 export function match(value: string): Entry | null {
+  if(hasHan(value)){
+    const title=englishFor(value);
+    if(title)return lookup.get(normalize(title))??null;
+    const intro=value.trim().match(/^(?:我叫|我的名字是)\s*([a-z]{1,24})[。.!！]?$/i);
+    if(intro)return match('My name is '+intro[1]);
+    return null;
+  }
   const direct = lookup.get(normalize(value));
   if (direct) return direct;
   const name = value.trim().match(/^my name is ([a-z]{1,24})[.!]?$/i);

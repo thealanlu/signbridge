@@ -8,7 +8,7 @@ export type Part = { text: string; entry: Entry | null; choices?: Entry[]; missi
 function clauses(text: string): Part[] {
   const entry = match(text);
   if (entry) return [{ text, entry }];
-  const pieces = text.split(/,\s+|\s+and\s+/i);
+  const pieces = text.split(/[，、]|,\s*|\s+and\s+/i);
   if (pieces.length > 1 && pieces.length <= 8) {
     const parts = pieces.map(s => ({ text: s.trim(), entry: match(s) }));
     if (parts.every(p => p.entry && (p.entry.ids.length > 1 || [482,425,1198,1325].includes(p.entry.ids[0])))) return parts;
@@ -41,7 +41,7 @@ function clauses(text: string): Part[] {
 
 export function passage(input: string): Part[] {
   const parts: Part[] = [];
-  for (const line of input.trim().split(/[\r\n;]+/)) {
+  for (const line of input.trim().split(/[\r\n;；]+|(?<=[。！？])\s*/u)) {
     // Split on sentence boundaries even when the next sentence starts
     // lowercase. Keep decimals, common honorifics and initials intact.
     const chunks = line.split(/(?<=[.!?])\s+/);
