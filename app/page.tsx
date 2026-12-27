@@ -33,8 +33,7 @@ declare global {
 }
 const navigation = ['Translate', 'Phrase library', 'Learn', 'Saved'],
   icons = [MessageCircle, BookOpen, GraduationCap, Bookmark];
-const first = catalog[0],
-  defaults = {
+const defaults = {
     theme: 'Automatic',
     size: 'Default',
     contrast: false,
@@ -122,8 +121,8 @@ export default function Home() {
   const playback=useRef({speed:1,mirror:false,gloss:true});
   const [dirty, setDirty] = useState(false);
   const [tab, setTab] = useState(0),
-    [input, setInput] = useState(first.title),
-    [entry, setEntry] = useState<Entry | null>(first),
+    [input, setInput] = useState(''),
+    [entry, setEntry] = useState<Entry | null>(null),
     [revision, setRevision] = useState(0),
     [dialog, setDialog] = useState(''),
     [prefs, setPrefs] = useState(defaults),
@@ -159,6 +158,13 @@ export default function Home() {
     audio.current=null;
     recorder?.abort();
     listen(false);
+  }
+  function clearTranslation() {
+    cancelVoice();
+    setDirty(false);
+    request.current++; setParts([]); setPosition(0); setInput('');
+    setEntry(null);
+    setAi([]);
   }
   function navigate(i: number, c = -1) {
     cancelVoice();
@@ -249,15 +255,14 @@ export default function Home() {
       const source=params.get('from');
       const zh=source==='zh'||(source!=='en'&&(q?hasHan(q):read<string>('input-language','en')==='zh'));
       setMandarin(zh);
-      if(q && q.length<=limit){
+      if(q?.trim() && q.length<=limit){
         const selected=chinese && cslSaved(params.get('key')||'');
         if(selected && [selected.title,selected.zh,...selected.aliases].includes(q))load(selected,q);
         else {navigate(0);translate(q,output)}
-      }else if(output==='bsl')load(bslExamples[0],displayText(bslExamples[0],zh));
-      else if(chinese)load(cslExamples[0],displayText(cslExamples[0],zh));
-      else if(event)load(first,displayText(first,zh));
-      else if(zh)setInput(displayText(first,true));
-
+      } else if (event) {
+        clearTranslation();
+        navigate(0);
+      }
     }
     route();
     window.addEventListener('hashchange', route);
@@ -368,22 +373,21 @@ export default function Home() {
   const partial=parts[position]?.missing ?? (entry?.gap?[entry.gap]:undefined);
   const senses=csl?(parts[position]?.choices || (entry?.ids.length===1?cslChoices(entry.title):[])):[];
   const variants=senses.length>1?senses:[];
-  const waiting = entry === null;
-  const prompt = waiting && !input.trim();
+  const blank = !input.trim();
   const relatedMeal=/^(?:are you|will you be|r u) (?:free|available) for (breakfast|lunch|dinner)$/i.exec(normalize(selection))?.[1];
   const report = (bsl?'BSL · ':csl?'NationalCSL-DP · ':'ASL · ')+'SignBridge correction\nPhrase: ' + (entry?.title || '') + '\nRecordings: ' + (bsl?entry?.ids.map(bslUrl):csl?entry?.ids.map(cslCode):entry?.ids)?.join(', ') + '\n' + note;
   const localSpell = !asl?null:spell(selection.trim());
   const autoPlay=revision>0&&!partial?.length&&!prefs.motion&&typeof window!=='undefined'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const practice=entry&&(entry.ids.length>1||!!partial?.length);
-  const emptyResult = prompt || !asl ? <div className="unavailable lookup"><BookMarked size={36}/>
- <h2>{prompt?'Ready to sign':variants.length?'Choose a meaning':'No reliable '+lang.toUpperCase()+' match'}</h2>
- <p>{prompt?'Enter a word or sentence in English or Chinese.':variants.length?'Choose a dictionary entry below to see the recording.':bsl?'Try a shorter phrase, or type “Spell” followed by a name in Latin letters.':'Try a shorter phrase or search the phrase library.'}</p>
+  const emptyResult = blank ? null : !asl ? <div className="unavailable lookup"><BookMarked size={36}/>
+ <h2>{variants.length?'Choose a meaning':'No reliable '+lang.toUpperCase()+' match'}</h2>
+ <p>{variants.length?'Choose a dictionary entry below to see the recording.':bsl?'Try a shorter phrase, or type “Spell” followed by a name in Latin letters.':'Try a shorter phrase or search the phrase library.'}</p>
  <button className="link" onClick={()=>navigate(1)}>Browse phrase library <ArrowRight size={16}/></button></div> : <div className="unavailable lookup"><Dictionary key={revision} text={selection}/>
- {cloud?.generate && !hasHan(selection) && !prompt && <Generation key={"ai"+revision} text={selection} generate={cloud.generate}/> }
+ {cloud?.generate && !hasHan(selection) && <Generation key={"ai"+revision} text={selection} generate={cloud.generate}/> }
  {relatedMeal && <div className="wordStudy"><h3>Asking someone to join you?</h3><p>This related phrase is an invitation. It does not ask about availability.</p><button className="outline" onClick={()=>{const q='Would you like to join me for '+relatedMeal+'?';load(match(q)!,q)}}>Would you like to join me for {relatedMeal}?</button></div>}
 
- {!prompt && localSpell && <button className="outline" onClick={() => load(localSpell, 'Spell ' + localSpell.title)}>Fingerspell “{localSpell.title}”</button>}
- {cloud?.suggest && !hasHan(selection) && !prompt && selection.length<=500 && <><button disabled={busy} className="outline" onClick={async () => {
+ {localSpell && <button className="outline" onClick={() => load(localSpell, 'Spell ' + localSpell.title)}>Fingerspell “{localSpell.title}”</button>}
+ {cloud?.suggest && !hasHan(selection) && selection.length<=500 && <><button disabled={busy} className="outline" onClick={async () => {
         const key = ++request.current;
         setBusy(true);
         try {
@@ -409,15 +413,11 @@ export default function Home() {
  <section className="english">
  <div className="head"><h2><label className="targetSelect">{mandarin?<Languages size={21}/>:<FlagUS />}{mandarin?'Mandarin Chinese':'English'}<ChevronDown size={17}/>
  <select aria-label="Input language" value={mandarin?'zh':'en'} onChange={ev=>switchInput(ev.target.value==='zh')}><option value="en">English</option><option value="zh">Mandarin Chinese</option></select></label></h2><button className="icon" aria-label="Clear text" onClick={() => {
-                cancelVoice();
-                setDirty(false);
-                request.current++; setParts([]); setPosition(0); setInput('');
-                setEntry(null);
-                setAi([]);
+                clearTranslation();
                 field.current?.focus();
               }}><X /></button><span className="direction"><ArrowRight /></span></div>
  <div className="englishBody">
- <textarea ref={field} aria-label={mandarin?'Chinese text':'English text'} lang={mandarin?'zh-CN':'en'} maxLength={limit} readOnly={listening} className={input.length>90 ? "longInput" : ""} placeholder={mandarin?'Enter a word or sentence in Chinese':'Enter a word, sentence or speech'} value={input} onChange={e => {
+ <textarea ref={field} aria-label={mandarin?'Chinese text':'English text'} lang={mandarin?'zh-CN':'en'} maxLength={limit} readOnly={listening} className={input.length>90 ? "longInput" : ""} value={input} onChange={e => {
                 setParts([]); setPosition(0); setInput(e.target.value);
                 setDirty(true);
                 setEntry(null);
@@ -454,7 +454,7 @@ export default function Home() {
                     setDialog('Share');
                   }
                 }}><Share2 /></button></div></div>
- <div className="result">
+ <div className="result" data-blank={blank}>
  {parts.length>1 && <div className="nowReading" aria-live="polite"><strong>{position+1} / {parts.length}</strong><span>{selection}</span></div>}
  {entry&&!review&&<div className="modeLabel">
    {practice?<Layers size={16}/>:<BookOpen size={16}/>}
@@ -462,13 +462,13 @@ export default function Home() {
    {!entry.spell&&entry.title!==selection&&(hasHan(selection)||normalize(selection)!==normalize(entry.title))&&<span>{entry.title}</span>}
  </div>}
  {!!partial?.length&&entry&&<p className="omitted">No recording for {partial.join(' · ')}. Only the available signs will play.</p>}
- <span className="sr-only" role="status">{entry?'Showing '+entry.title:dirty||prompt?'':'Individual signs available for study when matched'}</span>
+ <span className="sr-only" role="status">{entry?'Showing '+entry.title:dirty||blank?'':'Individual signs available for study when matched'}</span>
  {review ? <Approved key={revision} review={review} onComplete={()=>showPart(position+1)}/> :
   entry ? bsl ? <BslPlayer key={lang+revision} entry={entry} preferences={playback.current} auto={autoPlay}
     onSpell={entry.zh&&!entry.spell&&bslSpell(entry.title)?()=>load(bslSpell(entry.title)!):undefined}
     onComplete={()=>showPart(position+1)}/> :
     <Player key={lang+revision} entry={entry} compact prefetch={parts[position+1]?.entry?.ids[0]} preferences={playback.current} onComplete={()=>showPart(position+1)} auto={autoPlay}/> :
-  dirty&&input.trim() ? <div className="unavailable"><h2>Ready to translate</h2><p>Select Translate or press Enter.</p></div> : emptyResult}
+  dirty&&!blank ? <div className="unavailable"><h2>Ready to translate</h2><p>Select Translate or press Enter.</p></div> : emptyResult}
  {!!variants.length && <div className="cslVariants"><small>Dictionary entries</small><div className="chips">{variants.map(v=>
    <button key={cslKey(v)} aria-pressed={entry===v} onClick={()=>{
      if(parts.length){const updated=parts.map((p,i)=>i===position?{...p,entry:v,choices:variants,missing:v.gap?[v.gap]:undefined}:p);setParts(updated);showPart(position,updated)}

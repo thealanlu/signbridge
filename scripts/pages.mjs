@@ -13,8 +13,10 @@ copyFileSync('SOURCES.md','out/SOURCES.md')
 copyFileSync('NOTICE','out/NOTICE')
 copyFileSync('LICENSE','out/LICENSE')
 const html=readFileSync('out/index.html','utf8')
-for(const name of ['/_next/static/', '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png', '/hello.jpg', '/topics.webp', '/signbank.json', '/clips/HELLO-482.mp4']){
-  if(name==='/signbank.json'){assert.ok(existsSync('out'+name));continue}
+assert.match(html, /<textarea[^>]*><\/textarea>/)
+assert.doesNotMatch(html, /<textarea[^>]*placeholder=|<video\b|<iframe\b|\/hello\.jpg|\/clips\/HELLO-482\.mp4/)
+for (const asset of ['signbank.json','hello.jpg','clips/HELLO-482.mp4']) assert.ok(existsSync('out/'+asset),asset)
+for(const name of ['/_next/static/', '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png', '/topics.webp']){
   assert.ok(html.includes(basePath + name), 'Missing base path for '+name)
 }
 for (const [,p] of html.matchAll(/(?:src|href)="(\/[^"]+)"/g)) {

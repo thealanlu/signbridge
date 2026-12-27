@@ -6,9 +6,16 @@ import Home from '../app/page';
 import { Player } from '../app/player';
 import { Learn } from '../app/learn';
 import { catalog, media, spell } from '../app/catalog';
-test('translator renders the default phrase, real media, controls and topics', () => {
+test('translator opens blank with optional suggestions outside the input', () => {
   const html = renderToStaticMarkup(createElement(Home));
-  for (const str of ['Hello, how are you?', 'HELLO-482.mp4', 'Sign 1 of 3', 'Previous frame', 'Next frame', 'Loop', 'Replay', 'Mirror', 'Full screen', 'Playback speed', 'Learn', 'Saved', 'Try a phrase', 'View library']) assert.ok(html.includes(str), str);
+  assert.match(html, /<textarea[^>]*><\/textarea>/);
+  assert.match(html, /<button[^>]*disabled[^>]*>Translate /);
+  assert.doesNotMatch(html, /<textarea[^>]*placeholder=|Hello, how are you\?|<video\b|<iframe\b|Ready to sign|Ready to translate|Sign breakdown/);
+  for (const str of ['0 / 20,000', 'Learn', 'Saved', 'Try a phrase', 'View library']) assert.ok(html.includes(str), str);
+});
+test('selecting a phrase provides real media and playback controls', () => {
+  const html = renderToStaticMarkup(createElement(Player, { entry: catalog[0], compact: true }));
+  for (const str of ['HELLO-482.mp4', 'Sign 1 of 3', 'Previous frame', 'Next frame', 'Loop', 'Replay', 'Mirror', 'Full screen', 'Playback speed']) assert.ok(html.includes(str), str);
   assert.ok(!html.includes('Rotate 3D signer'));
 });
 test('all catalog players resolve a real first clip, labels and sources', () => {
