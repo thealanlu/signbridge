@@ -4,7 +4,7 @@ An educational sign language reference for noncommercial use. [Open SignBridge](
 
 ## Input and output languages
 
-Choose English, Mandarin Chinese or French for typing, dictation and suggestions. Select ASL, Auslan, BSL, CSL or LSF independently. The site interface stays in English. Language preferences persist locally and shared links include both selections. French dictation requires browser support for fr-FR.
+Choose US, UK or Australian English, Mandarin Chinese or French for typing, dictation and suggestions. Each input can be paired with ASL, Auslan, BSL, CSL or LSF. Try [French to CSL](https://thealanlu.github.io/signbridge/#from=fr&lang=csl&phrase=Bonjour) or [Australian English to ASL](https://thealanlu.github.io/signbridge/#from=en-AU&lang=asl&phrase=G%27day). The input choice sets the recognition locale and enables regional expressions such as “G’day” and “Where’s the loo?”. The site interface stays in English. Language preferences persist locally and shared links include both selections. French dictation requires browser support for fr-FR.
 
 ## French Sign Language and Auslan
 

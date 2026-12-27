@@ -1,20 +1,21 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Layers, ChevronDown, MessageCircle, BookOpen, GraduationCap, Bookmark, Settings, Accessibility, X, ArrowRight, Share2, Mic, Lightbulb, Flag, Search, BookMarked, ExternalLink, UserRound, Square, Check, Info, Shuffle } from 'lucide-react';
 import { catalog, categories, Entry, normalize, match, spell, tips, gloss } from './catalog';
 import { cslCatalog, cslPassage, cslSearch, cslSaved, cslKey, cslWord, cslCode, cslSource, cslExamples, cslCategories, cslChoices } from './csl';
 import {localMedia,localSigns} from './localSigns';
-import {frenchLabel,englishLabel,frenchPassage} from './french';
+import {frenchLabel,englishLabel} from './french';
+import {inputs,sourceCodes,sourceFor,translateText,inputExamples,regionalMeaning,type Source,type Target} from './inputLanguages';
 import {chineseForms,hasHan,zhKey} from './bilingual';
-import {bslSpell,bslVocabulary,bslExamples,bslWord,bslUrl,bslSaved,bslSearch,bslKey,bslPassage} from './bsl';
+import {bslSpell,bslVocabulary,bslExamples,bslWord,bslUrl,bslSaved,bslSearch,bslKey} from './bsl';
 import {BslPlayer} from './bsl-player';
 import { Player } from './player';
 import { Generation } from './generation';
 import { Approved, approved } from './approved';
 import { Dictionary } from './dictionary';
 import { Queue } from './queue';
-import { passage, limit, type Part } from './passage';
+import { limit, type Part } from './passage';
 import { Learn } from './learn';
 type Profile = {
   saved: string[];
@@ -45,13 +46,8 @@ const empty: Profile = {
   saved: [],
   reviewed: []
 };
-const flags = { en: '🇺🇸', zh: '🇨🇳', fr:'🇫🇷', lsf:'🇫🇷', auslan:'🇦🇺', asl: '🇺🇸', bsl: '🇬🇧', csl: '🇨🇳' };
-const sources = { en: 'English', zh: 'Mandarin Chinese', fr:'French' };
-type Source=keyof typeof sources;
-const locale={en:'en-US',zh:'zh-CN',fr:'fr-FR'};
-function sourceFor(value:string|null):Source{return value==='fr'||value==='zh'?value:'en'}
+const flags = { lsf:'🇫🇷', auslan:'🇦🇺', asl:'🇺🇸', bsl:'🇬🇧', csl:'🇨🇳' };
 const targets={auslan:'Auslan',lsf:'French Sign Language',asl:'American Sign Language',csl:'Chinese Sign Language',bsl:'British Sign Language'};
-type Target=keyof typeof targets;
 function targetFor(value:string|null):Target{return value==='auslan'||value==='lsf'||value==='bsl'||value==='csl'?value:'asl'}
 const suggestions = ['What’s on your mind today?', 'Can we have food together?', 'What is your name?', 'Nice to meet you!', 'Thank you!', 'I am learning ASL.', 'Can you repeat that?'];
 function displayText(e:Entry,source:Source){
@@ -79,8 +75,8 @@ function read<T>(name: string, fallback: T): T {
     return fallback;
   }
 }
-function LanguageFlag({code}: {code: keyof typeof flags}) {
-  return <span className="languageFlag" aria-hidden="true">{flags[code]}</span>;
+function LanguageFlag({flag}: {flag:string}) {
+  return <span className="languageFlag" aria-hidden="true">{flag}</span>;
 }
 function Top({
   tab,
@@ -207,9 +203,7 @@ export default function Home() {
   function translate(text=input,output=lang,source=sourceCode){
     if(audio.current){audio.current.stop();return}
     if (!text.trim())return;
-    const resolve=output==='lsf'||output==='auslan'?localSigns[output].passage:
-      output==='bsl'?bslPassage:output==='csl'?cslPassage:passage;
-    const list=source==='fr'?frenchPassage(text,resolve):resolve(text);
+    const list=translateText(text,source,output);
     setDirty(false);
     setInput(text);
     setParts(list);
@@ -329,7 +323,7 @@ export default function Home() {
     if(!SpeechInput){setDialog('Voice input');return}
     try{
       const s=audio.current=new SpeechInput();
-      s.lang=locale[sourceCode];
+      s.lang=inputs[sourceCode].locale;
       s.continuous=true;
       s.interimResults=true;
       let finalText='', preview='', capped=false;
@@ -369,14 +363,15 @@ export default function Home() {
     return item?[item]:[];
   }):[];
   const items=tab===3?saved:library;
-  const searchText=englishLabel(query)??query;
+  const searchText=regionalMeaning(query,sourceCode)??englishLabel(query)??query;
+  const examples=useMemo(()=>inputExamples(sourceCode,lang),[sourceCode,lang]);
   const filterKey=hasHan(searchText)?zhKey(searchText):normalize(searchText);
   const filtered=tab!==1&&tab!==3?[]:local?local.search(items,cat,searchText):bsl?bslSearch(items,cat,searchText):csl?cslSearch(items,cat,searchText):items.filter(e =>
     (cat === -1 || e.cat === cat) && (hasHan(query)
       ? chineseForms(e.title).some(x=>zhKey(x).includes(filterKey))
       : [e.title,...e.aliases,categories[e.cat]].some(x=>normalize(x).includes(filterKey))));
   const target=<label className="targetSelect">
-    <LanguageFlag code={lang}/>
+    <LanguageFlag flag={flags[lang]}/>
     <span>{targets[lang]}</span><ChevronDown size={17} aria-hidden="true"/>
     <select aria-label="Sign language" value={lang} onChange={ev=>switchLanguage(targetFor(ev.target.value))}>
       {(['asl','auslan','bsl','csl','lsf'] as const).map(code => {
@@ -423,18 +418,18 @@ export default function Home() {
  <Top tab={tab} navigate={navigate} dialog={setDialog} cloud={!!cloud} />
  <main>
  {tab!==0 && <div className="libraryLanguage">{target}</div>}
- {tab === 0 ? <><h1 className="sr-only">{sources[sourceCode]+' to '+(targets[lang])}</h1>
+ {tab === 0 ? <><h1 className="sr-only">{inputs[sourceCode].name+' to '+(targets[lang])}</h1>
  <div className="split translate">
  <section className="english">
- <div className="head"><h2><label className="targetSelect"><LanguageFlag code={sourceCode}/><span>{sources[sourceCode]}</span><ChevronDown size={17} aria-hidden="true"/>
+ <div className="head"><h2><label className="targetSelect"><LanguageFlag flag={inputs[sourceCode].flag}/><span>{inputs[sourceCode].name}</span><ChevronDown size={17} aria-hidden="true"/>
  <select aria-label="Input language" value={sourceCode} onChange={ev=>switchInput(sourceFor(ev.target.value))}>
-   {(['en','zh','fr'] as const).map(code=><option key={code} value={code} aria-label={sources[code]}>{flags[code]} {sources[code]}</option>)}
+   {sourceCodes.map(code=><option key={code} value={code} aria-label={inputs[code].name}>{inputs[code].flag} {inputs[code].name}</option>)}
  </select></label></h2><button className="icon" aria-label="Clear text" onClick={() => {
                 clearTranslation();
                 field.current?.focus();
               }}><X /></button><span className="direction"><ArrowRight /></span></div>
  <div className="englishBody">
- <textarea ref={field} placeholder="Enter a word or sentence…" aria-label={mandarin?'Chinese text':sources[sourceCode]+' text'} lang={locale[sourceCode]} maxLength={limit} readOnly={listening} className={input.length>90 ? "longInput" : ""} value={input} onChange={e => {
+ <textarea ref={field} placeholder="Enter a word or sentence…" aria-label={mandarin?'Chinese text':inputs[sourceCode].name+' text'} lang={inputs[sourceCode].locale} maxLength={limit} readOnly={listening} className={input.length>90 ? "longInput" : ""} value={input} onChange={e => {
                 setParts([]); setPosition(0); setInput(e.target.value);
                 setDirty(true);
                 setEntry(null);
@@ -446,12 +441,9 @@ export default function Home() {
                   translate();
                 }
               }} />
- <div className="inputActions"><button className="mic icon" aria-label={listening ? 'Stop listening' : 'Voice input'} title={mic ? 'Dictate in '+sources[sourceCode] : 'Voice input options'} aria-pressed={listening} onClick={dictate}>{listening ? <Square fill="currentColor" /> : <Mic />}</button><span>{listening ? 'Listening…' : input.length.toLocaleString('en-US') + ' / 20,000'}</span>
+ <div className="inputActions"><button className="mic icon" aria-label={listening ? 'Stop listening' : 'Voice input'} title={mic ? 'Dictate in '+inputs[sourceCode].name : 'Voice input options'} aria-pressed={listening} onClick={dictate}>{listening ? <Square fill="currentColor" /> : <Mic />}</button><span>{listening ? 'Listening…' : input.length.toLocaleString('en-US') + ' / 20,000'}</span>
  <button className="primary" disabled={listening || !input.trim()} onClick={() => translate()}>Translate <ArrowRight size={20} /></button></div>
- {parts.length>1 ? <Queue parts={parts} position={position} select={showPart}/> : <div className="suggest"><h3><Lightbulb />Try a phrase</h3><div className="chips" lang={locale[sourceCode]}>{french?['Bonjour','Merci','Comment ça va ?','Au revoir','Pardon','Oui','Non'].filter(t=>{
-   const resolve=local?local.passage:bsl?bslPassage:csl?cslPassage:passage;
-   return !!frenchPassage(t,resolve)[0]?.entry;
- }).map(t=><button key={t} onClick={()=>translate(t)}>{t}</button>):!asl?(local?local.examples:bsl?bslExamples:cslExamples).map(e=><button key={e.title} onClick={()=>load(e)}>{mandarin?e.zh:e.title}</button>):suggestions.map(t => {
+ {parts.length>1 ? <Queue parts={parts} position={position} select={showPart}/> : <div className="suggest"><h3><Lightbulb />Try a phrase</h3><div className="chips" lang={inputs[sourceCode].locale}>{examples?examples.map(t=><button key={t} onClick={()=>translate(t)}>{t}</button>):!asl?(local?local.examples:bsl?bslExamples:cslExamples).map(e=><button key={e.title} onClick={()=>load(e)}>{mandarin?e.zh:e.title}</button>):suggestions.map(t => {
    const e=match(t)!;
    const label=mandarin?displayText(e,'zh'):t;
    return <button key={t} onClick={()=>load(e,label)}>{label}</button>
@@ -463,7 +455,7 @@ export default function Home() {
  <section className="asl"><div className="head"><h2>{target}</h2>
  <div className="row"><button className="icon" aria-label={active ? 'Remove from saved' : 'Save phrase'} title={active ? 'Unsave' : 'Save'} disabled={!entry} aria-pressed={!!active} onClick={() => entry && save(entry)}><Bookmark fill={active ? 'currentColor' : 'none'} /></button><button className="icon" aria-label="Share" title="Share" disabled={!entry} onClick={() => {
                   if (entry) {
-                    if(local || bsl || french){
+                    if(local || bsl || french || sourceCode==='en-GB' || sourceCode==='en-AU'){
                       const params=new URLSearchParams({lang,from:french&&!englishLabel(selection)?'en':sourceCode,phrase:selection});
                       if(csl&&cslSaved(cslKey(entry))===entry)params.set('key',cslKey(entry));
                       setLink((portable?'https://thealanlu.github.io/signbridge/':location.origin+location.pathname)+'#'+params);
@@ -553,7 +545,7 @@ export default function Home() {
           })} /> High contrast</label>
  <label><input type="checkbox" checked={prefs.motion} onChange={e => change({
             motion: e.target.checked
-          })} /> Reduce motion</label><p>Choose English, Mandarin or French for typing, dictation and suggestions. Press Enter to translate or Shift+Enter for a new line. {bsl?'Use the video controls to slow down or loop a recording.':'With a playback button focused, use the left and right arrow keys to step through frames.'}</p></>}
+          })} /> Reduce motion</label><p>Choose US, UK or Australian English, Mandarin or French for typing and dictation. Each input works with any sign language. Press Enter to translate or Shift+Enter for a new line. {bsl?'Use the video controls to slow down or loop a recording.':'With a playback button focused, use the left and right arrow keys to step through frames.'}</p></>}
  {dialog === 'Voice input' && <p>Speech recognition is unavailable in this browser. Use the dictation key on your keyboard in the text box.</p>}
  {dialog === 'Share' && <><p>{portable && asl ? 'Share the original sign recordings in sequence.' : 'Anyone with site access can open this phrase.'}</p><textarea readOnly className="field" value={link} onFocus={e => e.target.select()} aria-label="Share text" /><div className="row"><button className="primary" onClick={async () => {
             try {

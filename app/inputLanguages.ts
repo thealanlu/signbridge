@@ -1,0 +1,71 @@
+import {passage,type Part} from './passage';
+import {bslPassage} from './bsl';
+import {cslPassage} from './csl';
+import {frenchPassage} from './french';
+import {localSigns} from './localSigns';
+
+export const inputs={
+  en:{name:'English (US)',flag:'🇺🇸',locale:'en-US'},
+  'en-GB':{name:'English (UK)',flag:'🇬🇧',locale:'en-GB'},
+  'en-AU':{name:'English (AU)',flag:'🇦🇺',locale:'en-AU'},
+  zh:{name:'Mandarin Chinese',flag:'🇨🇳',locale:'zh-CN'},
+  fr:{name:'French',flag:'🇫🇷',locale:'fr-FR'}
+} as const;
+export type Source=keyof typeof inputs;
+export const sourceCodes=Object.keys(inputs) as Source[];
+export function sourceFor(value:string|null):Source{
+  return sourceCodes.find(code=>code===value||inputs[code].locale===value)??'en';
+}
+
+// Only substitute whole expressions. Keep the text people typed in the
+// input, playback queue and share URL, even when a regional alias matches.
+const shared:Record<string,string>={
+  'aeroplane':'Airplane','colour':'Color',
+  'loo':'Toilet','where is the loo':'Where is the toilet?',
+  'where’s the loo':'Where is the toilet?', 'ta':'Thank you',
+  'i’m knackered':'I am tired','i am knackered':'I am tired'
+};
+const australia:Record<string,string>={
+  'g’day':'Hello','gday':'Hello',
+  'how are you going':'How are you?','how’re you going':'How are you?',
+  'thanks heaps':'Thank you',
+  'arvo':'Afternoon'
+};
+const examples={
+  fr:['Bonjour','Merci','Comment ça va ?','Je voudrais de l’eau','Au revoir','Pardon','Oui','Non'],
+  'en-GB':['Hello','How are you?','Ta!','Where’s the loo?','I’m knackered','See you soon','Goodbye'],
+  'en-AU':['G’day!','How are you going?','Thanks heaps!','Water, please','I’m happy','Goodbye']
+};
+export function regionalMeaning(text:string,code:Source){
+  if(code!=='en-GB'&&code!=='en-AU')return;
+  const key=text.trim().toLowerCase().replace(/'/g,'’').replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+  if(code==='en-AU'&&Object.hasOwn(australia,key))return australia[key];
+  if(Object.hasOwn(shared,key))return shared[key];
+}
+function regionalPassage(input:string,code:Source,resolve:(s:string)=>Part[]):Part[]{
+  if(code!=='en-GB' && code!=='en-AU')return resolve(input);
+  const chunks=input.split(/(?<=[.!?])\s+|[\r\n;]+/u).map(s=>s.trim()).filter(Boolean);
+  if(!chunks.some(text=>regionalMeaning(text,code)))return resolve(input);
+  return chunks.flatMap(text=>{
+    const term=regionalMeaning(text,code);
+    return term?resolve(term).map(p=>({...p,text})):resolve(text);
+  });
+}
+
+const resolvers={
+  asl:passage, auslan:localSigns.auslan.passage, bsl:bslPassage,
+  csl:cslPassage, lsf:localSigns.lsf.passage
+};
+export type Target=keyof typeof resolvers;
+export function translateText(text:string,source:Source,target:Target):Part[]{
+  const resolve=resolvers[target];
+  return source==='fr'?frenchPassage(text,resolve):regionalPassage(text,source,resolve);
+}
+
+export function inputExamples(source:Source,target:Target){
+  if(source==='en'||source==='zh')return null;
+  return examples[source].filter(text=>{
+    const parts=translateText(text,source,target);
+    return parts.length===1 && !!parts[0].entry && !parts[0].missing?.length && !parts[0].entry.gap;
+  });
+}

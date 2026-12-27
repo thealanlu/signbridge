@@ -51,6 +51,39 @@ add('Father','Père','Papa');
 add('Mother','Mère','Maman');
 add('Happy birthday','Joyeux anniversaire','Bon anniversaire');
 add('Help','Aide','Au secours');
+add('I need help','J’ai besoin d’aide');
+add('Please help me','Aidez-moi s’il vous plaît','Aide-moi s’il te plaît');
+add('Do you need help?','Avez-vous besoin d’aide ?','As-tu besoin d’aide ?');
+add('Do you understand?','Comprenez-vous ?','Tu comprends ?','Vous comprenez ?');
+add('Please wait','Attendez s’il vous plaît','Attends s’il te plaît');
+add('See you tomorrow','À demain','A demain');
+add('I am a teacher','Je suis professeur','Je suis enseignant','Je suis enseignante');
+add('I am not hungry','Je n’ai pas faim');
+add('I am not thirsty','Je n’ai pas soif');
+add('Sign language','Langue des signes','La langue des signes');
+add('American Sign Language','Langue des signes américaine','ASL');
+add('Chinese Sign Language','Langue des signes chinoise','CSL');
+add('British Sign Language','Langue des signes britannique','BSL');
+add('I am learning ASL','J’apprends la langue des signes américaine','J’apprends l’ASL');
+add('I am learning BSL','J’apprends la langue des signes britannique','J’apprends la BSL');
+add('I am learning Chinese Sign Language','J’apprends la langue des signes chinoise','J’apprends la CSL');
+add('I am learning Auslan','J’apprends l’Auslan');
+for(const [drink,article,negative,definite] of [
+  ['water','de l’eau','d’eau','l’eau'],
+  ['tea','du thé','de thé','le thé'],
+  ['coffee','du café','de café','le café']
+]){
+  const serving=drink==='water'?'un verre d’eau':drink==='tea'?'un thé':'un café';
+  add('I want '+drink,'Je veux '+article,'Je voudrais '+article,'Je voudrais '+serving,'Je veux '+serving,'J’aimerais '+serving);
+  add('Do you want '+drink+'?','Veux-tu '+article,'Voulez-vous '+article,'Voulez-vous '+serving,'Tu veux '+serving);
+  add('I need '+drink,'J’ai besoin '+negative);
+  add('Do you need '+drink+'?','Avez-vous besoin '+negative,'As-tu besoin '+negative);
+  add('I do not want '+drink,'Je ne veux pas '+negative);
+  add('I do not need '+drink,'Je n’ai pas besoin '+negative);
+  add('I like '+drink,'J’aime '+definite);
+  add('Do you like '+drink+'?','Aimes-tu '+definite,'Aimez-vous '+definite);
+  add('I do not like '+drink,'Je n’aime pas '+definite);
+}
 add('One','Un','Une');
 add('Two','Deux');
 add('Three','Trois');
