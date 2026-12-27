@@ -1,3 +1,4 @@
+import {PhraseVideo} from './player';
 import { useState } from 'react';
 
 export function Generation({text,generate}:{text:string;generate:(text:string)=>Promise<string>}) {
@@ -13,7 +14,7 @@ export function Generation({text,generate}:{text:string;generate:(text:string)=>
   }
   return <section className="wordStudy">
     <h3>AI-generated ASL · Unreviewed</h3>
-    {video ? <video className="remoteClip" aria-label="Unreviewed AI-generated ASL" playsInline muted controls src={video} onError={()=>{fail(true);setVideo('')}}/> :
+    {video ? <PhraseVideo title="Unreviewed AI-generated ASL" url={video}/> :
       <><p>This sends the selected sentence to Signapse through our server. It can make mistakes. Omit personal details and use a qualified interpreter for important decisions.</p>
       <button className="outline" disabled={busy} onClick={run}>{busy?'Generating…':'Send sentence and generate ASL'}</button></>}
     {error&&<p role="alert">Video unavailable. Try again later or use the dictionary.</p>}

@@ -7,6 +7,7 @@
 <style>
   html,body,#host{margin:0;width:100%;min-width:0;display:flow-root;overflow:hidden}
   blockquote{visibility:hidden;margin:0}
+  body{background:#102333}
 </style>
 <body>
 <div id="host"></div>
@@ -23,27 +24,40 @@
     const root=host.firstElementChild?.shadowRoot;
     player=root?.querySelector('video');
     if(!player)return;
+    // Keep playback inside the official widget. The parent supplies the common
+    // controls and displays the original credit alongside the dictionary link.
+    const credit=root.querySelector('.sde-credit')?.textContent?.trim();
+    if(credit&&!options.has('quiz'))send('credit',credit);
+    const layout=document.createElement('style');
+    layout.textContent=`
+      .sde{margin:0!important;max-width:none!important;min-width:0!important}
+      .sde>div{border:0!important;border-radius:0!important;box-shadow:none!important}
+      .sde>div>:not(.sde-media),.sde-play{display:none!important}
+      .sde-media{position:fixed!important;inset:0;height:100%!important;padding:0!important;background:#102333!important}
+      video{object-fit:contain!important}
+    `;
+    root.append(layout);
+    player.muted=true;
+    send('attached');
     player.addEventListener('ended',()=>send('ended'));
     player.addEventListener('error',fail);
     if(player.error)return fail();
-    player.muted=true;
-    send('widget');
-    const ready=()=>send('ready');
-    if(player.readyState>=1)ready();
-    else player.addEventListener('loadedmetadata',ready,{once:true});
-    player.addEventListener('playing',()=>send('playing'));
+    const metadata=()=>send('metadata',player.duration);
+    if(player.readyState>=1)metadata();
+    player.addEventListener('loadedmetadata',metadata);
+    if(player.readyState>=2)send('ready');
+    for(const event of ['canplay','loadeddata','playing'])player.addEventListener(event,()=>send('ready'));
     player.addEventListener('waiting',()=>send('waiting'));
-    player.addEventListener('pause',()=>send('paused'));
+    player.addEventListener('timeupdate',()=>send('time',player.currentTime));
   }
   addEventListener('message',event=>{
-    if(event.source!==parent)return;
-    if(event.data?.width>0 && event.data.width<=520)host.style.maxWidth=event.data.width+'px';
-    if(!player)return;
-    if(event.data==='play')player.play().catch(()=>send('blocked'));
-    if(event.data==='mirror')player.style.transform='scaleX(-1)';
-    if(event.data==='normal')player.style.transform='';
+    if(event.source!==parent||!player)return;
+    if(event.data==='play')player.play().catch(e=>{if(e.name!=='AbortError')send('blocked')});
+    if(event.data==='pause')player.pause();
+    if([.25,.5,.75,1].includes(event.data?.speed))player.playbackRate=event.data.speed;
+    const time=event.data?.time;
+    if(Number.isFinite(time)&&time>=0&&time<=player.duration)player.currentTime=time;
   });
-  new ResizeObserver(()=>send('resize',document.body.offsetHeight)).observe(document.body);
   new MutationObserver(setup).observe(host,{childList:true,subtree:true});
   host.addEventListener('signbsl:embed-error',fail);
   if(/^[a-z0-9]{10}$/.test(ref||'')&&/^[a-z-]{1,60}$/.test(word||'')){

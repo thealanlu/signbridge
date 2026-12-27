@@ -1,7 +1,7 @@
 import {hasHan,zhKey} from './bilingual';
 import {chineseVocabulary,lookupChinese} from './zh-vocabulary';
 import { useEffect, useMemo, useState } from 'react';
-import { ExternalLink, Play } from 'lucide-react';
+import { ExternalLink, Play, Layers } from 'lucide-react';
 import type { OnlineClip } from './sequence';
 import { gloss,media, normalize } from './catalog';
 import { vocabulary } from './passage';
@@ -86,7 +86,7 @@ function Practice({text,rows}:{text:string;rows:RecordRow[]}){
   const displayName=(id:number)=>media[id]?gloss(id):records.get(id)![1];
   const editable=!!uncertain||items.some(w=>w.ids.length>1);
   return <div className="practice">
-    <div className="practiceTitle"><strong>Vocabulary practice</strong><span>{ids.length} {ids.length===1?'sign':'signs'}</span></div>
+    <div className="modeLabel"><Layers size={16}/>Vocabulary practice · Unreviewed</div>
     <p className="practiceNote">Individual signs in {hasHan(text)?'input':'English'} order. No full ASL translation.</p>
     {missing.length>0 && <div className="omitted">No recording for {missing.slice(0,6).join(', ')}{missing.length>6?' and '+(missing.length-6)+' more':''}.</div>}
     {words.length>size&&<div className="spread"><button className="link" disabled={!page} onClick={()=>{start(false);setPage(page-1)}}>Previous</button><span>{page+1} / {Math.ceil(words.length/size)}</span><button className="link" disabled={(page+1)*size>=words.length} onClick={()=>{start(false);setPage(page+1)}}>Next</button></div>}

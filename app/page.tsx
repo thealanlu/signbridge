@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Languages, MessageCircle, BookOpen, GraduationCap, Bookmark, Settings, Accessibility, X, ArrowRight, Share2, Mic, Lightbulb, Hand, Flag, Search, BookMarked, ExternalLink, UserRound, Square, Check, Info, Shuffle } from 'lucide-react';
+import { Layers, ChevronDown, Languages, MessageCircle, BookOpen, GraduationCap, Bookmark, Settings, Accessibility, X, ArrowRight, Share2, Mic, Lightbulb, Hand, Flag, Search, BookMarked, ExternalLink, UserRound, Square, Check, Info, Shuffle } from 'lucide-react';
 import { catalog, categories, Entry, normalize, match, spell, tips, gloss } from './catalog';
 import { cslCatalog, cslPassage, cslSearch, cslSaved, cslKey, cslWord, cslCode, cslSource, cslExamples, cslCategories, cslChoices } from './csl';
 import {chineseForms,hasHan,zhKey} from './bilingual';
@@ -373,13 +373,12 @@ export default function Home() {
   const relatedMeal=/^(?:are you|will you be|r u) (?:free|available) for (breakfast|lunch|dinner)$/i.exec(normalize(selection))?.[1];
   const report = (bsl?'BSL · ':csl?'NationalCSL-DP · ':'ASL · ')+'SignBridge correction\nPhrase: ' + (entry?.title || '') + '\nRecordings: ' + (bsl?entry?.ids.map(bslUrl):csl?entry?.ids.map(cslCode):entry?.ids)?.join(', ') + '\n' + note;
   const localSpell = !asl?null:spell(selection.trim());
-  const emptyResult = bsl ? <div className="unavailable lookup"><BookMarked size={36}/>
- <h2>{prompt?'Ready to sign':'No reliable BSL match'}</h2>
- <p>{prompt?'Enter a word or phrase in English or Chinese.':'Try a shorter phrase, or type “Spell” followed by a name in Latin letters.'}</p>
- <button className="link" onClick={()=>navigate(1)}>Browse BSL dictionary <ArrowRight size={16}/></button></div> : csl ? <div className="unavailable lookup"><BookMarked size={36}/>
- <h2>{prompt?'Ready to sign':variants.length?'Choose a meaning':'No Chinese Sign Language match'}</h2>
- <p>{prompt?'Type in English or Chinese to look up a sign.':variants.length?'Select a dictionary entry below to see the recording.':'Try a shorter phrase or search the bilingual dictionary.'}</p>
- <button className="link" onClick={()=>navigate(1)}>Browse CSL dictionary <ArrowRight size={16}/></button></div> : <div className="unavailable lookup">{prompt ? <><BookMarked size={39}/><h2>Ready to sign</h2><p>Enter a word or sentence in English or Chinese.</p></> : <Dictionary key={revision} text={selection}/>}
+  const autoPlay=revision>0&&!partial?.length&&!prefs.motion&&typeof window!=='undefined'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const practice=entry&&(entry.ids.length>1||!!partial?.length);
+  const emptyResult = prompt || !asl ? <div className="unavailable lookup"><BookMarked size={36}/>
+ <h2>{prompt?'Ready to sign':variants.length?'Choose a meaning':'No reliable '+lang.toUpperCase()+' match'}</h2>
+ <p>{prompt?'Enter a word or sentence in English or Chinese.':variants.length?'Choose a dictionary entry below to see the recording.':bsl?'Try a shorter phrase, or type “Spell” followed by a name in Latin letters.':'Try a shorter phrase or search the phrase library.'}</p>
+ <button className="link" onClick={()=>navigate(1)}>Browse phrase library <ArrowRight size={16}/></button></div> : <div className="unavailable lookup"><Dictionary key={revision} text={selection}/>
  {cloud?.generate && !hasHan(selection) && !prompt && <Generation key={"ai"+revision} text={selection} generate={cloud.generate}/> }
  {relatedMeal && <div className="wordStudy"><h3>Asking someone to join you?</h3><p>This related phrase is an invitation. It does not ask about availability.</p><button className="outline" onClick={()=>{const q='Would you like to join me for '+relatedMeal+'?';load(match(q)!,q)}}>Would you like to join me for {relatedMeal}?</button></div>}
 
@@ -457,11 +456,19 @@ export default function Home() {
                 }}><Share2 /></button></div></div>
  <div className="result">
  {parts.length>1 && <div className="nowReading" aria-live="polite"><strong>{position+1} / {parts.length}</strong><span>{selection}</span></div>}
- {csl && entry && <div className="cslLabel"><strong>{entry.title}</strong>
- <small>{partial?.length?'Partial vocabulary practice':entry.ids.length===1?'CSL dictionary recording':'Vocabulary practice · Unreviewed sequence'}</small></div>}
- {!asl && !!partial?.length && entry && <p className="cslMissing">Not covered here — {partial.join(' · ')}. Only the available signs will play.</p>}
- {asl && entry && !review && (revision>0 || entry.ids.length>1) && <div className="modeLabel">{entry.spell?'Fingerspelling practice':entry.ids.length>1?'Practice sequence · Unreviewed':'Dictionary recording'}{!entry.spell && normalize(selection)!==normalize(entry.title) && <span> · {entry.title}</span>}</div>}
- <span className="sr-only" role="status">{entry ? 'Showing ' + entry.title : dirty || prompt ? '' : 'Individual signs available for study when matched'}</span>{review ? <Approved key={revision} review={review} onComplete={()=>showPart(position+1)}/> : entry && bsl ? <BslPlayer key={'bsl'+revision} entry={entry} auto={revision>0 && !partial?.length && !prefs.motion && typeof window!=='undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches} onSpell={entry.zh && !entry.spell && bslSpell(entry.title)?()=>load(bslSpell(entry.title)!):undefined} onComplete={()=>showPart(position+1)}/> : entry ? <Player key={lang+revision} entry={entry} compact prefetch={parts[position+1]?.entry?.ids[0]} preferences={playback.current} onComplete={()=>{if(position+1<parts.length)showPart(position+1)}} auto={revision > 0 && !partial?.length && !prefs.motion && typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches} /> : dirty && input.trim() ? <div className="unavailable"><h2>Ready to translate</h2><p>Select Translate or press Enter.</p></div> : emptyResult}
+ {entry&&!review&&<div className="modeLabel">
+   {practice?<Layers size={16}/>:<BookOpen size={16}/>}
+   {entry.spell?'Fingerspelling practice':partial?.length?'Partial vocabulary practice':practice?'Practice sequence · Unreviewed':'Dictionary recording'}
+   {!entry.spell&&entry.title!==selection&&(hasHan(selection)||normalize(selection)!==normalize(entry.title))&&<span>{entry.title}</span>}
+ </div>}
+ {!!partial?.length&&entry&&<p className="omitted">No recording for {partial.join(' · ')}. Only the available signs will play.</p>}
+ <span className="sr-only" role="status">{entry?'Showing '+entry.title:dirty||prompt?'':'Individual signs available for study when matched'}</span>
+ {review ? <Approved key={revision} review={review} onComplete={()=>showPart(position+1)}/> :
+  entry ? bsl ? <BslPlayer key={lang+revision} entry={entry} preferences={playback.current} auto={autoPlay}
+    onSpell={entry.zh&&!entry.spell&&bslSpell(entry.title)?()=>load(bslSpell(entry.title)!):undefined}
+    onComplete={()=>showPart(position+1)}/> :
+    <Player key={lang+revision} entry={entry} compact prefetch={parts[position+1]?.entry?.ids[0]} preferences={playback.current} onComplete={()=>showPart(position+1)} auto={autoPlay}/> :
+  dirty&&input.trim() ? <div className="unavailable"><h2>Ready to translate</h2><p>Select Translate or press Enter.</p></div> : emptyResult}
  {!!variants.length && <div className="cslVariants"><small>Dictionary entries</small><div className="chips">{variants.map(v=>
    <button key={cslKey(v)} aria-pressed={entry===v} onClick={()=>{
      if(parts.length){const updated=parts.map((p,i)=>i===position?{...p,entry:v,choices:variants,missing:v.gap?[v.gap]:undefined}:p);setParts(updated);showPart(position,updated)}
@@ -469,7 +476,7 @@ export default function Home() {
    }}>{v.title} · {v.ids.length>1?'Practice':'#'+cslCode(v.ids[0])}</button>)}</div></div>}
  </div></section>
  </div>
- {entry && <div className="infoRow"><button className="textbutton" onClick={() => setDialog('Sign breakdown')}><Info size={16} />{bsl&&entry.spell?'BSL fingerspelling':entry.ids.length > 1 || entry.gap ? 'Sign-by-sign practice' : 'Dictionary video'} · Sign breakdown</button>
+ {entry && <div className="infoRow"><button className="textbutton" onClick={() => setDialog('Sign breakdown')}><Info size={16} />Sign breakdown</button>
  {entry.lesson && <a target="_blank" rel="noreferrer" href={'https://www.youtube.com/watch?v=' + entry.lesson + 's'}>Full phrase lesson <ExternalLink size={14} /></a>}
  <button className="textbutton" onClick={() => {
             setNote('');
@@ -477,8 +484,8 @@ export default function Home() {
           }}><Flag size={15} />Report</button></div>}
  <div className="spread explore"><h2>Explore phrases</h2><button className="link" onClick={() => navigate(1)}>View library <ArrowRight size={18} /></button></div>
  <div className="tiles">{['Greetings|& Introductions', 'Family|& Relationships', 'Food|& Dining', 'Travel|& Transportation'].map((t, i) => <button key={i} className={'tile t' + i} onClick={() => navigate(1, i)}><span>{t.split('|')[0]}<br />{t.split('|')[1]}</span><i aria-hidden="true" style={{backgroundImage:'url('+(process.env.NEXT_PUBLIC_BASE_PATH || '')+'/topics.webp)'}} /></button>)}</div>
- {entry && <section className="notes"><h2>{entry.title}</h2><p>{csl&&entry.ids.length>1?entry.ids.map(n=>cslWord(n).title).join(' → '):entry.usage}</p><button className="link" onClick={() => setDialog('Sign breakdown')}>{!asl?'View signs and sources':'View signing instructions'} <ArrowRight size={16} /></button>
- <h3>{!asl?'More in this topic':'Related phrases'}</h3><div className="chips">{library.filter(x => x.cat === entry.cat && x.title !== entry.title).slice(0, 4).map(x => <button key={csl?cslKey(x):x.title} onClick={() => load(x)}>{x.title}</button>)}</div></section>}
+ {entry && <section className="notes"><h2>{entry.title}</h2><p>{csl&&entry.ids.length>1?entry.ids.map(n=>cslWord(n).title).join(' → '):entry.usage}</p><button className="link" onClick={() => setDialog('Sign breakdown')}>View signs and sources <ArrowRight size={16} /></button>
+ <h3>Related phrases</h3><div className="chips">{library.filter(x => x.cat === entry.cat && x.title !== entry.title).slice(0, 4).map(x => <button key={csl?cslKey(x):x.title} onClick={() => load(x)}>{x.title}</button>)}</div></section>}
  </> : tab === 2 ? <Learn key={lang} csl={csl} bsl={bsl} open={load} reviewed={profile.reviewed} mark={n => persist({
         ...profile,
         reviewed: [...new Set([...profile.reviewed, n])]
@@ -500,9 +507,18 @@ export default function Home() {
  <p>Hochgesang, J. A., Crasborn, O., &amp; Lillo-Martin, D. (2017–2026). <a href="https://aslsignbank.com">ASL Signbank</a>. <a href="https://doi.org/10.6084/m9.figshare.9741788">DOI</a> · <a href={credit}>Usage terms</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Full phrase lessons by Learn How to Sign.</p></>}</footer>
  </main>
  {dialog && <MyDialog title={dialog} close={() => setDialog('')}>
- {dialog === 'Sign breakdown' && csl && entry && <><h3>{entry.title}</h3><p>These are individual CSL vocabulary recordings. Watch the hands and face together. Use the frame controls to study the sampled positions.</p>{entry.ids.map((n,i)=><div className="instruction" key={i}><b>{i+1}. {cslWord(n).title}</b><p>NationalCSL-DP · Front view · #{cslCode(n)}</p></div>)}<a href={cslSource} target="_blank" rel="noreferrer">View dataset <ExternalLink size={14}/></a></>}
- {dialog === 'Sign breakdown' && bsl && entry && <><h3>{entry.title}</h3><p>Watch both hands and facial expressions. Where available, switch recordings to compare how different people sign.</p>{entry.ids.map((n,i)=><div className="instruction" key={i}><b>{i+1}. {bslWord(n).title}</b><p><a href={bslUrl(n)} target="_blank" rel="noreferrer">View on SignBSL <ExternalLink size={14}/></a></p></div>)}</>}
- {dialog === 'Sign breakdown' && asl && entry && <><p>Individual dictionary recordings. A fluent signer may connect these signs differently.</p><h3>{entry.title}</h3><p>{entry.usage}</p>{entry.ids.map((n, i) => <div className="instruction" key={i}><b>{i + 1}. {gloss(n)}</b><p>{tips[n]}</p><a href={'https://aslsignbank.com/dictionary/gloss/' + n + '.html'} target="_blank" rel="noreferrer">ASL Signbank, 2026 <ExternalLink size={13} /></a></div>)}</>}
+ {dialog==='Sign breakdown'&&entry&&<>
+    <h3>{entry.title}</h3>
+    <p>{asl?entry.usage:csl?'Watch the hands and face together. Use the frame controls to study the sampled positions.':'Watch both hands and facial expressions. Switch recordings where available to compare different signers.'}</p>
+    {practice&&!entry.spell&&<p>These are separate recordings. A fluent signer may connect them differently.</p>}
+    {entry.ids.map((id,i)=><div className="instruction" key={i}>
+      <b>{i+1}. {bsl?bslWord(id).title:csl?cslWord(id).title:gloss(id)}</b>
+      {asl&&<p>{tips[id]}</p>}
+      <a href={bsl?bslUrl(id):csl?cslSource:'https://aslsignbank.com/dictionary/gloss/'+id+'.html'} target="_blank" rel="noreferrer">
+        {bsl?'SignBSL':csl?'NationalCSL-DP · Front view · #'+cslCode(id):'ASL Signbank, 2026'} <ExternalLink size={13}/>
+      </a>
+    </div>)}
+ </>}
  {dialog === 'Settings' && <><label>Appearance<select className="field" value={prefs.theme} onChange={e => change({
             theme: e.target.value
           })}>{['Automatic', 'Light', 'Dark'].map(t => <option key={t}>{t}</option>)}</select></label><button className="link" onClick={() => setDialog('Accessibility')}>Accessibility <ArrowRight size={16} /></button><p>Text matching runs on this device. {bsl?'BSL videos load via SignBSL’s embedded player.':csl?'CSL recordings load from GitHub Pages.':'Selecting an online dictionary recording contacts ASL Signbank.'} Voice input may use your browser’s speech service.</p><p>{user ? 'Progress and saved signs sync with your account.' : 'Progress and saved signs stay in this browser.'}</p></>}
