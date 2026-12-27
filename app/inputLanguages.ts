@@ -2,7 +2,8 @@ import {passage,type Part} from './passage';
 import {bslPassage} from './bsl';
 import {cslPassage} from './csl';
 import {frenchPassage} from './french';
-import {localSigns} from './localSigns';
+import {expression} from './expressions';
+import {localSigns,sentences} from './localSigns';
 
 export const inputs={
   en:{name:'English (US)',flag:'🇺🇸',locale:'en-US'},
@@ -37,18 +38,25 @@ const examples={
   'en-AU':['G’day!','How are you going?','Thanks heaps!','Water, please','I’m happy','Goodbye']
 };
 export function regionalMeaning(text:string,code:Source){
-  if(code!=='en-GB'&&code!=='en-AU')return;
+  if(code==='fr')return;
+  const meaning=expression(text,code==='zh');
+  if(meaning||code==='zh'||code==='en')return meaning;
   const key=text.trim().toLowerCase().replace(/'/g,'’').replace(/[.!?]+$/,'').replace(/\s+/g,' ');
   if(code==='en-AU'&&Object.hasOwn(australia,key))return australia[key];
   if(Object.hasOwn(shared,key))return shared[key];
 }
 function regionalPassage(input:string,code:Source,resolve:(s:string)=>Part[]):Part[]{
-  if(code!=='en-GB' && code!=='en-AU')return resolve(input);
-  const chunks=input.split(/(?<=[.!?])\s+|[\r\n;]+/u).map(s=>s.trim()).filter(Boolean);
+  const chunks=sentences(input);
   if(!chunks.some(text=>regionalMeaning(text,code)))return resolve(input);
   return chunks.flatMap(text=>{
     const term=regionalMeaning(text,code);
-    return term?resolve(term).map(p=>({...p,text})):resolve(text);
+    if(!term)return resolve(text);
+    const result=resolve(term);
+    // Preserve a target's own entries and missing-word feedback if it
+    // cannot cover the complete expression.
+    const hit=result[0];
+    if(result.length===1&&hit.entry&&!hit.missing?.length&&!hit.entry.gap)return [{...hit,text}];
+    return resolve(text);
   });
 }
 

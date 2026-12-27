@@ -1,3 +1,4 @@
+import vocabulary from './asl-vocabulary.json';
 import {englishFor,hasHan} from './bilingual';
 import metadata from './media.json';
 export const media: Record<number, {
@@ -326,6 +327,56 @@ group(11,['What’s on your mind today?',...thoughtForms.map(s=>s+' today'),...t
 group(11,['What’s on your mind?',...thoughtForms],[1712,398,1425],thoughts);
 const abc = 'Thumb rests beside a closed fist.|Four fingers upright together, thumb folded across the palm.|Curve all fingers and thumb into a C.|Index up, other fingertips gathered at the thumb.|Bend the fingertips toward the folded thumb.|Join index and thumb, three fingers extended.|Extend index and thumb sideways in parallel.|Extend index and middle fingers together sideways.|Extend only the little finger.|Trace a J with the little finger.|Spread index and middle fingers with the thumb between them.|Make a right angle with index and thumb.|Tuck the thumb beneath three fingers.|Tuck the thumb beneath two fingers.|Curve the fingers to touch the thumb.|Turn a K hand downward.|Point the index and thumb downward in parallel.|Cross the middle and index fingers.|Fold the thumb across the front of a fist.|Place the thumb between the index and middle fingers.|Extend index and middle fingers together.|Separate the raised index and middle fingers.|Spread index, middle and ring fingers.|Hook the index finger.|Extend the thumb and little finger.|Trace a Z with the index finger.';
 abc.split('|').forEach((tip, i) => tips[letters[i]] = tip);
+const senses:Record<number,string>={
+  65:'Making a phone call.',
+  585:'A category or group.',
+  87:'The action of shutting something.',
+  432:'A low temperature.',
+  485:'A high temperature.',
+  520:'The action of opening something.',
+  671:'Parking a vehicle.',
+  526:'Playing for fun.',
+  839:'Practicing a skill or rehearsing.',
+  316:'Washing or rinsing something.'
+};
+for(const word of vocabulary){
+  const usage=senses[word.id]??word.en+' · ASL Signbank recording';
+  add(word.cat,[word.en,...word.aliases].join('|'),[word.id],usage);
+  tips[word.id]=usage+' Replay slowly to check the handshape, palm direction and movement.';
+}
+add(7,'Can you help me?|Could you help me',[1712, 426, 483, 1751],'Ask someone for help.');
+add(7,'Please help me.|Help me please',[527, 483, 1751],'Ask for help politely.');
+add(11,'I am ready.',[1751, 33],'Say you are ready.');
+add(11,'Are you ready?',[1712, 33],'Ask whether someone is ready.');
+add(11,'I am not ready.|I’m not ready',[1751, 515, 33],'Practice saying that you are not ready yet.');
+add(5,'I like reading.',[1751, 498, 341],'Talk about reading for pleasure.');
+add(5,'My homework',[2154, 2937],'Talk about a school assignment.');
+add(5,'My computer',[2154, 823],'Identify your own computer.');
+add(5,'Where is my computer?',[2154, 823, 1427],'Ask about the location of your computer.');
+add(5,'I need a book.',[1751, 194, 418],'Ask for a book.');
+add(1,'My parents',[2154, 696],'Introduce your parents.');
+add(1,'My daughter',[2154, 1211],'Introduce your daughter.');
+add(1,'My grandmother',[2154, 1862],'Introduce a grandmother.');
+add(1,'My grandfather',[2154, 1863],'Introduce a grandfather.');
+add(6,'I need medicine.',[1751, 194, 1621],'Practice vocabulary about medicine.');
+add(6,'I am a nurse.',[1751, 343],'Introduce yourself as a nurse.');
+add(6,'I am a doctor.',[1751, 344],'Introduce yourself as a doctor.');
+add(11,'I like music.',[1751, 498, 1584],'Describe a preference.');
+add(11,'Do you like music?',[1712, 498, 1584],'Ask about a preference.');
+add(11,'I don’t like music.|I do not like music',[1751, 515, 498, 1584],'Express a dislike.');
+add(11,'I like movies.',[1751, 498, 590],'Describe a preference.');
+add(11,'Do you like movies?',[1712, 498, 590],'Ask about a preference.');
+add(11,'I don’t like movies.|I do not like movies',[1751, 515, 498, 590],'Express a dislike.');
+add(2,'I like chocolate.',[1751, 498, 77],'Describe a preference.');
+add(2,'Do you like chocolate?',[1712, 498, 77],'Ask about a preference.');
+add(2,'I don’t like chocolate.|I do not like chocolate',[1751, 515, 498, 77],'Express a dislike.');
+add(2,'I like cheese.',[1751, 498, 430],'Describe a preference.');
+add(2,'Do you like cheese?',[1712, 498, 430],'Ask about a preference.');
+add(2,'I don’t like cheese.|I do not like cheese',[1751, 515, 498, 430],'Express a dislike.');
+add(2,'I like fish.',[1751, 498, 387],'Describe a preference.');
+add(2,'Do you like fish?',[1712, 498, 387],'Ask about a preference.');
+add(2,'I don’t like fish.|I do not like fish',[1751, 515, 498, 387],'Express a dislike.');
+
 export function normalize(value: string) {
   return value.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9\s!?.,-]/g, x => ' ' + x + ' ').replace(/[!?.,-]/g, ' ').trim().replace(/\s+/g, ' ').replace(/\b(im|i m)\b/g, 'i am').replace(/\bwhats\b/g, 'what is').replace(/\bwheres\b/g, 'where is');
 }

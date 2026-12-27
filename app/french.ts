@@ -1,3 +1,4 @@
+import vocabulary from './asl-vocabulary.json';
 import type { Part } from './passage';
 import {localSigns,phraseKey,sentences} from './localSigns';
 
@@ -9,6 +10,7 @@ function add(en:string,...forms:string[]){
   for(const form of forms)english.set(phraseKey(form),en);
   if(!french.has(phraseKey(en)))french.set(phraseKey(en),forms[0]);
 }
+for(const word of vocabulary)add(word.en,word.fr);
 for(const e of [...localSigns.lsf.catalog,...localSigns.auslan.catalog])add(e.title,e.fr);
 add('Hello','Bonjour','Salut','Coucou');
 add('Goodbye','Au revoir','À plus');
@@ -83,6 +85,65 @@ for(const [drink,article,negative,definite] of [
   add('I like '+drink,'J’aime '+definite);
   add('Do you like '+drink+'?','Aimes-tu '+definite,'Aimez-vous '+definite);
   add('I do not like '+drink,'Je n’aime pas '+definite);
+}
+add('Hello','Allô','Allo','Bien le bonjour');
+add('How are you?','Ça roule ?','Comment ça se passe ?','Comment tu vas ?','Tu vas bien ?','Vous allez bien ?');
+add('Thank you','Merci infiniment','Merci mille fois','Mille mercis','Un grand merci','Merci à toi','Merci à vous');
+add('Goodbye','À la prochaine');
+add('Can you repeat that?','Tu peux répéter ?','Vous pouvez répéter ?','Pourriez-vous répéter ?','Pouvez-vous répéter s’il vous plaît ?');
+add('I don’t understand','Je ne comprends pas','Je comprends pas','Je ne saisis pas','Je n’ai pas compris');
+add('Can you help me?','Tu peux m’aider ?','Vous pouvez m’aider ?','Pourriez-vous m’aider ?','Peux-tu me donner un coup de main ?');
+add('I need help','J’ai besoin d’un coup de main');
+add('I am tired','Je suis épuisé','Je suis épuisée','Je suis crevé','Je suis crevée');
+add('I am sad','Je me sens triste');
+add('I am happy','Je suis ravi','Je suis ravie');
+add('I am ready','Je suis prêt','Je suis prête');
+add('I am not ready','Je ne suis pas prêt','Je ne suis pas prête');
+add('Are you ready?','Tu es prêt ?','Tu es prête ?','Êtes-vous prêt ?','Êtes-vous prête ?');
+add('I am a doctor','Je suis médecin');
+add('I am a nurse','Je suis infirmier','Je suis infirmière');
+add('I like reading','J’aime lire','J’aime la lecture');
+add('I know','Je sais');
+add('I don’t know','Je ne sais pas','Je sais pas');
+add('Do you know?','Tu sais ?','Vous savez ?');
+add('My parents','Mes parents');
+add('My homework','Mes devoirs');
+add('My computer','Mon ordinateur');
+add('My grandmother','Ma grand-mère');
+add('My grandfather','Mon grand-père');
+add('My friend','Mon ami','Mon amie');
+add('I need a book','J’ai besoin d’un livre');
+add('I need a taxi','J’ai besoin d’un taxi');
+add('I need a ticket','J’ai besoin d’un billet');
+add('I need an interpreter','J’ai besoin d’un interprète');
+add('I need medicine','J’ai besoin de médicaments');
+add('Can we eat together?','On peut manger ensemble ?','Est-ce qu’on peut manger ensemble ?','Est-ce qu’on peut prendre un repas ensemble ?');
+add('Can we have lunch together?','On peut déjeuner ensemble ?','Peut-on déjeuner ensemble ?');
+add('Can we have dinner together?','On peut dîner ensemble ?','Peut-on dîner ensemble ?');
+add('What’s on your mind today?','À quoi tu penses aujourd’hui ?','À quoi pensez-vous aujourd’hui ?');
+add('Where is the toilet?','Où se trouvent les toilettes ?','Les toilettes sont où ?');
+add('Where is the train station?','Où se trouve la gare ?','La gare est où ?');
+add('Grandmother','Mamie','Grand-maman');
+add('Grandfather','Papi','Papy','Grand-papa');
+add('Baby','Nourrisson');
+add('Nurse','Infirmière');
+add('Student','Étudiant','Étudiante');
+add('Teacher','Enseignant','Enseignante');
+add('Scared','Effrayée');
+add('Happy','Heureux','Heureuse','Contente');
+for(const [drink,serving] of [['water','un verre d’eau'],['tea','une tasse de thé'],['coffee','une tasse de café'],['milk','un verre de lait']]){
+  for(const item of drink==='tea'||drink==='coffee'?[serving,drink==='tea'?'un thé':'un café']:[serving]){
+    add(drink+', please',item+' svp',item+' s’il vous plaît',item+' s’il te plaît',
+      'Je voudrais '+item+' s’il vous plaît','Je voudrais '+item+' svp','Est-ce que je peux avoir '+item,
+      'Puis-je avoir '+item,'Puis-je avoir '+item+' s’il vous plaît','Je peux avoir '+item+' s’il vous plaît');
+    add('I want '+drink,'J’aimerais '+item,'Je voudrais '+item);
+    add('Do you want '+drink+'?','Tu veux '+item,'Vous voulez '+item,'Voudriez-vous '+item);
+  }
+}
+for(const [thing,article] of [['movies','les films'],['music','la musique'],['chocolate','le chocolat'],['cheese','le fromage'],['fish','le poisson'],['milk','le lait']]){
+  add('I like '+thing,'J’aime '+article);
+  add('I do not like '+thing,'Je n’aime pas '+article);
+  add('Do you like '+thing+'?','Tu aimes '+article,'Vous aimez '+article);
 }
 add('One','Un','Une');
 add('Two','Deux');

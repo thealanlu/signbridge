@@ -8,7 +8,7 @@ import {localMedia,localSigns} from './localSigns';
 import {frenchLabel,englishLabel} from './french';
 import {inputs,sourceCodes,sourceFor,translateText,inputExamples,regionalMeaning,type Source,type Target} from './inputLanguages';
 import {chineseForms,hasHan,zhKey} from './bilingual';
-import {bslSpell,bslVocabulary,bslExamples,bslWord,bslUrl,bslSaved,bslSearch,bslKey} from './bsl';
+import {bslSpell,bslCatalog,bslVocabulary,bslExamples,bslWord,bslUrl,bslSaved,bslSearch,bslKey} from './bsl';
 import {BslPlayer} from './bsl-player';
 import { Player } from './player';
 import { Generation } from './generation';
@@ -122,7 +122,7 @@ export default function Home() {
   const local=lang==='lsf'||lang==='auslan'?localSigns[lang]:null;
   const shortName=lang==='auslan'?'Auslan':lang.toUpperCase();
   const [pageSize,setPageSize]=useState(48);
-  const library=local?local.catalog:bsl?bslVocabulary:csl?cslCatalog:catalog;
+  const library=local?local.catalog:bsl?bslCatalog:csl?cslCatalog:catalog;
   const topics=csl?cslCategories:categories;
   const [parts,setParts]=useState<Part[]>([]), [position,setPosition]=useState(0);
   const playback=useRef({speed:1,mirror:false,gloss:true});
@@ -363,11 +363,11 @@ export default function Home() {
     return item?[item]:[];
   }):[];
   const items=tab===3?saved:library;
-  const searchText=regionalMeaning(query,sourceCode)??englishLabel(query)??query;
+  const searchText=regionalMeaning(query,sourceCode)??(french?englishLabel(query):undefined)??query;
   const examples=useMemo(()=>inputExamples(sourceCode,lang),[sourceCode,lang]);
   const filterKey=hasHan(searchText)?zhKey(searchText):normalize(searchText);
   const filtered=tab!==1&&tab!==3?[]:local?local.search(items,cat,searchText):bsl?bslSearch(items,cat,searchText):csl?cslSearch(items,cat,searchText):items.filter(e =>
-    (cat === -1 || e.cat === cat) && (hasHan(query)
+    (cat === -1 || e.cat === cat) && (hasHan(searchText)
       ? chineseForms(e.title).some(x=>zhKey(x).includes(filterKey))
       : [e.title,...e.aliases,categories[e.cat]].some(x=>normalize(x).includes(filterKey))));
   const target=<label className="targetSelect">
@@ -455,7 +455,7 @@ export default function Home() {
  <section className="asl"><div className="head"><h2>{target}</h2>
  <div className="row"><button className="icon" aria-label={active ? 'Remove from saved' : 'Save phrase'} title={active ? 'Unsave' : 'Save'} disabled={!entry} aria-pressed={!!active} onClick={() => entry && save(entry)}><Bookmark fill={active ? 'currentColor' : 'none'} /></button><button className="icon" aria-label="Share" title="Share" disabled={!entry} onClick={() => {
                   if (entry) {
-                    if(local || bsl || french || sourceCode==='en-GB' || sourceCode==='en-AU'){
+                    if(local || bsl || french || sourceCode==='en-GB' || sourceCode==='en-AU' || regionalMeaning(selection,sourceCode)){
                       const params=new URLSearchParams({lang,from:french&&!englishLabel(selection)?'en':sourceCode,phrase:selection});
                       if(csl&&cslSaved(cslKey(entry))===entry)params.set('key',cslKey(entry));
                       setLink((portable?'https://thealanlu.github.io/signbridge/':location.origin+location.pathname)+'#'+params);
@@ -507,7 +507,7 @@ export default function Home() {
  {tab === 3 && <p>{user ? 'Synced with your account.' : 'Saved in this browser on this device.'}</p>}
  <div className="search"><Search /><input aria-label="Search phrases" value={query} onChange={e => {setQuery(e.target.value);setPageSize(48)}} placeholder="Search phrases"  /></div>
  {tab===1 && local && <p>Explore {local.vocabulary.length} {shortName} recordings and {local.catalog.length-local.vocabulary.length} practice sequences.</p>}
- {tab===1 && bsl && <p>Explore {bslVocabulary.length} BSL words and phrases. Number videos 1–10 play here. Other videos stream from SignBSL.</p>}
+ {tab===1 && bsl && <p>Explore {bslVocabulary.length} BSL entries and {bslCatalog.length-bslVocabulary.length} practice sequences. Number videos 1–10 play here. Other videos stream from SignBSL.</p>}
  {tab===1 && csl && <p>Explore 6,707 Chinese Sign Language entries and everyday practice sequences.</p>}
  {tab===1 && asl && !query.trim() && <p>Search {catalog.length} ASL words and phrases, or look up individual signs in ASL Signbank.</p>}
  {tab===1 && asl && cat===-1 && query.trim() && <Dictionary key={searchText} text={searchText} library/>}

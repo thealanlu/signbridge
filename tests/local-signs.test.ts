@@ -18,7 +18,7 @@ test('French greetings go to five separate dictionaries without losing input or 
     assert.deepEqual(parts.map(p=>p.text),['Bonjour !','Merci.','Je ne veux pas de limonade.','Au revoir.']);
     assert.deepEqual(parts.map(p=>!!p.entry),[true,true,false,true]);
     const refusal=frenchPassage('Je ne veux pas de café.',resolve)[0].entry;
-    if(resolve===passage||resolve===cslPassage){
+    if(resolve===passage||resolve===cslPassage||resolve===bslPassage){
       assert.deepEqual(refusal!.ids,resolve('I do not want coffee')[0].entry!.ids);
       assert.notDeepEqual(refusal!.ids,resolve('I want coffee')[0].entry!.ids);
     }else assert.equal(refusal,null);

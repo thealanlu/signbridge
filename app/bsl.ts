@@ -51,10 +51,15 @@ export function bslSpell(word:string):Entry|null {
 }
 // These are study lists of related concepts. Never treat them as recordings
 // of whole sentences or as instructions for British Sign Language word order.
-const sets=new Map<string,number[]>();
+const sets=new Map<string,Entry>();
+export const bslCatalog:Entry[]=[...bslVocabulary];
 function study(slugs:string,...phrases:string[]){
   const ids=slugs.split(' ').map(slug=>bySlug.get(slug)!.ids[0]);
-  for(const phrase of phrases)sets.set(key(phrase),ids);
+  const [title,...aliases]=phrases;
+  const zh=aliases.find(s=>/\p{Script=Han}/u.test(s));
+  const e={title,zh,aliases,ids,cat:bslWord(ids[0]).cat,usage:ids.map(id=>bslWord(id).title).join(' → ')};
+  bslCatalog.push(e);
+  for(const phrase of phrases)sets.set(key(phrase),e);
 }
 study('we can eat together','Can we have food together','Can we eat together','我们可以一起吃饭吗','我们能一起吃饭吗');
 study('today you think what',"What's on your mind today","What's in your mind today",'What are you thinking about today','你今天在想什么','你今天想什么');
@@ -62,31 +67,64 @@ study('i learn bsl','I am learning British Sign Language','I am learning BSL',"I
 study('you can repeat','Can you repeat that','Could you repeat that','你能重复一遍吗','请再说一遍');
 study('you can help me','Can you help me','你能帮我吗','你可以帮我吗');
 study('toilet where','Where is the toilet','Where is the restroom','Where is the bathroom','厕所在哪里','洗手间在哪里','卫生间在哪儿');
-study('i need water','I need water','我需要水');
 study('i deaf','I am deaf',"I'm deaf",'我是聋人');
 study('i hungry','I am hungry',"I'm hungry",'我饿了');
 study('i happy','I am happy',"I'm happy",'我很高兴','我很开心');
 study('time what','What time is it','现在几点了','几点了');
+study('i sad','I am sad',"I'm sad",'我很难过');
+study('i tired','I am tired',"I'm tired",'我累了');
+study('i thirsty','I am thirsty',"I'm thirsty",'我渴了');
+study('i ill','I am sick',"I'm sick",'我生病了');
+study('i not hungry','I am not hungry',"I'm not hungry",'我不饿');
+study('i not thirsty','I am not thirsty',"I'm not thirsty",'我不渴');
+study('i need help','I need help','我需要帮助');
+study('you need help','Do you need help','你需要帮助吗');
+study('please help-me','Please help me','请帮帮我','请帮助我');
+study('i need interpreter','I need an interpreter','我需要翻译员');
+study('i need doctor','I need a doctor','我需要医生');
+study('i teacher','I am a teacher',"I'm a teacher",'我是老师');
+study('i student','I am a student',"I'm a student",'我是学生');
+study('please wait','Please wait','请等一下');
+study('you understand','Do you understand','你明白吗');
+study('thank-you goodbye','Thank you goodbye','谢谢再见');
+for(const [slug,zh] of [['breakfast','早饭'],['lunch','午饭'],['dinner','晚饭']]){
+  study('we can '+slug+' together','Can we have '+slug+' together','我们可以一起吃'+zh+'吗');
+}
+for(const [slug,zh] of [['train-station','火车站'],['school','学校'],['hospital','医院'],['airport','机场'],
+  ['hotel','酒店'],['restaurant','餐厅'],['church','教堂'],['bank','银行'],['bus','公交车'],['train','火车'],['book','书'],['taxi','出租车']]){
+  if(bySlug.has(slug))study(slug+' where','Where is the '+slug.replace('-',' '),zh+'在哪里',zh+'在哪');
+}
+for(const [slug,zh] of [['water','水'],['coffee','咖啡'],['tea','茶'],['milk','牛奶'],['juice','果汁']]){
+  study(slug+' please',slug+' please','请给我'+zh);
+  study('i want '+slug,'I want '+slug,'I would like '+slug,'我想喝'+zh,'我要'+zh);
+  study('you want '+slug,'Do you want '+slug,'Would you like '+slug,'你想喝'+zh+'吗','你要'+zh+'吗');
+  study('i need '+slug,'I need '+slug,'我需要'+zh);
+  study('i like '+slug,'I like '+slug,'我喜欢'+zh);
+  study('you like '+slug,'Do you like '+slug,'你喜欢'+zh+'吗');
+  for(const [verb,cn] of [['want','想喝'],['like','喜欢'],['need','需要']]){
+    study('i not '+verb+' '+slug,'I do not '+verb+' '+slug,'I don’t '+verb+' '+slug,'我不'+cn+zh);
+  }
+  study('more '+slug+' please','More '+slug+' please','请再给我一些'+zh);
+}
 function part(text:string):Part {
   const words=tokens(text), normalized=words.join(' ');
   const spelled=/^(?:spell|fingerspell|拼写)\s*([a-z]{1,24})$/i.exec(text);
   if(spelled)return {text,entry:bslSpell(spelled[1])};
   const exact=lookup.get(normalized);
   if(exact)return {text,entry:exact};
-  const studyIds=sets.get(normalized);
-  const ids:number[]=studyIds??[], missing:string[]=[];
-  if(!studyIds){
-    for(let i=0;i<words.length;){
-      let hit:Sign|undefined;
-      for(let n=Math.min(maxWords,words.length-i);n>0;n--){
-        hit=lookup.get(words.slice(i,i+n).join(' '));
-        if(hit){ids.push(hit.ids[0]);i+=n;break}
-      }
-      if(!hit)missing.push(words[i++]);
+  const practice=sets.get(normalized);
+  if(practice)return {text,entry:practice};
+  const ids:number[]=[], missing:string[]=[];
+  for(let i=0;i<words.length;){
+    let hit:Sign|undefined;
+    for(let n=Math.min(maxWords,words.length-i);n>0;n--){
+      hit=lookup.get(words.slice(i,i+n).join(' '));
+      if(hit){ids.push(hit.ids[0]);i+=n;break}
     }
-    // Avoid presenting a positive fragment when the user negated it.
-    if(missing.some(w=>/^(?:不|未|没|別|别|无|勿|never|cannot|without|\w+nt)$/.test(w)))return {text,entry:null,missing};
+    if(!hit)missing.push(words[i++]);
   }
+  // Avoid presenting a positive fragment when the user negated it.
+  if(missing.some(w=>/^(?:不|未|没|別|别|无|勿|never|cannot|without|\w+nt)$/.test(w)))return {text,entry:null,missing};
   if(!ids.length)return {text,entry:null,missing};
   const gap=missing.join(' · ');
   return {text,missing,entry:{title:text,ids,cat:bslWord(ids[0]).cat,aliases:[],gap,usage:'Individual dictionary signs for vocabulary practice. A fluent signer may express this differently.'}};

@@ -1,15 +1,33 @@
 {
+ "6": {
+  "file": "AFTERNOON-6.mp4",
+  "count": 59,
+  "seconds": 2.460789,
+  "fps": 23.976051
+ },
  "15": {
   "file": "ANGRY-15.mp4",
   "seconds": 3.070667,
   "fps": 23.976089,
   "count": 73
  },
+ "29": {
+  "file": "BAD-29.mp4",
+  "count": 55,
+  "seconds": 2.293956,
+  "fps": 23.976053
+ },
  "32": {
   "file": "BATHROOM-32.mp4",
   "seconds": 2.627622,
   "fps": 23.976049,
   "count": 63
+ },
+ "33": {
+  "file": "READY-33.mp4",
+  "count": 69,
+  "seconds": 2.3023,
+  "fps": 29.97003
  },
  "50": {
   "file": "BREAKFAST-50.mp4",
@@ -22,6 +40,24 @@
   "seconds": 3.044708,
   "fps": 23.976025,
   "count": 73
+ },
+ "65": {
+  "file": "CALL-65.mp4",
+  "count": 56,
+  "seconds": 2.335667,
+  "fps": 23.976024
+ },
+ "77": {
+  "file": "CHOCOLATE-77.mp4",
+  "count": 64,
+  "seconds": 2.669333,
+  "fps": 23.976024
+ },
+ "87": {
+  "file": "CLOSE-87.mp4",
+  "count": 61,
+  "seconds": 2.544208,
+  "fps": 23.976024
  },
  "103": {
   "file": "DEAF-103.mp4",
@@ -65,6 +101,12 @@
   "fps": 23.976049,
   "count": 63
  },
+ "174": {
+  "file": "SMALL-174.mp4",
+  "count": 60,
+  "seconds": 2.5025,
+  "fps": 23.976024
+ },
  "181": {
   "file": "LUNCH-181.mp4",
   "seconds": 3.071,
@@ -88,6 +130,12 @@
   "seconds": 3.071,
   "fps": 29.97003,
   "count": 90
+ },
+ "225": {
+  "file": "FAVORITE-225.mp4",
+  "count": 67,
+  "seconds": 2.794456,
+  "fps": 23.976048
  },
  "245": {
   "file": "SAD-245.mp4",
@@ -155,6 +203,12 @@
   "fps": 23.976109,
   "count": 57
  },
+ "316": {
+  "file": "WASH-316.mp4",
+  "count": 63,
+  "seconds": 2.627622,
+  "fps": 23.976049
+ },
  "323": {
   "file": "WITH-323.mp4",
   "seconds": 2.210533,
@@ -166,6 +220,18 @@
   "seconds": 2.669333,
   "fps": 23.976025,
   "count": 64
+ },
+ "341": {
+  "file": "READ-341.mp4",
+  "count": 93,
+  "seconds": 3.1031,
+  "fps": 29.97003
+ },
+ "342": {
+  "file": "TREE-342.mp4",
+  "count": 59,
+  "seconds": 2.460789,
+  "fps": 23.976051
  },
  "343": {
   "file": "NURSE-343.mp4",
@@ -191,6 +257,12 @@
   "fps": 23.976051,
   "count": 59
  },
+ "387": {
+  "file": "FISH-387.mp4",
+  "count": 43,
+  "seconds": 1.793456,
+  "fps": 23.976061
+ },
  "398": {
   "file": "THINK-398.mp4",
   "seconds": 2.58,
@@ -214,6 +286,24 @@
   "seconds": 2.460789,
   "fps": 23.976051,
   "count": 59
+ },
+ "407": {
+  "file": "BABY-407.mp4",
+  "count": 68,
+  "seconds": 2.836167,
+  "fps": 23.976024
+ },
+ "412": {
+  "file": "BIRTHDAY-412.mp4",
+  "count": 62,
+  "seconds": 2.585911,
+  "fps": 23.976075
+ },
+ "417": {
+  "file": "BLUE-417.mp4",
+  "count": 59,
+  "seconds": 2.460789,
+  "fps": 23.976051
  },
  "418": {
   "file": "BOOK-418.mp4",
@@ -244,6 +334,24 @@
   "seconds": 2.793333,
   "fps": 23.976072,
   "count": 66
+ },
+ "430": {
+  "file": "CHEESE-430.mp4",
+  "count": 65,
+  "seconds": 2.711033,
+  "fps": 23.976098
+ },
+ "432": {
+  "file": "COLD-432.mp4",
+  "count": 46,
+  "seconds": 1.918578,
+  "fps": 23.976093
+ },
+ "447": {
+  "file": "EGG-447.mp4",
+  "count": 55,
+  "seconds": 2.293956,
+  "fps": 23.976053
  },
  "452": {
   "file": "FATHER-452.mp4",
@@ -287,6 +395,12 @@
   "fps": 23.976109,
   "count": 41
  },
+ "475": {
+  "file": "GREEN-475.mp4",
+  "count": 42,
+  "seconds": 1.751744,
+  "fps": 23.9761
+ },
  "476": {
   "file": "HAPPY-476.mp4",
   "seconds": 2.750667,
@@ -304,6 +418,18 @@
   "seconds": 2.622667,
   "fps": 23.976076,
   "count": 62
+ },
+ "485": {
+  "file": "HOT-485.mp4",
+  "count": 60,
+  "seconds": 2.5025,
+  "fps": 23.976024
+ },
+ "486": {
+  "file": "HOUSE-486.mp4",
+  "count": 60,
+  "seconds": 2.5025,
+  "fps": 23.976024
  },
  "487": {
   "file": "HOW-487.mp4",
@@ -377,17 +503,41 @@
   "fps": 29.97003,
   "count": 90
  },
+ "517": {
+  "file": "NOW-517.mp4",
+  "count": 68,
+  "seconds": 2.268933,
+  "fps": 29.97003
+ },
  "519": {
   "file": "ONE-519.mp4",
   "seconds": 2.366667,
   "fps": 23.976025,
   "count": 56
  },
+ "520": {
+  "file": "OPEN-520.mp4",
+  "count": 67,
+  "seconds": 2.235567,
+  "fps": 29.97003
+ },
+ "526": {
+  "file": "PLAY-526.mp4",
+  "count": 59,
+  "seconds": 2.460792,
+  "fps": 23.976024
+ },
  "527": {
   "file": "PLEASE-527.mp4",
   "seconds": 2.943,
   "fps": 29.97003,
   "count": 85
+ },
+ "531": {
+  "file": "RED-531.mp4",
+  "count": 67,
+  "seconds": 2.235567,
+  "fps": 29.97003
  },
  "538": {
   "file": "SEE-538.mp4",
@@ -401,6 +551,12 @@
   "fps": 23.976103,
   "count": 61
  },
+ "558": {
+  "file": "FRIDAY-558.mp4",
+  "count": 47,
+  "seconds": 1.960289,
+  "fps": 23.976058
+ },
  "566": {
   "file": "SORRY-566.mp4",
   "seconds": 2.494667,
@@ -412,6 +568,24 @@
   "seconds": 2.025333,
   "fps": 23.976025,
   "count": 48
+ },
+ "574": {
+  "file": "ENJOY-574.mp4",
+  "count": 73,
+  "seconds": 3.0447,
+  "fps": 23.97609
+ },
+ "585": {
+  "file": "CLASS-585.mp4",
+  "count": 60,
+  "seconds": 2.5025,
+  "fps": 23.976024
+ },
+ "590": {
+  "file": "MOVIE-590.mp4",
+  "count": 61,
+  "seconds": 2.5442,
+  "fps": 23.976103
  },
  "603": {
   "file": "SIX-603.mp4",
@@ -431,6 +605,12 @@
   "fps": 23.976057,
   "count": 47
  },
+ "624": {
+  "file": "FEEL-624.mp4",
+  "count": 47,
+  "seconds": 1.960289,
+  "fps": 23.976058
+ },
  "630": {
   "file": "CHEAP-630.mp4",
   "seconds": 2.494667,
@@ -449,6 +629,24 @@
   "fps": 23.976103,
   "count": 61
  },
+ "665": {
+  "file": "TUESDAY-665.mp4",
+  "count": 53,
+  "seconds": 2.210533,
+  "fps": 23.976114
+ },
+ "671": {
+  "file": "PARK-671.mp4",
+  "count": 88,
+  "seconds": 2.936267,
+  "fps": 29.97003
+ },
+ "696": {
+  "file": "PARENTS-696.mp4",
+  "count": 89,
+  "seconds": 2.969633,
+  "fps": 29.97003
+ },
  "764": {
   "file": "FATHER-764.mp4",
   "seconds": 2.238667,
@@ -461,11 +659,23 @@
   "fps": 23.976093,
   "count": 69
  },
+ "823": {
+  "file": "COMPUTER-823.mp4",
+  "count": 43,
+  "seconds": 1.793458,
+  "fps": 23.976024
+ },
  "833": {
   "file": "EXCUSE-833.mp4",
   "seconds": 2.622667,
   "fps": 23.976076,
   "count": 62
+ },
+ "839": {
+  "file": "PRACTICE-839.mp4",
+  "count": 52,
+  "seconds": 2.168833,
+  "fps": 23.976024
  },
  "904": {
   "file": "PIZZA-904.mp4",
@@ -491,6 +701,24 @@
   "fps": 23.976114,
   "count": 53
  },
+ "997": {
+  "file": "SATURDAY-997.mp4",
+  "count": 45,
+  "seconds": 1.876867,
+  "fps": 23.97613
+ },
+ "1011": {
+  "file": "RAIN-1011.mp4",
+  "count": 66,
+  "seconds": 2.752744,
+  "fps": 23.976072
+ },
+ "1132": {
+  "file": "STRONG-1132.mp4",
+  "count": 51,
+  "seconds": 2.127122,
+  "fps": 23.976055
+ },
  "1177": {
   "file": "TEA-1177.mp4",
   "seconds": 1.626622,
@@ -502,6 +730,12 @@
   "seconds": 2.794456,
   "fps": 23.976048,
   "count": 67
+ },
+ "1211": {
+  "file": "DAUGHTER-1211.mp4",
+  "count": 52,
+  "seconds": 2.168833,
+  "fps": 23.976024
  },
  "1216": {
   "file": "THREE-1216.mp4",
@@ -539,6 +773,12 @@
   "fps": 23.976067,
   "count": 74
  },
+ "1360": {
+  "file": "UNIVERSITY-1360.mp4",
+  "count": 48,
+  "seconds": 2.002,
+  "fps": 23.976024
+ },
  "1379": {
   "file": "FAMILY-1379.mp4",
   "seconds": 2.836167,
@@ -568,6 +808,18 @@
   "seconds": 1.793456,
   "fps": 23.976061,
   "count": 43
+ },
+ "1417": {
+  "file": "WEDNESDAY-1417.mp4",
+  "count": 53,
+  "seconds": 2.210533,
+  "fps": 23.976114
+ },
+ "1418": {
+  "file": "WEEK-1418.mp4",
+  "count": 47,
+  "seconds": 1.960289,
+  "fps": 23.976058
  },
  "1425": {
   "file": "WHAT-1425.mp4",
@@ -629,17 +881,47 @@
   "fps": 23.976049,
   "count": 63
  },
+ "1584": {
+  "file": "MUSIC-1584.mp4",
+  "count": 81,
+  "seconds": 3.378367,
+  "fps": 23.976083
+ },
  "1590": {
   "file": "MOTHER-1590.mp4",
   "seconds": 2.752744,
   "fps": 23.976072,
   "count": 66
  },
+ "1595": {
+  "file": "MONTH-1595.mp4",
+  "count": 65,
+  "seconds": 2.711033,
+  "fps": 23.976098
+ },
+ "1597": {
+  "file": "MONDAY-1597.mp4",
+  "count": 73,
+  "seconds": 3.0447,
+  "fps": 23.97609
+ },
  "1620": {
   "file": "MEET-1620.mp4",
   "seconds": 2.961289,
   "fps": 23.976046,
   "count": 71
+ },
+ "1621": {
+  "file": "MEDICINE-1621.mp4",
+  "count": 72,
+  "seconds": 3.003,
+  "fps": 23.976024
+ },
+ "1622": {
+  "file": "MEAT-1622.mp4",
+  "count": 73,
+  "seconds": 3.0447,
+  "fps": 23.97609
  },
  "1652": {
   "file": "LETTER-Z-1652.mp4",
@@ -821,6 +1103,18 @@
   "fps": 60,
   "count": 120
  },
+ "1862": {
+  "file": "GRANDMOTHER-1862.mp4",
+  "count": 76,
+  "seconds": 3.169833,
+  "fps": 23.976024
+ },
+ "1863": {
+  "file": "GRANDFATHER-1863.mp4",
+  "count": 64,
+  "seconds": 2.669333,
+  "fps": 23.976024
+ },
  "1871": {
   "file": "GOD-1871.mp4",
   "seconds": 2.252244,
@@ -833,6 +1127,12 @@
   "fps": 23.976025,
   "count": 64
  },
+ "2038": {
+  "file": "COLLEGE-2038.mp4",
+  "count": 73,
+  "seconds": 3.0447,
+  "fps": 23.97609
+ },
  "2116": {
   "file": "BLESS-2116.mp4",
   "seconds": 2.5442,
@@ -844,6 +1144,12 @@
   "seconds": 3.028,
   "fps": 23.976025,
   "count": 72
+ },
+ "2268": {
+  "file": "WEATHER-2268.mp4",
+  "count": 202,
+  "seconds": 3.370033,
+  "fps": 59.94006
  },
  "2296": {
   "file": "CHURCH-2296.mp4",
@@ -862,6 +1168,12 @@
   "seconds": 2.58,
   "fps": 29.97003,
   "count": 75
+ },
+ "2937": {
+  "file": "HOMEWORK-2937.mp4",
+  "count": 86,
+  "seconds": 2.869533,
+  "fps": 29.97003
  },
  "3525": {
   "file": "EMERGENCY-3525.mp4",

@@ -135,6 +135,28 @@ for(const [drink,zh,id] of [['water','水',1879],['tea','茶',2533],['coffee','�
 phrase(2,'I want tea|I would like tea','我想喝茶|我要茶',1928,317,2533);
 phrase(2,'Do you want tea?|Would you like tea?','你想喝茶吗',1925,317,2533);
 phrase(2,'Do you want coffee?|Would you like coffee?','你想喝咖啡吗',1925,317,5353);
+phrase(1,'My family','我的家',1928,5726);
+phrase(1,'My friend','我的朋友',1928,5008);
+phrase(6,'I am a nurse|I’m a nurse','我是护士',1928,5166);
+phrase(6,'I am a doctor|I’m a doctor','我是医生',1928,2102);
+phrase(5,'I like reading','我喜欢读书',1928,2462,5142);
+phrase(3,'I need a taxi','我需要出租车',1928,5610,1383);
+phrase(3,'I need a ticket','我需要票',1928,5610,4959);
+phrase(3,'Buy a ticket','买票',3993,4959);
+phrase(5,'I need a pen','我需要笔',1928,5610,5373);
+phrase(5,'I need a book','我需要书',1928,5610,2065);
+phrase(11,'I know','我知道',1928,6654);
+phrase(11,'I do not know|I don’t know','我不知道',1928,927,6654);
+phrase(11,'Do you know?','你知道吗',1925,6654);
+for(const [name,zh,id] of [['milk','牛奶',968],['chocolate','巧克力',6094],['fruit','水果',165]] as const){
+  phrase(2,name+', please','请给我'+zh,3903,id);
+  phrase(2,'I want '+name+'|I would like '+name,'我要'+zh+'|我想要'+zh,1928,317,id);
+  phrase(2,'Do you want '+name+'?|Would you like '+name+'?','你要'+zh+'吗',1925,317,id);
+  phrase(2,'I do not want '+name+'|I don’t want '+name,'我不要'+zh,1928,927,317,id);
+  phrase(2,'I like '+name,'我喜欢'+zh,1928,2462,id);
+  phrase(2,'Do you like '+name+'?','你喜欢'+zh+'吗',1925,2462,id);
+  phrase(2,'I do not like '+name+'|I don’t like '+name,'我不喜欢'+zh,1928,1201,id);
+}
 export const cslCatalog=[...practices,...allWords];
 export const cslExamples= [practices[0],words[1325],practices[1],practices[6],practices[15],words[4046]];
 // Prefer a curated sense for common words. Otherwise ask the learner to choose.
