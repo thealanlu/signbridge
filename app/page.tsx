@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Layers, ChevronDown, Languages, MessageCircle, BookOpen, GraduationCap, Bookmark, Settings, Accessibility, X, ArrowRight, Share2, Mic, Lightbulb, Hand, Flag, Search, BookMarked, ExternalLink, UserRound, Square, Check, Info, Shuffle } from 'lucide-react';
+import { Layers, ChevronDown, MessageCircle, BookOpen, GraduationCap, Bookmark, Settings, Accessibility, X, ArrowRight, Share2, Mic, Lightbulb, Flag, Search, BookMarked, ExternalLink, UserRound, Square, Check, Info, Shuffle } from 'lucide-react';
 import { catalog, categories, Entry, normalize, match, spell, tips, gloss } from './catalog';
 import { cslCatalog, cslPassage, cslSearch, cslSaved, cslKey, cslWord, cslCode, cslSource, cslExamples, cslCategories, cslChoices } from './csl';
 import {chineseForms,hasHan,zhKey} from './bilingual';
@@ -43,6 +43,8 @@ const empty: Profile = {
   saved: [],
   reviewed: []
 };
+const flags = { en: '🇺🇸', zh: '🇨🇳', asl: '🇺🇸', bsl: '🇬🇧', csl: '🇨🇳' };
+const sources = { en: 'English', zh: 'Mandarin Chinese' };
 const targets={asl:'American Sign Language',csl:'Chinese Sign Language',bsl:'British Sign Language'};
 type Target=keyof typeof targets;
 function targetFor(value:string|null):Target{return value==='bsl'||value==='csl'?value:'asl'}
@@ -69,10 +71,8 @@ function read<T>(name: string, fallback: T): T {
     return fallback;
   }
 }
-function FlagUS() {
-  return <svg width="29" height="20" aria-hidden="true" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff" />{[0, 1, 2, 3, 4, 5, 6].map(n => <rect key={n} width="30" y={n * 3.07} height="1.54" fill="#df3149" />)}<path fill="#204497" d="M0 0h13v10.8H0z" />{Array.from({
-      length: 20
-    }, (_, i) => <circle key={i} cx={1.4 + i % 5 * 2.5} cy={1.4 + Math.floor(i / 5) * 2.6} r=".56" fill="white" />)}</svg>;
+function LanguageFlag({code}: {code: keyof typeof flags}) {
+  return <span className="languageFlag" aria-hidden="true">{flags[code]}</span>;
 }
 function Top({
   tab,
@@ -361,13 +361,15 @@ export default function Home() {
     (cat === -1 || e.cat === cat) && (hasHan(query)
       ? chineseForms(e.title).some(x=>zhKey(x).includes(filterKey))
       : [e.title,...e.aliases,categories[e.cat]].some(x=>normalize(x).includes(filterKey))));
+  const sourceCode=mandarin?'zh':'en';
   const target=<label className="targetSelect">
-    <span className="hands"><Hand /><Hand /></span>
+    <LanguageFlag code={lang}/>
     <span>{targets[lang]}</span><ChevronDown size={17} aria-hidden="true"/>
     <select aria-label="Sign language" value={lang} onChange={ev=>switchLanguage(targetFor(ev.target.value))}>
-      <option value="asl">American Sign Language (ASL)</option>
-      <option value="bsl">British Sign Language (BSL)</option>
-      <option value="csl">Chinese Sign Language (CSL)</option>
+      {(['asl','bsl','csl'] as const).map(code => {
+        const name=targets[code]+' ('+code.toUpperCase()+')';
+        return <option key={code} value={code} aria-label={name}>{flags[code]} {name}</option>;
+      })}
     </select>
   </label>;
   const partial=parts[position]?.missing ?? (entry?.gap?[entry.gap]:undefined);
@@ -411,8 +413,10 @@ export default function Home() {
  {tab === 0 ? <><h1 className="sr-only">{(mandarin?'Chinese':'English')+' to '+(targets[lang])}</h1>
  <div className="split translate">
  <section className="english">
- <div className="head"><h2><label className="targetSelect">{mandarin?<Languages size={21}/>:<FlagUS />}{mandarin?'Mandarin Chinese':'English'}<ChevronDown size={17}/>
- <select aria-label="Input language" value={mandarin?'zh':'en'} onChange={ev=>switchInput(ev.target.value==='zh')}><option value="en">English</option><option value="zh">Mandarin Chinese</option></select></label></h2><button className="icon" aria-label="Clear text" onClick={() => {
+ <div className="head"><h2><label className="targetSelect"><LanguageFlag code={sourceCode}/><span>{sources[sourceCode]}</span><ChevronDown size={17} aria-hidden="true"/>
+ <select aria-label="Input language" value={sourceCode} onChange={ev=>switchInput(ev.target.value==='zh')}>
+   {(['en','zh'] as const).map(code=><option key={code} value={code} aria-label={sources[code]}>{flags[code]} {sources[code]}</option>)}
+ </select></label></h2><button className="icon" aria-label="Clear text" onClick={() => {
                 clearTranslation();
                 field.current?.focus();
               }}><X /></button><span className="direction"><ArrowRight /></span></div>
