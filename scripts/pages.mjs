@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto'
 import './review.mjs'
 import { spawnSync } from 'node:child_process'
 import { existsSync, writeFileSync, readFileSync, copyFileSync } from 'node:fs'
@@ -57,3 +58,15 @@ for(const sign of Object.keys(bslNumbers)){
   assert.ok(webm.includes('V_VP8')||webm.includes('V_VP9'))
 }
 console.log('BSL player, number videos and alphabet images verified.')
+
+for (const lang of ['lsf','auslan']) {
+  const rows=JSON.parse(readFileSync('app/'+lang+'-data.json','utf8'))
+  assert.equal(new Set(rows.map(row=>row.id)).size,rows.length)
+  for(const {id,sha256} of rows){
+    const path='out/'+lang+'/'+id+'.mp4'
+    const bytes=readFileSync(path)
+    assert.ok(bytes.includes('avc1') && bytes.includes('moov'),path)
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),sha256,path)
+  }
+  console.log(lang,rows.length,'recordings verified.')
+}

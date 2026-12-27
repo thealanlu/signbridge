@@ -18,7 +18,7 @@ test('the ASL default exposes both independent language selectors',()=>{
   const html=renderToStaticMarkup(createElement(Home));
   for (const label of ['Input language','Sign language','Mandarin Chinese','British Sign Language (BSL)','American Sign Language (ASL)','Chinese Sign Language (CSL)'])assert.ok(html.includes(label));
   assert.doesNotMatch(html,/\p{Script=Han}/u);
-  for(const label of ['🇺🇸 English','🇨🇳 Mandarin Chinese','🇺🇸 American Sign Language (ASL)','🇬🇧 British Sign Language (BSL)','🇨🇳 Chinese Sign Language (CSL)']){
+  for(const label of ['🇺🇸 English','🇨🇳 Mandarin Chinese','🇫🇷 French','🇦🇺 Australian Sign Language (Auslan)','🇫🇷 French Sign Language (LSF)','🇺🇸 American Sign Language (ASL)','🇬🇧 British Sign Language (BSL)','🇨🇳 Chinese Sign Language (CSL)']){
     assert.ok(html.includes('>'+label+'</option>'),label);
   }
   assert.match(html,/<option value="en"[^>]*selected="">🇺🇸 English/);

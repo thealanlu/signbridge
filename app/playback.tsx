@@ -14,7 +14,7 @@ export function usePlayback(preferences?:PlaybackPreferences){
 }
 const clock=(t:number)=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 type PlaybackProps={
-  children:ReactNode;settings:ReturnType<typeof usePlayback>;language:'ASL'|'BSL'|'CSL';
+  children:ReactNode;settings:ReturnType<typeof usePlayback>;language:'ASL'|'BSL'|'CSL'|'LSF'|'Auslan';
   labels:string[];at:number;title:string;blind:boolean;playing:boolean;
   progress:number;maximum:number;timed:boolean;stepUnit:'frame'|'time'|'letter'|'sign';
   toggle:()=>void;replay:()=>void;step:(direction:number)=>void;seek:(t:number)=>void;

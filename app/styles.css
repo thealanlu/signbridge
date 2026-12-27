@@ -41,7 +41,11 @@ main{width:min(1180px,92%);margin:clamp(25px,3vw,46px) auto 0}
 .suggest{border-top:1px solid var(--line);padding:22px 0 26px}.suggest h3{gap:10px;margin-bottom:15px;font-size:1.06rem}.suggest h3 svg{color:var(--blue)}
 .chips,.tabs{gap:10px}.chips button,.tabs button,.alphabet button,.answers button,.outline{border:1px solid var(--line);background:var(--light);font-size:.92rem;padding:8px 13px;border-radius:10px;line-height:1.35;font-weight:500}
 .chips button:hover,.tabs button:hover,.alphabet button:hover,.answers button:hover,.outline:hover,.chips [aria-current=true],.tabs [aria-pressed=true],.answers [aria-pressed=true],.alphabet [aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:var(--soft)}
-.result[data-blank=true]{min-height:clamp(110px,32vw,180px)}
+.result[data-blank=true]{min-height:clamp(110px,32vw,180px);padding:24px 28px}
+.resultHint{color:var(--hint);letter-spacing:-.032em;font-size:clamp(1.58rem,2.35vw,2rem);line-height:1.4;font-weight:400;margin:0}
+@media(max-width:1080px){.result[data-blank=true]{padding-inline:19px}}
+@media(max-width:900px){.result[data-blank=true]{padding-block:18px}.resultHint{font-size:1.6rem}}
+@media(max-width:580px){.result[data-blank=true]{padding:15px}.resultHint{font-size:1.38rem}}
 .result{padding:18px 20px 0}.result>.link{margin:0 0 14px;font-size:.85rem}
 .film{aspect-ratio:16/9;border-radius:13px;overflow:hidden;position:relative;background:#135250}
 .film>*:not(.badge,.error){width:100%;height:100%;position:absolute;inset:0;object-fit:contain}.hit:focus-visible{outline-offset:-4px;outline-color:white}

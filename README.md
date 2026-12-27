@@ -1,12 +1,18 @@
 # SignBridge
 
-An educational American, British and Chinese Sign Language reference for noncommercial use. [Open SignBridge](https://thealanlu.github.io/signbridge/). The source is on `main` and the production export is on `gh-pages`. You can generate a standalone HTML edition with offline ASL playback and online BSL and CSL playback. On phones, serve the export over HTTPS. Files apps and chat attachment previews may disable JavaScript.
+An educational sign language reference for noncommercial use. [Open SignBridge](https://thealanlu.github.io/signbridge/). The source is on `main` and the production export is on `gh-pages`. You can generate a standalone HTML edition with offline ASL playback and online BSL and CSL playback. On phones, serve the export over HTTPS. Files apps and chat attachment previews may disable JavaScript.
 
 ## Input and output languages
 
-Choose English or Mandarin Chinese on the left and American, British or Chinese Sign Language on the right. English is the default. The interface stays in English when you select Mandarin for suggestions and dictation. Library search accepts English and Chinese. The translator recognizes either writing system, including some common Traditional Chinese variants. Changing the sign language reruns the current text. Both preferences are stored locally. Shared links specify the input and output choices.
+Choose English, Mandarin Chinese or French for typing, dictation and suggestions. Select ASL, Auslan, BSL, CSL or LSF independently. The site interface stays in English. Language preferences persist locally and shared links include both selections. French dictation requires browser support for fr-FR.
 
-The ASL catalog includes Chinese aliases for all 264 entries. Whole phrases take priority over vocabulary lookup, including negatives and requests. For example, [我不需要水](https://thealanlu.github.io/signbridge/#from=zh&lang=asl&phrase=我不需要水) and [你需要水吗](https://thealanlu.github.io/signbridge/#from=zh&lang=csl&phrase=你需要水吗) resolve to distinct practice sequences. Without a phrase match, Chinese-to-ASL vocabulary lookup uses local aliases and bilingual text labels from NationalCSL-DP to suggest ASL Signbank meanings. All ASL clips come from the ASL catalog or ASL Signbank. The three sign languages have separate media catalogs. Unknown terms and partial coverage remain visible. Review word senses before playback. No unrestricted machine translation or automatic ASL-to-CSL conversion is provided.
+## French Sign Language and Auslan
+
+Try [Bonjour in LSF](https://thealanlu.github.io/signbridge/#lang=lsf&from=fr&phrase=Bonjour) or [谢谢 in Auslan](https://thealanlu.github.io/signbridge/#lang=auslan&from=zh&phrase=谢谢). LSF has 104 individual recordings and Auslan has 50. Each language has its own library, practice lists, saved items and learning exercises. The published site serves these clips directly. The standalone HTML needs internet access for these two catalogs.
+
+French expressions are matched against a curated vocabulary before lookup in the selected sign language. Unsupported sentences can return no match. Practice sequences present separate recordings for study. They have not been reviewed as grammatical sentences. For credits, licenses and the per-recording source index, see [SOURCES.md](SOURCES.md).
+
+The ASL catalog includes Chinese aliases for all 264 entries. Whole phrases take priority over vocabulary lookup, including negatives and requests. For example, [我不需要水](https://thealanlu.github.io/signbridge/#from=zh&lang=asl&phrase=我不需要水) and [你需要水吗](https://thealanlu.github.io/signbridge/#from=zh&lang=csl&phrase=你需要水吗) resolve to distinct practice sequences. Without a phrase match, Chinese-to-ASL vocabulary lookup uses local aliases and bilingual text labels from NationalCSL-DP to suggest ASL Signbank meanings. All ASL clips come from the ASL catalog or ASL Signbank. The five sign languages have separate media catalogs. Unknown terms and partial coverage remain visible. Review word senses before playback. No unrestricted machine translation or automatic ASL-to-CSL conversion is provided.
 
 ## British Sign Language
 

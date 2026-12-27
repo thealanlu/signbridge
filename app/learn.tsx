@@ -1,3 +1,4 @@
+import {localSigns,type LocalTarget} from './localSigns';
 import { useState, useEffect, useRef } from 'react';
 import { catalog, letters, spell, Entry, gloss, tips } from './catalog';
 import { Player } from './player';
@@ -63,19 +64,19 @@ function CameraPractice() {
  <p>{msg}</p><small>Mirrored preview with local lighting feedback only. No recording or sign grading.</small></div>;
 }
 export function Learn({
-  csl=false,bsl=false, reviewed,
+  csl=false,bsl=false,local, reviewed,
   mark,
   open
 }: {
-  csl?:boolean;bsl?:boolean; reviewed: number[];
+  csl?:boolean;bsl?:boolean;local?:LocalTarget; reviewed: number[];
   mark: (n: number) => void;
   open: (e: Entry) => void;
 }) {
   const makeSpell=bsl?bslSpell:spell;
   const alphabet=bsl?bslLetters.map(s=>s.title):letters.map(gloss);
-  const vocab=bsl?bslVocabulary:csl?cslVocabulary:aslVocabulary;
-  const progress=reviewed.filter(n=>bsl||csl?vocab.some(e=>e.ids[0]===n):n<cslBase).length;
-  const [mode, setMode] = useState(csl?1:0),
+  const vocab=local?localSigns[local].vocabulary:bsl?bslVocabulary:csl?cslVocabulary:aslVocabulary;
+  const progress=reviewed.filter(n=>bsl||csl||local?vocab.some(e=>e.ids[0]===n):n<cslBase).length;
+  const [mode, setMode] = useState(csl||local?1:0),
     [word, setWord] = useState(''),
     [seq, setSeq] = useState(makeSpell('A')!),
     [index, setIndex] = useState(0),
@@ -91,7 +92,7 @@ export function Learn({
   // A variant can share a label with the answer. Never show a duplicate choice.
   for(let n=0;choices.length<4 && n<vocab.length;n++){
     const option=vocab[(start+7+n*12+Math.floor(n/3))%vocab.length];
-    if(!choices.some(item=>item.title===option.title || ((bsl||csl) && item.zh===option.zh)))choices.push(option);
+    if(!choices.some(item=>item.title===option.title || ((bsl||csl||local) && item.zh===option.zh)))choices.push(option);
   }
   choices.sort((a,b)=>a.title.localeCompare(b.title));
   const blind = (mode === 2 || mode === 3) && !reveal;
@@ -99,8 +100,8 @@ export function Learn({
     setReveal(false);
     setGuess('');
   }
-  return <section><h1>Learn {bsl?'BSL':csl?'CSL':'ASL'}</h1>
- <div className="tabs">{['Alphabet & fingerspelling', 'Daily challenge', 'Flashcards', 'Recognition quiz', 'Practice'].map((m, i) => csl && i===0 ? null : <button key={m} aria-pressed={mode === i} onClick={() => {
+  return <section><h1>Learn {local?(local==='lsf'?'LSF':'Auslan'):bsl?'BSL':csl?'CSL':'ASL'}</h1>
+ <div className="tabs">{['Alphabet & fingerspelling', 'Daily challenge', 'Flashcards', 'Recognition quiz', 'Practice'].map((m, i) => (csl||local) && i===0 ? null : <button key={m} aria-pressed={mode === i} onClick={() => {
         setMode(i);
         setIndex(0);
         setOffset(Math.floor(Math.random() * vocab.length));
@@ -129,7 +130,7 @@ export function Learn({
                 if (right) mark(e.ids[0]);
               }}>{c.title}</button>)}</div>{reveal && <b role="status">{guess === e.title ? 'Correct!' : 'The answer is ' + e.title}</b>}</>}
  {mode === 2 && blind && <button className="primary" onClick={() => setReveal(true)}>Reveal answer</button>}
- {!blind && <>{!bsl&&!csl&&<p>{tips[e.ids[0]]}</p>}<button className="link" onClick={() => open(e)}>Open in translator <ChevronRight size={16} /></button></>}
+ {!blind && <>{!bsl&&!csl&&!local&&<p>{tips[e.ids[0]]}</p>}<button className="link" onClick={() => open(e)}>Open in translator <ChevronRight size={16} /></button></>}
  {mode === 4 && <CameraPractice />}
  <div className="row wrap">{mode !== 3 && !blind && <button className="outline" onClick={() => mark(e.ids[0])}>{reviewed.includes(e.ids[0]) ? 'Practiced ✓' : 'Mark as practiced'}</button>}
  {mode !== 1 && (mode === 4 || reveal) && <button className="primary" onClick={() => {

@@ -170,3 +170,173 @@ To rebuild, download [Pics/Participant_02.zip](https://ndownloader.figshare.com/
 - [SignBSL](https://www.signbsl.com/about) provides the embedded video player, with the original contributors credited in each card. Each entry in `app/bsl-data.json` links to the corresponding `https://www.signbsl.com/sign/{slug}` page and lists its embed references. The videos are hosted by the provider. [BID Services](https://www.bid.org.uk/resources/bsl-dictionary/) provides the related YouTube lessons.
 - [British manual alphabet](https://commons.wikimedia.org/wiki/Category:British_manual_alphabet) illustrations by Coloringbuddymike, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Each PNG in `public/bsl` is the 250 px Wikimedia Commons rendering of the corresponding file from [BSL letter A.svg](https://commons.wikimedia.org/wiki/File:BSL_letter_A.svg) through [BSL letter Z.svg](https://commons.wikimedia.org/wiki/File:BSL_letter_Z.svg).
 - BSL number recordings from [Nathanael Farley / Nasfarley88](https://commons.wikimedia.org/wiki/User:Nasfarley88). See `app/bsl-numbers.json` for individual file pages. The recording of six uses [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The others use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Videos are the Wikimedia WebM files with the 480p transcodes for six and eight. No changes to the signing. Mirror mode flips the displayed image only.
+
+
+## French Sign Language
+
+Laura Jauvert, *Apprendre 300 mots du quotidien en LSF*, parts 1 and 2. Clips edited by Edouard-lopez and distributed through Wikimedia Commons under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). SignBridge converted the original WebM files to silent AVC MP4 at 25 fps for browser playback. The links below identify the original files and their creators.
+
+| File | Sign | SHA-256 |
+|---|---|---|
+| [75163023.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75163023) | Bonjour | 3d2cfc2de2cf10aad0cade8cf2055db202b0ad163268128089a2e98846f89e6b |
+| [75161969.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75161969) | Merci | c4f7d15b3148520565f17e1b7dd0ec2a9938bfec517b7b0f468b2d70ea7297c0 |
+| [75165174.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165174) | Au revoir | 21d248a865a99573fe0537d7a3f1ce0aae9907291baee7a1c4938cd76ec7df77 |
+| [75164685.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75164685) | S’il vous plaît | c4cc9367957c7078add43d60388648389feb5f94fe18276b9d85bbdf5d1612bb |
+| [75161985.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75161985) | Pardon | 69c7b2ec4512d0e38fa7b0abc19b24eaafe62e213a088c6000c7c27525aa4013 |
+| [75162664.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162664) | De rien | d386c4ba863cfa3aa1ef49f141e0541af80ca2c550f46384ddf2192701c67c82 |
+| [75165227.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165227) | Ça va | 49828f5e7ef460808b85fd2c9dbfeb2dec5491b5741acafa73416a8e68861a6e |
+| [75164704.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75164704) | Oui | 1b4bc92f9178954141c2e3d34f645a8ef0fe756b7128ab4a5282d83dc9d76827 |
+| [75163017.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75163017) | Non | 13bb888b47deb00d26c2755ddb4590b5484bc7de9049331c53b2437d64a4b3b8 |
+| [75162130.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162130) | Bonsoir | 0b453be303d342ed516ca248688af97511308cf33e160f4a3fa75b8a92af31b0 |
+| [75162061.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162061) | Bonne journée | 6173563b4b4a302a1c302bb2bf553c3f59be23254c109489c1b99d27f789768b |
+| [75162189.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162189) | Bonne soirée | 34cfeac860a3d284c0ca45cc07d381213596aeb59543ab9d321879523b6c1178 |
+| [75162559.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162559) | À bientôt | 86aee95c9c1b1ada2f6aedb7d97c9558a1530e129a1643aae543c785c3710d63 |
+| [75164854.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75164854) | À tout à l’heure | d0f1516583423de1318320f2156a57bcb4cdc403c35d88ba086e88c5766e2980 |
+| [75162420.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162420) | Non merci | ebf08c20eaf510d9220fe1fdfe5cc8b4e44358801d27f924f64e01f5e197aa85 |
+| [75164691.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75164691) | Pas grave | 6d3a21e12d409c3fe5c6339eb0da49e3625d6857141a8d3217a518784f5246e4 |
+| [75165134.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165134) | Bon appétit | 77fca68421c56fe8e913a8c2b75b38ee6255ca113d27b96f1cd764706ccc85ac |
+| [75162137.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162137) | Comment | 468b2510d2778a5269718d5790834d3bd58f9f2aea055e14027620808e5ae356 |
+| [75162486.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162486) | Où ? | 8360175322af2997afc48cc56b4ea4dfeee503aac1e1648394dbc6987140e432 |
+| [75162254.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162254) | Pourquoi ? | 168ddb8323d3a0d983c23402e086a8105ef5d335be051caeebb89120700357c9 |
+| [75162197.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162197) | Qui ? | 81e5bc63b3fc8dfab7da5ffd4b20e7797dc657ea8f0483c3a0d74c49903c010e |
+| [75165422.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165422) | Quand ? | b84266d9cf0108901f6c15e3420a0a8332e2cc6d217be8f9dff4d021c08737fb |
+| [75164993.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75164993) | Quoi ? | 25cf4aadde271925fa2f6c714a01dc13dc0b28c3cfa2c1831a3a5de0bc965d9a |
+| [75163013.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75163013) | Combien | e0bc3f8d5d8f727b8e9432cc16533ef7a4be58a383d3c4c89dfd0d18ffe16be0 |
+| [75161885.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75161885) | Moi | 922b2e2cc04345d53099ec7f4a15fd0b164049b87392929f8b3641709a4b851d |
+| [75161850.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75161850) | Toi | aa8116c93ba54f369067a19f978d26a45d75a9e1f904246c0e22d0ac12fe3f57 |
+| [75161934.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75161934) | Nous | 7a07f4aa65f626fc19308d7c10ddfe901e84a0c1a65f7b6e102507856c238cc2 |
+| [75164960.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75164960) | Tout le monde | 4829ab96e7e1d2bf0f4da75a98451b2462589af44d46c56dd8f38596a4c6d79e |
+| [75164649.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75164649) | Prénom | ba58408742941447999d2ca45de9ddb9675d16cad28919da81f74365fd1aef0a |
+| [75162110.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162110) | Je suis d’accord | 376a5d7625e946890ec7c430432601e2692f397517e1d828aad12a079ac9a872 |
+| [75162772.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162772) | Je ne crois pas | e2e2a24d531e6b542782e93e8cee47f01916d66e7741809f811da70e06541d89 |
+| [75162270.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162270) | Je n’ai pas le temps | c6600df27fd6c38c3c82032629ac692c5c6cee2b4e4e8f6d8fb5c516b1db421d |
+| [75162678.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162678) | Famille | 741a2ce5de31e491bfc07ed520101a99edb19d50c1a1d6c1c87d2d46c81bb8ee |
+| [75161925.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75161925) | Papa | 92a109bac14cc057409adf249ad3a14c5871ce6e521d4197c75d79ec6a315991 |
+| [75165195.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165195) | Sœur | 70c6e84869da0328853cd0661b5ad7a6c514353152176e46b758c7fba6448e4c |
+| [75162086.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162086) | Frère | 9d7f26695813dfa4ed3ad88675d3bffd251acd663fe1778a65a5843786cbb1e7 |
+| [75165080.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165080) | Grand-mère | f55f1bc4695e8a69213a281ec7443f0cb4b2e6df4305b3b77161ca6dc3d0056b |
+| [75162140.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162140) | Bébé | 01a75882e05fe137758d40e9a8b31d438f62ba008af62b732e6d21485db85f49 |
+| [75162439.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162439) | Ami | 41966c1cb875d9e6c903b311bd459dc67658b5533bc7697c8aa079b364f3a0c4 |
+| [75165231.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165231) | Amour | ee0ea1b435bf3a12284d0ac23d55bdcb6b9ee824a3cfa8ed7958691cf8f1d4cd |
+| [75165070.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165070) | Ensemble | c34dc89b5e363d4ea8d2b202e0ea139700ae46401caf3de8b272ee805825211e |
+| [75162245.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162245) | Eau | 3ca6cf8aa1ff98e32d90a56bf724fc5ba412c90c3c59873c46c0bf6def205b1c |
+| [75164654.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75164654) | Café | e634bea2c280421cdb15ee33e475ef3fd0108430c23eb916bbc442fc079ac6e2 |
+| [75161749.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75161749) | Thé | 88a4ea0cbff7d27a1f9eca6e1cf8491bc5cee3303cb8e9f216f7795a086bf968 |
+| [75162883.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162883) | Pain | 12b13bdf1b57b9ab01bf1f0cf0d2fdbb3fb8435e338d3e4d30c3954647090e55 |
+| [75165240.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165240) | Chocolat | fbcf870c86497f0ed7f03b3acc3a910c45a46ffb73920e24272bed23e771e111 |
+| [75165425.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165425) | Riz | e4716c72abc8282843081ec4a4c260deda57e0b9d12d0f8bc40e7f4e6d65448d |
+| [75164804.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75164804) | Pomme | cca3505c73d0dd952ee7bf458b7e4d3f65344e6a2318bde46178272dcd7e5736 |
+| [75162681.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162681) | Restaurant | 14fc778fc656dd2dff25c7edd89de8d6db3abee525cfb87ed8890666bb234f1e |
+| [75162234.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162234) | Gâteau | e14b7514718e5e6d561f6134c92ba53349ec426af1851bfa3d8f96b95ab5c326 |
+| [75164682.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75164682) | Boire | e9a48dfac1fa2e2c1f7d129bc4e13d6572053a8ab1348d29104031e81c827080 |
+| [75162185.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162185) | Bus | bab7acc1d2b09233b47d29458398dfd2aaa0f0841d3d03be082de2b2bab3426b |
+| [75162761.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162761) | Train | e74598c5195b2109d5a4864211f0de87b3a30a0cb727e21b8ce4d45bd997d79a |
+| [75165006.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165006) | Paris | a63ca1a8392e44b797dd4df34672779c8df722141b44f9072776551bd2054d17 |
+| [75165128.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165128) | Gare | 98781d6c3a55aa77aa564a1fbe107293fe824379d2b1cc7ba0ffeb7fe752b0eb |
+| [75164688.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75164688) | Acheter | 58ea464fa5e3549766695a2a2eb616ec7e788283c74ffaddf8a3311b9695a8c3 |
+| [75161963.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75161963) | Payer | 55ecbe4f6cb4842a180818dd0bf609f7d95a20f65aa8e737ee60b20e83f52c47 |
+| [75162454.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162454) | École | a37c0f72f6127bf62955abc8b61df7800ca86c8b7ff66a27bdac7cf7a2a20765 |
+| [75165161.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165161) | Élève | b3d12af579923e9926a351a88f19cf23e4a73fb0cdcc425bf5cc0e2bbffd249c |
+| [75161974.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75161974) | Livre | 2deb047885f1e795d5bf4e049c436656287e0223b44a48884db609e6e0a84788 |
+| [75162532.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162532) | Apprendre | aabb19b00ad3ce907e26e156c868d9ddc49e1901eb7616575c18189ba7da77ae |
+| [75165125.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165125) | Sourd | c7f9e92650e8039b3a11907017ecfc7c312ac047f2b558be466434c13f41e543 |
+| [75162358.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162358) | Entendant | 167856b733ba438a275da2095697f2d3ca752ff0d48f9335f5dab9bf1de773c8 |
+| [75162106.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162106) | Comprendre | caac60d8150babb87229fe56d974569c03622e6710b6e9db1cf1407b2b746c84 |
+| [75162241.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162241) | Médecin | 9c417771777759d3b42634f529840f16d51166de80f3ff07393cd4868ade0820 |
+| [75162996.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162996) | Attention | 8712efe465fff1417066424de2cc69bdcfeb33f7052d399d118e1139ff5bcd15 |
+| [75164914.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75164914) | Fatigué | 005d7299c0c4ca51c26fdbd38fa150d7c135ebc5d65be1908eaffa71204deb83 |
+| [75165029.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165029) | Content | cea28002b1b2290f27a39d31f3ed8353d4128b21caecd52799b299580f82ab29 |
+| [75164952.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75164952) | Triste | 336878833ca4d5fb9fd616c9bda991220c22e39faaaf475876bbd0d93434b179 |
+| [75161859.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75161859) | Messe | 3865ceeb7091eaf4a7314391a0ba49c6405a62c4e40058ffba9941d4b14e5099 |
+| [75162456.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162456) | Aujourd’hui | 6a47832ffa9612ec532d30774b2e0f17782ced9ee823f7e57760096f93d89c64 |
+| [75163009.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75163009) | Demain | 4c12abf9706350999ecbdb964475a426642bd192afa017a322a14b1763cfe41f |
+| [75161976.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75161976) | Maintenant | e83d47b43427aedb885e379a5fed11b10b690c5b839717a9ef7bbdabe2731a59 |
+| [75162672.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162672) | Matin | 31e4a34e2504c0271f1278cfa45899c7d6e8be0450dfad9ca7cb7c2c8a93bf44 |
+| [75161784.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75161784) | Soir | 1df1ce4c986b1d7d4b9ea75c95595131caa829f8f4467d193632f4e2c6bc7cfa |
+| [75161734.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75161734) | Anniversaire | 6c5f5e45ae5b9c71d1c967e8a9971aeb3ef2aaa45b814376448e9842e5e3a54a |
+| [75161967.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75161967) | Aller | c07970a484a7cc63ecb12830438aedf4b3af6015aa0386da3afda4e5c8389d27 |
+| [75164997.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75164997) | Dormir | 45130b4a79d3f2e4a355bfd27ef8b5e62b202138980cd1d43be41df243b399ef |
+| [75162534.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162534) | Travailler | 570962e99d5f8750f70ff6d427510dd42a7add7a597b6abf52a59f983dfb3ff2 |
+| [75162905.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162905) | Téléphone | bf2f8bd1aa0e41427c3a79be28386c93b22c29ebe1cc361819fe4c5fb1272429 |
+| [75162134.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162134) | Chat | 078e4cdee5335fd044e88d3bd8404c65a34f9802a7298fe718cd668f1fb5e2cd |
+| [75161943.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75161943) | Chien | 30afa81734942c9dec22685cc07fad3b97f5ffd1ee51b842305fd44c39a62ebe |
+| [75165244.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165244) | Rouge | 65a7206712c07f35d1b5e59765cbce53d3ffa76b3f42914cf76e601e268f4407 |
+| [75165322.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165322) | Bleu | c2ee524eaaeeeb1bf8ecea87c893b10e8682e2a6806d0cecf9c6e903dcfb75f0 |
+| [75165111.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165111) | Vert | 85ee94fae36148c127047429a2af9ca773ebd5ca76acd42f4631de268c4e1d47 |
+| [75162375.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162375) | Chaud | 430fdc6e1bb9f7e9d39dab7f6ea28d727e0da8253c1c8686002a83a08b1a328c |
+| [75162807.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162807) | Froid | 263704893f37b80f3d30d16def7f91a08a2ba5d2b8f6ab3a1f5cac0832dd4df9 |
+| [75161770.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75161770) | Soleil | 165efab921a09a1d00f22e111d3048dbb82132bdb6de031e5f6b62682b15d10d |
+| [75162151.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162151) | Cinéma | 37799dbc2668269a25920628c7328419947aebcd15db089f872f7bb31778715d |
+| [75162283.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162283) | Couleur | 33c430ccdca14bd6179cacdbd0d38b8fc315e6ccc49af3bf414ad9b9162d84cf |
+| [75165210.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165210) | Tableau | b49b13016d6cc2a318e4e0de54ca2e7a40ad34e6132a43f36f1c54393373eaad |
+| [75165148.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165148) | Porte | a00c812e5386e3daba49140606c256076749014c75a5b16451566f4e7fd1b445 |
+| [75162224.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162224) | Fenêtre | 9d3d359b0055eb7bc2520f97d98c02cdfcf797b1fac9d6a53bb63caf00b3da97 |
+| [75165171.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165171) | Petit | 6eece35ef670114cfae3efe669c296a923da77e27e9d70be05894282b72e2ffc |
+| [75164764.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75164764) | Chaise | dabf95bafa58f6fedc5b3189369754c2f95bc831d339ebf297c6b7d6adfd8d8e |
+| [75164873.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75164873) | Lit | d4b66679712b106704154b651c7abd17d2160f6b85eefe3dea9be59878d0948e |
+| [75162666.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162666) | Important | 68e335fd636931e499e2da7b0d486d3c447cef3d675a2def5466ba7b04758097 |
+| [75164824.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75164824) | Différent | 0f85012f1ec45930ee190dee49793e77583a8a75e472488271f0c029ac72f08b |
+| [75164673.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75164673) | Pareil | d69aea9f443c8a322667fd671c261deabb86f437cfa521fe6c51ad2940f2446c |
+| [75163000.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75163000) | Souvent | 014b1a463b219325f6ead273cded908218cb51951248ec561f95099c952bf001 |
+| [75165224.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165224) | Rencontrer | 6083518438e9cbda47bd4c91b8c6bbe2cbefadf6f515f88982e491c3d1cd3249 |
+| [75165016.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75165016) | Oublier | f77c41e13fceb04502d131d09e4cec089b7340cb8a1bb43bcd969fc9c774d1fd |
+| [75162109.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75162109) | Demander | 15358b50e085d704cf49b317a261eb4727b24f4b0f5b87313ef254bb15d64fc4 |
+| [75164778.mp4](https://commons.wikimedia.org/wiki/Special:Redirect/page/75164778) | Répondre | 3ef8e50d6696c62f46226fb4fae6b712096e0f8a747d262d4d175f9105cd27ba |
+
+
+## Australian Sign Language
+
+[Auslan Signbank](https://auslan.org.au/), Trevor Johnston and contributors. [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). These individual videos are redistributed unchanged for noncommercial study. The links identify the source media. SignBridge uses its own multilingual labels and practice lists. The source links were located using the [Auslan Dictionary index](https://github.com/banool/auslan_dictionary/tree/main/assets/data).
+
+| File | Sign | SHA-256 |
+|---|---|---|
+| [300000.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/33/33460_1.mp4) | Hello | f23266ac8a650a470659b8bd766fe7da66d32626591e7f66f5a3cdc913057106 |
+| [300001.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/32/32880_1.mp4) | Thank you | 0484e3236bb8e9c23b30cd648ee204ea25b150feb77b154f1b921ce235054099 |
+| [300002.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/32/32840_1.mp4) | Please | 3ddb86c84a98c83db17fb89963b55c558db0bca739fc22a74d85933b4fe102ef |
+| [300003.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/33/33150_1.mp4) | Goodbye | c6157abf603339eea2c8700d0dd39016c2e4087d1243fd50b8221ae96d08a665 |
+| [300004.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/auslan/66/66500.mp4) | Sorry | 78064973b2bf2b21d4860f334e2cad7a8efc2dd8f1fe0a2f41ba7ad276d7206a |
+| [300005.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/auslan/11/11580.mp4) | Yes | 5be1befbc038d0b77e4f74553576ad8721de8c35a8f1482e6697322b67a2e57a |
+| [300006.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/Gloss/51/5168.mp4) | No | 9ad423e862a0ae2d7a13b712d102de7b23ae4290758c05b5eee978a685833f6a |
+| [300007.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/32/32530_1.mp4) | Water | 61fc81162b2d4a500bc6293b17731c8bc9396f4ff25390af70224b1748723c01 |
+| [300008.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/53/53200_1.mp4) | Coffee | 935ed806dbd12495819ea7e4914ff4b7d0b36c21e4fdef49f6773abe6517db32 |
+| [300009.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/auslan/47/4790.mp4) | Tea | f287916166ce608b96e666c6a9d155b2c9af97ab19fbd14ea558849c80924751 |
+| [300010.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/auslan/46/46930.mp4) | Friend | 95f6706e0751318bd5edb7a8e4b0178acc41ece8837248642208c01cb2722a09 |
+| [300011.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/27/27750_1.mp4) | Family | 8761ebadad2fb02906e674a86c4f4795c91e6f9936a4a6b22809ee7098899a66 |
+| [300012.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/23/23491_1.mp4) | Mother | 6ad95aae9a29462eefc6f6a1fc3b1cafe639e21d6aa4429bb0705fd4376dd03a |
+| [300013.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/20/20560_1.mp4) | Father | 2ff25cf86d5f12c03123e76617f3d2296c45b6baf80b7b55fb4ed166f13dc786 |
+| [300014.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/31/31230.mp4) | Australia | 7d7170edaff6cf78d55ed4da3539e6e5590c61108ac08d067e4e622691e154de |
+| [300015.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/13/1330_1.mp4) | Auslan | dc21e593e75f41c54dfd991dcc38215ae7ed31b5c020572e2a4d5b002c1f2d55 |
+| [300016.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/19/19120_1.mp4) | Deaf | e09936b2727f042e1b83f58b487e988267e14bc31211abd03a9c4cfc2c4686bb |
+| [300017.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/auslan/31/31820.mp4) | School | a348042654ef60438473d3f48a8eb9c4a112c0e60a9a2936cb5440356ecaf35a |
+| [300018.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/auslan/21/21080.mp4) | Doctor | 41faa3b76b297b642630a23c5afcc48c4ceedfa0021fbc8f78449f090c550e74 |
+| [300019.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/57/57920_1.mp4) | Train | eb74ba117fb483df5437c64312bfb22c057d5386535fe2e51c6940ac61ae4716 |
+| [300020.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/auslan/26/26050.mp4) | Church | 70885f259ea335d7e82bffdb2992d6461821aa4337b2c776a038a587c2fe027c |
+| [300021.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/43/43570_1.mp4) | Today | c43b4fdbabed09c7bd625ad321dd340bacb7d63a9681678eb4d6977cd9612ccd |
+| [300022.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/59/5900_1.mp4) | Tomorrow | 0415e7b120f2c651c6b76b7a0a16bc82ae76d6d631f646f41e9cecf3f56aad10 |
+| [300023.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/auslan/42/42800.mp4) | Happy | aeeb7389f071d25c99162380dd4fbcad8ff5e9d2e5b8ef93cef8f05409af39d1 |
+| [300024.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/auslan/34/34230.mp4) | Tired | 1a3a586a84cc4f9efe15ba6c72f2687e699306abf36821d4fb400ab7033754ca |
+| [300025.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/39/39420_1.mp4) | Hungry | d57d253f228187efd472e23d7f89d80cb229faf971c410c1c2ec3353afdff1ce |
+| [300026.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/auslan/37/37130.mp4) | Love | 699e3c7ea291ca6fc9c9b777ed20e6cdf1b072ffe567f9e309df600fdd6a6e6f |
+| [300027.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/67/6710_1.mp4) | Me | cab64b04df639c8a81e7c25142069203d58058dabc684936e29f428ddd40eb7e |
+| [300028.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/75/7590_1.mp4) | You | 0fd97e69bd2a750607327efc1633748356df435809ae0ae6a089dfe7e02f79b5 |
+| [300029.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/42/42501_1.mp4) | How | 8ec9f719d595d49334441c4fbadbe540575f0c7c259884de72a97d87fc0ac876 |
+| [300030.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/73/7300_1.mp4) | What | 7f279b2385f1ae0b37bcf01865b4fe85d74f5394999f9e2016a76ae3044fe25c |
+| [300031.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/Gloss/37/3740.mp4) | Name | 2c938f6cfd1b3d99f45a21ab51ca6fa48ef41f2dfccd63888b24936cebf907b7 |
+| [300032.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/27/27810_1.mp4) | Where | 257f3e91d55497ab43c78ff63373f26d417d0c892b1706ab6db39ad086a6718c |
+| [300033.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/42/42530_1.mp4) | Help | 94c9a3dbaafabcf4fb9b4788958df77a78ec54ea07519ca656f11178d94dc693 |
+| [300034.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/Gloss-3768.mp4) | Need | cc5808c3d008e1bf7a50a80f96905838377bf53743ce3a2a476d3e1700396483 |
+| [300035.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/auslan/38/38250.mp4) | Together | 900d89c73d13a5a7fedbe59389ed86d6fb56dc48999ac0bb76e128163b793108 |
+| [300036.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/14/14070_1.mp4) | Food | 8abe6013e6d91849eeae5c6f1f8872e80d737042abee07f6e629aa7b6c2d2c7d |
+| [300037.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/29/29380_1.mp4) | Apple | fefd4d9aad1855edc9af4cbede424eb7affee0a804df0b32e2c020ada7bdef5d |
+| [300038.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/44/44870_1.mp4) | Drink | 1baad37adce0f8bf98c11e9faf189be50b5f417f3889556ecb5080f23c1284b2 |
+| [300039.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/31/31360_1.mp4) | Learn | 667f2996b7cdad969f201563be6eb7a88f950cc808c3c3d0b24d84a53b29854c |
+| [300040.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/12/12110_1.mp4) | Time | 7e5709a6e983a604ef366f3bd27023c0e1c17c3e9d2f9f98c86fa471eae0053b |
+| [300041.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/auslan/34/34770.mp4) | Morning | de9027081b9136902f4e3d1f182903d0f550bbad7a7427170c5d4c09be428276 |
+| [300042.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/68/6860.mp4) | One | 90ef3b3270749de8b0663923ab2fcc4ea75a7d0a9395fd53fdcf33c180d6f831 |
+| [300043.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/15/15850.mp4) | Two | 765d50853d5ab856da6900c0b1276a5e7a377b8933dffacfecac67fc31a0393e |
+| [300044.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/22/22480.mp4) | Three | 5674a67ecfc6357e0cd8ceb784e507e7a06416e7c20da85acf798a6b30672019 |
+| [300045.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/auslan/34/34830.mp4) | Toilet | 579657100476468e2fd1ec1ee7a1adc35653eb0660910550be5361eac82637d7 |
+| [300046.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/auslan/59/59310.mp4) | Bus | c000c2339d1face18b61c9b0de4b233970656073e6d19909dde4fb17202e935b |
+| [300047.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/40/40370_1.mp4) | Slow | 6500d12f518de6507d105c880192e7392ddc8729d27886e36cfd49a692659e1f |
+| [300048.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/Gloss-4709.mp4) | Repeat | ae4d759368c37bebfc5aa4c358054c9d00cd87073a8ea89b3fa0a5ea0658a9ed |
+| [300049.mp4](https://object-store.rc.nectar.org.au/v1/AUTH_92e2f9b70316412697cddc6f3ac0ee4e/staticauslanorgau/mp4video/34/34800_1.mp4) | Want | f3023834f51c656f4cc9bd876763f828a96c97997879451811989c9492cd1912 |

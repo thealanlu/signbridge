@@ -1,3 +1,4 @@
+import {localSigns} from '../app/localSigns';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createElement} from 'react';
@@ -13,10 +14,11 @@ const examples=[
   createElement(Player,{entry:cslPassage('Hello')[0].entry!,compact:true}),
   createElement(BslPlayer,{entry:bslPassage('One, two, three')[0].entry!}),
   createElement(BslPlayer,{entry:bslPassage('Hello')[0].entry!}),
-  createElement(BslPlayer,{entry:bslSpell('Emma')!})
+  createElement(BslPlayer,{entry:bslSpell('Emma')!}),
+  ...Object.values(localSigns).map(d=>createElement(Player,{entry:d.vocabulary[0],compact:true}))
 ];
 
-test('all three sign languages have one stage, timeline, toolbar and sign strip in order',()=>{
+test('all five sign languages have one stage, timeline, toolbar and sign strip in order',()=>{
   for(const example of examples){
     const html=render(example);
     const parts=['class="film','class="timeline','class="controls','class="gloss','class="sourceRow'];
