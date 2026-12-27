@@ -1,9 +1,9 @@
 @import "tailwindcss" source(none);
 @source "./";
-:root{--bg:#f5f7fb;--card:#fff;--ink:#101c38;--sub:#53617a;--line:#dce2ec;--light:#f5f7fa;--blue:#1358ed;--soft:#edf4ff;--button:#1055ed;--teal:#009b96;--shadow:0 6px 24px #1b345408,0 2px 5px #14284404;color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme=Light]){--bg:#0b1120;--card:#141e30;--ink:#f4f7ff;--sub:#b4c1d6;--line:#32405a;--light:#1d2940;--blue:#89b4ff;--soft:#20386a;--teal:#2edbc5;color-scheme:dark}}
-:root[data-theme=Dark]{--bg:#0b1120;--card:#141e30;--ink:#f4f7ff;--sub:#b4c1d6;--line:#32405a;--light:#1d2940;--blue:#89b4ff;--soft:#20386a;--teal:#2edbc5;color-scheme:dark}
-:root[data-contrast=true]{--ink:#000;--bg:#fff;--card:white;--line:#222;--sub:#111;--blue:#003bc5;--soft:#f1f4ff;--light:white;--button:#0033ac;--teal:#00645e;color-scheme:light}
+:root{--bg:#f5f7fb;--card:#fff;--ink:#101c38;--sub:#53617a;--hint:#6b7280;--line:#dce2ec;--light:#f5f7fa;--blue:#1358ed;--soft:#edf4ff;--button:#1055ed;--teal:#009b96;--shadow:0 6px 24px #1b345408,0 2px 5px #14284404;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=Light]){--bg:#0b1120;--card:#141e30;--ink:#f4f7ff;--sub:#b4c1d6;--hint:#a5adbc;--line:#32405a;--light:#1d2940;--blue:#89b4ff;--soft:#20386a;--teal:#2edbc5;color-scheme:dark}}
+:root[data-theme=Dark]{--bg:#0b1120;--card:#141e30;--ink:#f4f7ff;--sub:#b4c1d6;--hint:#a5adbc;--line:#32405a;--light:#1d2940;--blue:#89b4ff;--soft:#20386a;--teal:#2edbc5;color-scheme:dark}
+:root[data-contrast=true]{--ink:#000;--bg:#fff;--card:white;--line:#222;--sub:#111;--hint:#333;--blue:#003bc5;--soft:#f1f4ff;--light:white;--button:#0033ac;--teal:#00645e;color-scheme:light}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 -apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button,a,input,select,textarea{font:inherit}button,a,select,input[type=range],summary{cursor:pointer;touch-action:manipulation}
 button,a{transition:background .18s,color .18s,box-shadow .18s,transform .18s}button:disabled{cursor:default;opacity:.5}button:not(:disabled):active{transform:scale(.98)}
@@ -33,6 +33,7 @@ main{width:min(1180px,92%);margin:clamp(25px,3vw,46px) auto 0}
 .icon{width:38px;height:38px;display:inline-grid;place-items:center;border-radius:10px;flex-shrink:0}.icon:hover,.icon[aria-pressed=true]{background:var(--soft)}
 .english,.englishBody{display:flex;flex-direction:column}.englishBody{padding:0 28px;flex:1}
 .english textarea{margin:24px 0 20px;min-height:155px;flex:1;resize:none;width:100%;font-weight:540;letter-spacing:-.032em;font-size:clamp(1.58rem,2.35vw,2rem);line-height:1.4;border-radius:5px;background:transparent}
+.english textarea::placeholder{color:var(--hint);opacity:1;font-weight:400}
 .english textarea:focus-visible{outline:0;box-shadow:0 2px 0 var(--blue)}
 .inputActions{gap:16px;padding-bottom:23px;color:var(--sub);font-size:.925rem}.mic{width:50px;height:48px;border-radius:13px;background:var(--light);color:var(--ink)}.mic svg{width:24px;height:24px}.mic[aria-pressed=true]{color:#d42340}
 .primary,.outline{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:620;min-height:46px;padding:10px 20px;border-radius:12px;font-size:1rem}

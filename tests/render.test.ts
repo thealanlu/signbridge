@@ -6,11 +6,11 @@ import Home from '../app/page';
 import { Player } from '../app/player';
 import { Learn } from '../app/learn';
 import { catalog, media, spell } from '../app/catalog';
-test('translator opens blank with optional suggestions outside the input', () => {
+test('translator opens with a placeholder, empty value and no preset translation', () => {
   const html = renderToStaticMarkup(createElement(Home));
-  assert.match(html, /<textarea[^>]*><\/textarea>/);
+  assert.match(html, /<textarea[^>]*placeholder="Enter a word or sentence…"[^>]*><\/textarea>/);
   assert.match(html, /<button[^>]*disabled[^>]*>Translate /);
-  assert.doesNotMatch(html, /<textarea[^>]*placeholder=|Hello, how are you\?|<video\b|<iframe\b|Ready to sign|Ready to translate|Sign breakdown/);
+  assert.doesNotMatch(html, /Hello, how are you\?|<video\b|<iframe\b|Ready to sign|Ready to translate|Sign breakdown/);
   for (const str of ['0 / 20,000', 'Learn', 'Saved', 'Try a phrase', 'View library']) assert.ok(html.includes(str), str);
 });
 test('selecting a phrase provides real media and playback controls', () => {
