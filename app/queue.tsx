@@ -8,7 +8,8 @@ export function Queue({parts,position,select}:{parts:Part[];position:number;sele
     const node=box.current!, el=node.querySelector<HTMLElement>('[aria-current=true]');
     if(el)node.scrollTop=el.offsetTop-(node.clientHeight-el.clientHeight)/2;
   },[position]);
-  const matched=parts.filter(p=>p.entry && !p.missing?.length).length;
+  const waiting=(p:Part)=>p.entry?.plan?.spans.some(s=>s.pending);
+  const matched=parts.filter(p=>p.entry && !p.entry.gap && !p.missing?.length&&!waiting(p)).length;
   return <section className="sentenceQueue" aria-label="Sentence navigation">
     <div className="spread">
       <div><h3>Sentence {position+1} of {parts.length}</h3>
@@ -20,7 +21,7 @@ export function Queue({parts,position,select}:{parts:Part[];position:number;sele
       </div>
     </div>
     <div className="sentences" ref={box}>{parts.map((p,i)=>
-      <button key={i} aria-current={position===i} onClick={()=>select(i)}><span>{i+1}</span><span>{p.text}</span>{!p.entry?<small>Unmatched</small>:p.missing?.length?<small>Partial</small>:null}</button>)}</div>
-    <small>Playback pauses at unmatched sentences.</small>
+      <button key={i} aria-current={position===i} onClick={()=>select(i)}><span>{i+1}</span><span>{p.text}</span>{!p.entry?<small>Unmatched</small>:waiting(p)?<small>Choose</small>:p.missing?.length||p.entry.gap?<small>Partial</small>:null}</button>)}</div>
+    <small>Playback pauses when a sign is missing or needs a choice.</small>
   </section>
 }

@@ -114,7 +114,7 @@ function dictionary(language:LocalTarget) {
   const saved=new Map(catalog.map(e=>[key(e),e]));
   function search(list:Entry[],cat:number,q:string){
     const term=phraseKey(q);
-    return list.filter(e=>(cat===-1||cat===e.cat)&&[e.title,...e.aliases,saved.get(key(e))!.fr,categories[e.cat]].some(s=>phraseKey(s).includes(term)));
+    return list.filter(e=>(cat===-1||cat===e.cat)&&[e.title,...e.aliases,saved.get(key(e))?.fr??'',categories[e.cat]].some(s=>phraseKey(s).includes(term)));
   }
   function passage(input:string):Part[]{
     return sentences(input).flatMap(text=>{

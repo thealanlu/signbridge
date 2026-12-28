@@ -236,3 +236,12 @@ html:not([style*="100%"])[style] .tile i{max-width:105px}
  .controls .speed{font-variant-numeric:tabular-nums}
 }
 @media(max-width:380px){.gloss .signStrip{flex:auto;width:100%}}
+
+.choicePanel{border:1px solid var(--line);background:var(--light);border-radius:12px;padding:10px 14px;margin:0 0 14px;min-width:0}
+.choicePanel summary{font-size:.9rem;font-weight:600;color:var(--blue);line-height:1.6}
+.choicePanel label{display:grid;align-items:center;gap:12px;grid-template-columns:minmax(60px,1fr) minmax(0,2.5fr);font-size:.92rem;overflow-wrap:anywhere;margin:12px 0 4px}
+.choicePanel .field{width:100%;min-width:0;margin:0;text-overflow:ellipsis;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:10px;min-height:44px}
+@media(max-width:520px){.choicePanel label{grid-template-columns:minmax(0,1fr);gap:5px}}
+
+.spellGaps:not(:empty){margin:0 0 14px}
+.choicePanel select{max-width:100%}

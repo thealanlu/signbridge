@@ -38,6 +38,7 @@ export type Entry = {
   aliases: string[];
   zh?: string;
   gap?: string;
+  plan?: import('./translator').Plan;
   lesson?: string;
   spell?: boolean;
 };
