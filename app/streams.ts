@@ -13,7 +13,7 @@ export type Stream = {
 export const wordKey=(value:string)=>simplify(value).replace(/[’']/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const bank=new Map<number,Stream>();
 const index=new Map<string,Stream[]>();
-export const streams:Record<Target,Stream[]>={hksl:[],jsl:[],ksl:[],asl:[],auslan:[],lsf:[],bsl:[],csl:[]};
+export const streams:Record<Target,Stream[]>={dgs:[],hksl:[],jsl:[],ksl:[],asl:[],auslan:[],lsf:[],bsl:[],csl:[]};
 function register(row:Stream){
   bank.set(row.id,row);
   streams[row.lang].push(row);

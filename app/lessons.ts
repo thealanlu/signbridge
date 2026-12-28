@@ -1,50 +1,41 @@
-export const east=['hksl','jsl','ksl'] as const;
+import data from './institutions.json';
+import {nativeLabel} from './native';
+export const east=['hksl','jsl','ksl','dgs'] as const;
 export type East=typeof east[number];
 export function isEast(code:string):code is East{return east.some(x=>x===code)}
-type Lesson={id:number;lang:East;en:string;zh:string;fr:string;aliases:string[];cat:number;video:string;start:number;credit:string;source:string};
+type Lesson={id:number;lang:East;en:string;zh:string;fr:string;aliases:string[];cat:number;video:string;credit:string;source:string;guide:boolean;native:string};
 export const lessons=new Map<number,Lesson>();
-function add(lang:East,id:number,video:string,start:number,credit:string,line:string){
-  const [en,zh,fr,...aliases]=line.split('|');
-  lessons.set(id,{id,lang,video,start,credit,en,zh,fr,cat:0,aliases:[fr,...aliases],source:'https://www.youtube.com/watch?v='+video+'&t='+start+'s'});
+const tokyo='https://www.sportspromotion.metro.tokyo.lg.jp/kokusai/deaflympics2025/tokyoforward2025-legacy/contents';
+const hamburg='https://www.sign-lang.uni-hamburg.de/korpusdict/';
+const institute='https://sldict.korean.go.kr';
+const alternate:Record<string,string[]>={
+ 'Hello':['Hi','Hey','G’day','Salut','您好'],'Thank you':['Thanks','Thank you very much','Merci beaucoup','谢谢你','多謝'],
+ 'Goodbye':['Bye','See you','再見'],'Sorry':['I am sorry','Pardon','Désolée'],'School':['学校','學校']
+};
+const groups=[
+ ['Hello','Goodbye','Thank you','Good morning','Good night','Sorry','Name','Congratulations'],
+ ['Friend','Family','Mother','Father','Love'],['Coffee','Tea','Water','Food','Bread','Milk','Apple','Rice','Restaurant'],
+ ['Car','Train','Airport','Germany','China','Hong Kong','Japan','America','Korea'],[],['Student','School','Book','Sign language'],
+ ['Hospital','Doctor','Are you okay?'],['Help'],['Happy','Sad','Lonely'],[],['Today','Tomorrow','Yesterday']
+];
+export const platforms={
+ hksl:['CUHK HKSL Browser','https://cslds.org/hkslbrowser/tc/database/'],
+ jsl:['New Signs','https://www.newsigns.jp/search.php'],
+ ksl:['Korean Sign Language Dictionary','https://sldict.korean.go.kr/'],
+ dgs:['DW-DGS','https://www.sign-lang.uni-hamburg.de/korpusdict/overview/index-de.html']
+} as const;
+for(const [id,lang,en,zh,fr,ref,file] of data as [number,East,string,string,string,string,string][]){
+ const guide=ref==='guide';
+ const native=nativeLabel(en,({hksl:'yue',jsl:'ja',ksl:'ko',dgs:'de'} as const)[lang])!;
+ const credit={hksl:'CUHK · Hong Kong Sign Language Browser',jsl:guide?'Tokyo Metropolitan Government · Tokyo Forward':'Sign Language Research Institute · New Signs',ksl:'National Institute of Korean Language · KSL Dictionary',dgs:'Universität Hamburg · DW-DGS'}[lang];
+ const source={
+  hksl:'https://cslds.org/hkslbrowser/tc/gloss/'+ref,
+  jsl:guide?tokyo+'#:~:text='+encodeURIComponent(native):'https://www.newsigns.jp/disp3.php?fn='+ref,
+  ksl:institute+'/front/sign/signContentsView.do?origin_no='+ref+'&top_category=CTE',
+  dgs:hamburg+'bags/bag'+ref.replace('#','.html#')
+ }[lang];
+ const video=!file?'':lang==='ksl'?institute+file:hamburg+'clips/'+file+'_1.mp4';
+ const topic=groups.findIndex(group=>group.includes(en));
+ lessons.set(id,{id,lang,en,zh,fr,cat:topic<0?11:topic,credit,source,video,guide,native,aliases:[fr,native,...(alternate[en]??[])]});
 }
-const hello='Hello|你好|Bonjour|hi|hey|salut|hello there|您好';
-const thanks='Thank you|谢谢|Merci|thanks|thank you very much|thanks a lot|多謝|謝謝|多谢|merci beaucoup';
-const sorry='Sorry|对不起|Désolé|I am sorry|I’m sorry|désolée|je suis désolé';
-const bye='Goodbye|再见|Au revoir|bye|bye bye|see you|拜拜|再見';
-add('hksl',510001,'ox9Ytey2SXE',60,'WeTV 無障礙媒體',hello+'|greetings|打招呼');
-const hk='語橋社資 · SLCO Community Resources';
-add('hksl',510002,'RJzasa6zOdE',0,hk,thanks);
-add('hksl',510003,'ZYxSFnFWiqE',0,hk,bye);
-add('hksl',510004,'fYs3u2E1mVQ',0,hk,'Happy birthday|生日快乐|Joyeux anniversaire|生日快樂|bon anniversaire');
-add('hksl',510005,'olHV4Nbz8gE',0,hk,'Friend|朋友|Ami|friends|amie');
-add('hksl',510006,'1uprpxQUCRU',0,'Arts Accessibility Services · ADAHK','Numbers 0–10|零到十|Nombres de zéro à dix|numbers|numbers 0 to 10|数字|數字|nombres');
-const jp=(s:number,line:string)=>add('jsl',520000+s,'1gOiR0VmIZE',s,'手話♡ぽよみ',line);
-jp(41,'Good morning|早上好|Bonjour le matin|早安|おはよう');
-jp(48,'Good morning, how are you today?|早上好今天怎么样|Bonjour, comment ça va aujourd’hui');
-jp(60,hello+'|こんにちは');
-jp(71,'Hello, let’s go for a walk together|你好一起去散步吧|Bonjour, allons nous promener ensemble');
-jp(86,thanks+'|ありがとう');
-jp(93,'Thank you for helping me|谢谢你帮我|Merci de m’aider|thanks for helping me|谢谢你的帮助');
-jp(102,sorry+'|ごめんなさい');
-jp(108,'Sorry for replying late yesterday|抱歉昨天回复晚了|Désolé pour ma réponse tardive hier');
-jp(124,'Are you okay?|你还好吗|Ça va ?|are you ok|you okay|大丈夫');
-jp(130,'Are you okay after your injury?|你受伤了还好吗|Ça va après ta blessure');
-jp(140,'Happy|开心|Heureux|glad|heureuse|高兴|うれしい');
-jp(147,'I am happy to see you|很高兴见到你|Je suis heureux de te voir|I’m happy to see you');
-jp(159,'I am tired|我累了|Je suis fatigué|tired|I’m tired|je suis fatiguée|累|疲れた');
-jp(165,'Work was tiring today|今天工作很累|Le travail était fatigant aujourd’hui');
-jp(175,'Again|再一次|Encore|one more time|再来一次|もう一度');
-jp(181,'One more time slowly please|请再慢一点说一次|Encore une fois lentement s’il vous plaît|please repeat slowly|can you repeat that slowly');
-jp(193,'Like|喜欢|Aimer|好き');
-jp(199,'I like your drawing|我喜欢你的画|J’aime ton dessin');
-jp(210,bye+'|またね|see you later');
-jp(215,'Thanks for today, see you tomorrow|今天谢谢你明天见|Merci pour aujourd’hui à demain');
-const kr=(i:number,v:string,line:string)=>add('ksl',530000+i,v,0,'국립국어원 · National Institute of Korean Language',line);
-kr(1,'y-67IHh-hbo',hello+'|안녕하세요');
-kr(2,'nPsvVnSWOdI','Nice to meet you|很高兴认识你|Enchanté|enchantée|만나서 반갑습니다');
-kr(3,'s3EAIn9mKuw',thanks+'|감사합니다|고맙습니다');
-kr(4,'s3EAIn9mKuw',sorry+'|미안합니다');
-kr(5,'LHOCCjIYulA','How can I help you?|有什么可以帮你|Comment puis-je vous aider|what can I help you with|我能怎么帮你|무엇을 도와드릴까요');
-kr(6,'PrdVC5h_DnI','Be careful not to catch a cold|小心感冒|Attention à ne pas attraper froid|감기 조심하세요');
-kr(7,'hC3sjXo4w6o','I think so too|我也这么想|Je pense aussi|I agree|我也这样认为|저도 그렇게 생각합니다');
 export function lessonRows(lang:East){return [...lessons.values()].filter(l=>l.lang===lang)}

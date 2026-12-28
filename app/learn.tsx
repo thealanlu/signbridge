@@ -101,7 +101,7 @@ export function Learn({
     setGuess('');
   }
   return <section><h1>Learn {local?(local==='auslan'?'Auslan':local.toUpperCase()):bsl?'BSL':csl?'CSL':'ASL'}</h1>
- <div className="tabs">{['Alphabet & fingerspelling', 'Daily challenge', 'Flashcards', 'Recognition quiz', 'Practice'].map((m, i) => (local&&['hksl','jsl','ksl'].includes(local)&&i===3)||(csl||local) && i===0 ? null : <button key={m} aria-pressed={mode === i} onClick={() => {
+ <div className="tabs">{['Alphabet & fingerspelling', 'Daily challenge', 'Flashcards', 'Recognition quiz', 'Practice'].map((m, i) => (local&&['hksl','jsl','ksl','dgs'].includes(local)&&i===3)||(csl||local) && i===0 ? null : <button key={m} aria-pressed={mode === i} onClick={() => {
         setMode(i);
         setIndex(0);
         setOffset(Math.floor(Math.random() * vocab.length));

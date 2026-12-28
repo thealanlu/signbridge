@@ -28,7 +28,7 @@ function dictionary(language:LocalTarget) {
   const rows=isEast(language)?lessonRows(language):language==='lsf'?lsfRows:auslanRows;
   const vocabulary:Word[]=rows.map(r=>({
     title:r.en,fr:r.fr,zh:r.zh,cat:r.cat,ids:[r.id],aliases:[r.zh,...r.aliases],
-    usage:isEast(language)?language.toUpperCase()+' · Video lesson':language==='lsf'?r.fr+' · LSF recording':'Auslan Signbank recording'
+    usage:isEast(language)?language.toUpperCase()+' · Dictionary entry':language==='lsf'?r.fr+' · LSF recording':'Auslan Signbank recording'
   }));
   const catalog=[...vocabulary];
   const byText=new Map<string,Word>();
@@ -129,4 +129,4 @@ function dictionary(language:LocalTarget) {
   const examples=isEast(language)?vocabulary.slice(0,5):['Hello','Thank you','How are you?','Coffee, please','I am happy','Goodbye'].map(s=>byText.get(phraseKey(s))!).filter(Boolean);
   return {catalog,vocabulary,examples,key,saved,search,passage};
 }
-export const localSigns={hksl:dictionary('hksl'),jsl:dictionary('jsl'),ksl:dictionary('ksl'),lsf:dictionary('lsf'),auslan:dictionary('auslan')};
+export const localSigns={dgs:dictionary('dgs'),hksl:dictionary('hksl'),jsl:dictionary('jsl'),ksl:dictionary('ksl'),lsf:dictionary('lsf'),auslan:dictionary('auslan')};

@@ -245,3 +245,10 @@ html:not([style*="100%"])[style] .tile i{max-width:105px}
 
 .spellGaps:not(:empty){margin:0 0 14px}
 .choicePanel select{max-width:100%}
+
+.signLesson{display:grid;gap:12px;min-width:0;justify-items:start;overflow-wrap:anywhere}
+.signLesson video,.signLesson iframe{display:block;max-width:100%}
+.signLesson h3,.signLesson p{margin:0}
+.signLesson p{color:var(--sub);line-height:1.55}
+.signLesson a{text-decoration:none}
+.signLesson .primary{color:white}

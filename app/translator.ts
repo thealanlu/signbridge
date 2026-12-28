@@ -1,3 +1,4 @@
+import {extra,nativeMeaning} from './native';
 import {infer,movement} from './context';
 import {isEast,lessons} from './lessons';
 import {catalog,media,gloss,spell,type Entry} from './catalog';
@@ -12,7 +13,7 @@ import type {Part} from './passage';
 
 export type Span={text:string; ids:number[]; choices?:number[]; pending?:boolean; spelled?:boolean};
 export type Plan={source:Source;target:Target;spans:Span[]};
-const libraries={hksl:localSigns.hksl.catalog,jsl:localSigns.jsl.catalog,ksl:localSigns.ksl.catalog,asl:catalog,csl:cslCatalog,bsl:bslCatalog,auslan:localSigns.auslan.catalog,lsf:localSigns.lsf.catalog};
+const libraries={dgs:localSigns.dgs.catalog,hksl:localSigns.hksl.catalog,jsl:localSigns.jsl.catalog,ksl:localSigns.ksl.catalog,asl:catalog,csl:cslCatalog,bsl:bslCatalog,auslan:localSigns.auslan.catalog,lsf:localSigns.lsf.catalog};
 const indices=new Map<Target,Map<string,Entry[]>>();
 const cslPreferred=new Set(cslVocabulary);
 const curated=new Set<Entry>(Object.values(libraries).flat());
@@ -180,6 +181,15 @@ export function translatePassage(input:string,src:Source,target:Target):Part[]{
   // Preserve original recordings, approved study lists, and names first.
   const chunks=sentences(input);
   return chunks.flatMap(text=>{
+    if(extra(src)){
+      const en=nativeMeaning(text,src);
+      if(!en)return [{text,entry:null,missing:[text]}];
+      return translatePassage(en,'en',target).map(p=>{
+        if(!p.entry?.plan)return {...p,text};
+        const entry={...p.entry,title:text,plan:{...p.entry.plan,source:src}};
+        return {...p,entry,text};
+      });
+    }
     const exact=translateText(text,src,target);
     if(exact.length&&exact.every(p=>p.entry&&(p.entry.spell||curated.has(p.entry))))return exact;
     const meaning=infer(text);

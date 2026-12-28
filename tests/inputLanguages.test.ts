@@ -7,9 +7,9 @@ import {media} from '../app/catalog';
 import {localMedia} from '../app/localSigns';
 
 const targets:Target[]=['asl','auslan','bsl','csl','lsf'];
-const greetings:Record<Source,string>={en:'Hello','en-GB':'Hello','en-AU':'G’day!',zh:'你好',fr:'Bonjour'};
+const greetings:Record<Source,string>={en:'Hello','en-GB':'Hello','en-AU':'G’day!',zh:'你好',fr:'Bonjour',ja:'こんにちは',ko:'안녕하세요',yue:'你好',de:'Hallo'};
 test('each input routes a greeting to every sign language using that language’s recordings',()=>{
-  assert.equal(sourceCodes.length,5);
+  assert.equal(sourceCodes.length,9);
   for(const lang of targets){
     const baseline=translateText('Hello','en',lang)[0].entry!.ids;
     for(const id of baseline){
@@ -27,7 +27,7 @@ test('each input routes a greeting to every sign language using that language’
   }
 });
 test('source codes, dictation locales and legacy English links round-trip',()=>{
-  assert.deepEqual(sourceCodes.map(k=>inputs[k].locale),['en-US','en-GB','en-AU','zh-CN','fr-FR']);
+  assert.deepEqual(sourceCodes.map(k=>inputs[k].locale),['en-US','en-GB','en-AU','zh-CN','fr-FR','yue-Hant-HK','ja-JP','ko-KR','de-DE']);
   for(const code of sourceCodes){
     assert.equal(sourceFor(code),code);
     assert.equal(sourceFor(inputs[code].locale),code);

@@ -590,12 +590,11 @@ These catalogs link to individual recordings at their original hosts. A link ide
 - **LSF** · Laura Jauvert, *Apprendre 300 mots du quotidien en LSF*, clips edited by Edouard-lopez, via Wikimedia Commons under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). [lsf-streams.json](https://github.com/thealanlu/signbridge/blob/main/app/lsf-streams.json) identifies 218 additional unmodified WebM recordings. Each row includes the Commons page ID, the original path under `https://upload.wikimedia.org/wikipedia/commons/`, the French source label and SignBridge’s English and Mandarin lookup terms. Each player links to the source page with authorship and licensing information.
 - **ASL** · The ASL Signbank index credited above supplies another 3,249 online references after filtering the IDs bundled with the site. Entries link to the dictionary by ID. The vocabulary matcher and its ordering are SignBridge features.
 
-## HKSL, JSL and KSL teaching videos
+## Institutional sign platforms
 
-SignBridge uses the creators’ YouTube players. These lessons are hosted externally and may include other examples. Video IDs, creator credits, starting times and phrase mappings are in [lessons.ts](https://github.com/thealanlu/signbridge/blob/main/app/lessons.ts). No videos in this group were copied or modified.
+SignBridge keeps the platform references in [institutions.json](https://github.com/thealanlu/signbridge/blob/main/app/institutions.json). These recordings and illustrations remain on the original sites. Each provider controls availability and reuse. SignBridge supplies its own matching labels. No provider endorsement is implied.
 
-- HKSL · [WeTV 無障礙媒體](https://www.youtube.com/watch?v=ox9Ytey2SXE&t=60s), [SLCO Community Resources](https://www.youtube.com/watch?v=RJzasa6zOdE) and [Arts Accessibility Services ADAHK](https://www.youtube.com/watch?v=1uprpxQUCRU).
-- JSL · [手話♡ぽよみ, ten daily expressions and examples](https://www.youtube.com/watch?v=1gOiR0VmIZE). Chapter offsets follow the creator’s description.
-- KSL · [National Institute of Korean Language](https://www.youtube.com/watch?v=s3EAIn9mKuw), including its 60-second KSL series. The greeting lesson includes thanks and apologies.
-
-SignBridge supplies its own lookup labels, intent suggestions and experimental practice orders. The creators have not reviewed or endorsed these mappings.
+- HKSL · [Centre for Sign Linguistics and Deaf Studies, Chinese University of Hong Kong](https://cslds.org/hkslbrowser/tc/). Open the individual gloss page to see the original sign and variants. [Terms](https://cslds.org/hkslbrowser/tc/copyright-disclaimer/).
+- JSL · [Sign Language Research Institute, New Signs](https://www.newsigns.jp/). The institute’s own player opens for the specialist signs. [Tokyo Metropolitan Government, Tokyo Forward](https://www.sportspromotion.metro.tokyo.lg.jp/kokusai/deaflympics2025/tokyoforward2025-legacy/contents) provides illustrated everyday signs.
+- KSL · [National Institute of Korean Language, Korean Sign Language Dictionary](https://sldict.korean.go.kr/). Unmodified online clips and direct links to the relevant entries under [CC BY-NC-ND 2.0 Korea](https://creativecommons.org/licenses/by-nc-nd/2.0/kr/).
+- DGS · [Universität Hamburg, DGS-Korpus, Digitales Wörterbuch der Deutschen Gebärdensprache](https://www.sign-lang.uni-hamburg.de/korpusdict/overview/intro.html#lizenz). Links point to specific dictionary readings and their videos. The developing dictionary may change these URLs.

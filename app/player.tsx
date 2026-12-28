@@ -24,15 +24,19 @@ function fileUrl(id:number,online?:Record<number,OnlineClip>){
 export function Player(props:Parameters<typeof VideoPlayer>[0]){
   const l=lessons.get(props.entry.ids[0]);
   if(!l)return <VideoPlayer {...props}/>;
-  if(props.blind)return <p>Recall the sign, then reveal the video lesson.</p>;
+  if(props.blind)return <p>Recall the sign, then reveal the dictionary entry.</p>;
+  const embedded=l.lang==='jsl'&&!l.guide;
   return <section className="signLesson">
-    <iframe style={{width:'100%',aspectRatio:'16/9',border:0,borderRadius:14}} allowFullScreen
-      referrerPolicy="strict-origin-when-cross-origin" allow="fullscreen; picture-in-picture"
-      title={l.lang.toUpperCase()+' lesson · '+l.en}
-      src={'https://www.youtube-nocookie.com/embed/'+l.video+'?playsinline=1&start='+l.start}/>
-    <p>{l.en} · {l.zh} · {l.fr}</p>
-    <small>{l.start?'Chapter '+Math.floor(l.start/60)+':'+String(l.start%60).padStart(2,'0')+' · ':''}{l.credit}</small>
-    <p><a className="link" target="_blank" rel="noreferrer" href={l.source}>Open lesson on YouTube ↗</a></p>
+    {l.video?<video key={l.video} aria-label={l.lang.toUpperCase()+' · '+l.en} controls muted playsInline preload="metadata"
+      style={{width:'100%',maxHeight:420,borderRadius:14,background:'#101a2a'}} src={l.video} onEnded={props.onComplete}/>:
+    embedded?<iframe style={{width:'100%',height:510,border:0,borderRadius:14}} allowFullScreen
+      title={l.en+' · '+l.credit} src={l.source}/>:null}
+    <h3>{l.en} · {l.native}</h3>
+    <p>{l.credit}</p>
+    {!l.video&&!embedded&&<p>{l.guide?'Find the illustrated sign under “'+l.native+'” on the Tokyo government guide.':'Watch this sign on the official dictionary page.'}</p>}
+    <a className={l.video||embedded?'link':'primary'} target="_blank" rel="noreferrer" href={l.source}>
+     {l.guide?'Open illustrated guide':embedded?'Open video':'Open dictionary entry'} <ExternalLink size={16}/></a>
+    {l.lang==='ksl'&&<p><a href="https://creativecommons.org/licenses/by-nc-nd/2.0/kr/" target="_blank" rel="noreferrer">CC BY-NC-ND 2.0 KR</a></p>}
   </section>
 }
 import {lessons} from './lessons';
