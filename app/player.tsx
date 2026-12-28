@@ -25,21 +25,39 @@ export function Player(props:Parameters<typeof VideoPlayer>[0]){
   const l=lessons.get(props.entry.ids[0]);
   if(!l)return <VideoPlayer {...props}/>;
   if(props.blind)return <p>Recall the sign, then reveal the dictionary entry.</p>;
-  const embedded=l.lang==='jsl'&&!l.guide;
+  return <DictionaryPlayer {...props} item={l}/>;
+}
+import {lessons,type Lesson} from './lessons';
+
+function DictionaryPlayer({item,prefetch,auto,onComplete,revision}:Parameters<typeof VideoPlayer>[0]&{item:Lesson}){
+  const current=useRef<HTMLVideoElement>(null);
+  const [failed,setFailed]=useState(false);
+  const next=prefetch?lessons.get(prefetch):undefined;
+  const saving=typeof navigator!=='undefined'&&(navigator as Navigator & {connection?:{saveData?:boolean}}).connection?.saveData;
+  const clips=[item];
+  if(!saving&&next?.video&&next.video!==item.video&&next.lang===item.lang)clips.push(next);
+  useLayoutEffect(()=>{
+    setFailed(false);
+    const video=current.current;
+    if(!video)return;
+    if(video.currentTime)video.currentTime=0;
+    if(auto)void video.play().catch(()=>{});
+    return ()=>video.pause();
+  },[item.id,revision]);
   return <section className="signLesson">
-    {l.video?<video key={l.video} aria-label={l.lang.toUpperCase()+' · '+l.en} controls muted playsInline preload="metadata"
-      style={{width:'100%',maxHeight:420,borderRadius:14,background:'#101a2a'}} src={l.video} onEnded={props.onComplete}/>:
-    embedded?<iframe style={{width:'100%',height:510,border:0,borderRadius:14}} allowFullScreen
-      title={l.en+' · '+l.credit} src={l.source}/>:null}
-    <h3>{l.en} · {l.native}</h3>
-    <p>{l.credit}</p>
-    {!l.video&&!embedded&&<p>{l.guide?'Find the illustrated sign under “'+l.native+'” on the Tokyo government guide.':'Watch this sign on the official dictionary page.'}</p>}
-    <a className={l.video||embedded?'link':'primary'} target="_blank" rel="noreferrer" href={l.source}>
-     {l.guide?'Open illustrated guide':embedded?'Open video':'Open dictionary entry'} <ExternalLink size={16}/></a>
-    {l.lang==='ksl'&&<p><a href="https://creativecommons.org/licenses/by-nc-nd/2.0/kr/" target="_blank" rel="noreferrer">CC BY-NC-ND 2.0 KR</a></p>}
+    {clips.map((l,i)=>l.video?<video key={l.video} ref={i===0?current:undefined}
+      muted playsInline controls={i===0} preload={saving?'metadata':'auto'} hidden={i!==0}
+      aria-label={l.lang.toUpperCase()+' · '+l.en} aria-hidden={i!==0}
+      style={{width:'100%',maxHeight:420,borderRadius:14,background:'#101a2a',display:i?'none':'block'}}
+      src={l.video} onEnded={i?undefined:onComplete} onError={i?undefined:()=>setFailed(true)}/>:null)}
+    <h3>{item.en} · {item.native}</h3>
+    <p>{item.credit}</p>
+    {(!item.video||failed)&&<p role="status">Watch this sign on the dictionary page.</p>}
+    <a className={item.video&&!failed?'link':'primary'} target="_blank" rel="noreferrer" href={item.source}>
+     Open dictionary entry <ExternalLink size={16}/></a>
+    {item.lang==='ksl'&&<p><a href="https://sldict.korean.go.kr/front/main/copyRightPolicy.do" target="_blank" rel="noreferrer">Recording usage terms</a></p>}
   </section>
 }
-import {lessons} from './lessons';
 function VideoPlayer({
   entry,
   blind = false,
@@ -52,6 +70,7 @@ function VideoPlayer({
   auto?: boolean;
   online?: Record<number,OnlineClip>;
   prefetch?: number;
+  revision?: number;
   onComplete?: () => void;
   preferences?: PlaybackPreferences;
   singleVideo?: boolean;

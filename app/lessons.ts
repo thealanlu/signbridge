@@ -1,11 +1,10 @@
 import data from './institutions.json';
 import {nativeLabel} from './native';
-export const east=['hksl','jsl','ksl','dgs'] as const;
-export type East=typeof east[number];
-export function isEast(code:string):code is East{return east.some(x=>x===code)}
-type Lesson={id:number;lang:East;en:string;zh:string;fr:string;aliases:string[];cat:number;video:string;credit:string;source:string;guide:boolean;native:string};
+export const institutional=['ksl','dgs'] as const;
+export type Institutional=typeof institutional[number];
+export function isInstitutional(code:string):code is Institutional{return institutional.some(x=>x===code)}
+export type Lesson={id:number;lang:Institutional;en:string;zh:string;fr:string;aliases:string[];cat:number;video:string;credit:string;source:string;native:string};
 export const lessons=new Map<number,Lesson>();
-const tokyo='https://www.sportspromotion.metro.tokyo.lg.jp/kokusai/deaflympics2025/tokyoforward2025-legacy/contents';
 const hamburg='https://www.sign-lang.uni-hamburg.de/korpusdict/';
 const institute='https://sldict.korean.go.kr';
 const alternate:Record<string,string[]>={
@@ -14,28 +13,23 @@ const alternate:Record<string,string[]>={
 };
 const groups=[
  ['Hello','Goodbye','Thank you','Good morning','Good night','Sorry','Name','Congratulations'],
- ['Friend','Family','Mother','Father','Love'],['Coffee','Tea','Water','Food','Bread','Milk','Apple','Rice','Restaurant'],
- ['Car','Train','Airport','Germany','China','Hong Kong','Japan','America','Korea'],[],['Student','School','Book','Sign language'],
- ['Hospital','Doctor','Are you okay?'],['Help'],['Happy','Sad','Lonely'],[],['Today','Tomorrow','Yesterday']
+ ['Friend','Family','Baby','Sibling','Grandmother','Grandfather','Parents','Daughter','Son','Wedding','Mother','Father','Love'],['Coffee','Tea','Water','Food','Fruit','Banana','Meat','Fish','Breakfast','Lunch','Dinner','Delicious','Hungry','Eat','Drink','Cheese','Chocolate','Vegetables','Cake','Tomato','Beer','Wine','Salt','Sugar','Potato','Bread','Milk','Apple','Rice','Restaurant'],
+ ['Car','Train station','Hotel','Bus','Taxi','Subway','Airplane','Travel','Road','City','Village','Berlin','London','Europe','Australia','Spain','France','Italy','Seoul','England','Hamburg','Train','Airport','Germany','China','Hong Kong','Japan','America','Korea'],['Buy','Pay','Money','Bank','Bag','Clothes','Shoes','Shirt','Jacket'],['Student','School','Book','Learn','Study','Pencil','Exam','University','Write','Read','Language','Sign language'],
+ ['Hospital','Doctor','Nurse','Medicine','Common cold','Sick','Body','Eye','Head','Hand','Hair','Mouth','Arm','Are you okay?'],['Help', 'Danger', 'Police', 'Fire'],['Happy','Tired','Dislike','Sad','Lonely'],[],['Today','Year','Hour','Minute','Afternoon','Week','Time','Now','Every day','Night','Daytime','Weekend','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','Spring','Summer','Autumn','Winter','Birthday','Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Hundred','Thousand','Tomorrow','Yesterday']
 ];
 export const platforms={
- hksl:['CUHK HKSL Browser','https://cslds.org/hkslbrowser/tc/database/'],
- jsl:['New Signs','https://www.newsigns.jp/search.php'],
  ksl:['Korean Sign Language Dictionary','https://sldict.korean.go.kr/'],
  dgs:['DW-DGS','https://www.sign-lang.uni-hamburg.de/korpusdict/overview/index-de.html']
 } as const;
-for(const [id,lang,en,zh,fr,ref,file] of data as [number,East,string,string,string,string,string][]){
- const guide=ref==='guide';
- const native=nativeLabel(en,({hksl:'yue',jsl:'ja',ksl:'ko',dgs:'de'} as const)[lang])!;
- const credit={hksl:'CUHK · Hong Kong Sign Language Browser',jsl:guide?'Tokyo Metropolitan Government · Tokyo Forward':'Sign Language Research Institute · New Signs',ksl:'National Institute of Korean Language · KSL Dictionary',dgs:'Universität Hamburg · DW-DGS'}[lang];
+for(const [id,lang,en,zh,fr,ref,file] of data as [number,Institutional,string,string,string,string,string][]){
+ const native=nativeLabel(en,({ksl:'ko',dgs:'de'} as const)[lang])!;
+ const credit={ksl:'National Institute of Korean Language · KSL Dictionary',dgs:'Universität Hamburg · DW-DGS'}[lang];
  const source={
-  hksl:'https://cslds.org/hkslbrowser/tc/gloss/'+ref,
-  jsl:guide?tokyo+'#:~:text='+encodeURIComponent(native):'https://www.newsigns.jp/disp3.php?fn='+ref,
   ksl:institute+'/front/sign/signContentsView.do?origin_no='+ref+'&top_category=CTE',
   dgs:hamburg+'bags/bag'+ref.replace('#','.html#')
  }[lang];
  const video=!file?'':lang==='ksl'?institute+file:hamburg+'clips/'+file+'_1.mp4';
  const topic=groups.findIndex(group=>group.includes(en));
- lessons.set(id,{id,lang,en,zh,fr,cat:topic<0?11:topic,credit,source,video,guide,native,aliases:[fr,native,...(alternate[en]??[])]});
+ lessons.set(id,{id,lang,en,zh,fr,cat:topic<0?11:topic,credit,source,video,native,aliases:[fr,native,...(alternate[en]??[])]});
 }
-export function lessonRows(lang:East){return [...lessons.values()].filter(l=>l.lang===lang)}
+export function lessonRows(lang:Institutional){return [...lessons.values()].filter(l=>l.lang===lang)}

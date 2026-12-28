@@ -9,8 +9,8 @@ export const metadata = {
     ],
     apple: { url: basePath + '/apple-touch-icon.png', sizes: '180x180' }
   },
-  title: 'SignBridge | ASL, Auslan, BSL, CSL, DGS, HKSL, JSL, KSL & LSF',
-  description: 'Explore American, Australian, British, Chinese, French, German, Hong Kong, Japanese and Korean sign languages with signer recordings, multilingual search and vocabulary practice.'
+  title: 'SignBridge | ASL, Auslan, BSL, CSL, DGS, KSL & LSF',
+  description: 'Explore American, Australian, British, Chinese, French, German and Korean sign languages with signer recordings, multilingual search and vocabulary practice.'
 };
 export default function Layout({
   children

@@ -16,9 +16,9 @@ function complete(text:string,source:Source,target:Target){
   return part.entry.ids;
 }
 
-test('polite requests use the selected language across all 45 input/output combinations',()=>{
+test('polite requests use the selected language across all 40 input/output combinations',()=>{
   const requests:Record<Source,string>={
-    ja:'コーヒーをください。',ko:'커피 주세요.',de:'Einen Kaffee bitte.',yue:'唔該一杯咖啡。',
+    ko:'커피 주세요.',de:'Einen Kaffee bitte.',yue:'唔該一杯咖啡。',
     en:'Could I get a cup of coffee, please?', 'en-GB':'May I have a coffee, please?',
     'en-AU':'Can I get a coffee?', zh:'能給我一杯咖啡嗎？', fr:'Je voudrais une tasse de café, s’il vous plaît.'
   };
