@@ -1,4 +1,3 @@
-import {nativeMeaning} from './native';
 import {englishLabel} from './french';
 import type {Source,Target} from './inputLanguages';
 import {trainingExamples} from './expressions';
@@ -6,13 +5,9 @@ import {simplify} from './bilingual';
 import {phraseKey} from './localSigns';
 
 export function detect(text:string):Source{
-  if(/\p{Script=Hangul}/u.test(text))return 'ko';
   if(/唔|哋|咩|喺|冇|嘅|嘢|畀|多謝|聽日|早唞|返學|早晨|好攰|尋日/.test(text))return 'yue';
   if(/\p{Script=Han}/u.test(text))return 'zh';
   const s=phraseKey(text);
-  const german=nativeMeaning(text,'de');
-  if(/[äöüß]|\b(hallo|danke|vielen|wie geht|ich|bitte|deutsch|guten|tschüss|wir|kannst|du bist|die schule)\b/.test(s)||
-    (german&&phraseKey(german)!==s&&!['hi','bus','restaurant','name','student','japan','korea','china','deaflympics','foul'].includes(s)))return 'de';
   const meaning=englishLabel(text);
  if(meaning&&phraseKey(meaning)!==s&&!['hi','hello','thanks','bye','ok','okay','café'].includes(s))return 'fr';
  if(/[àâçèêëîïôùûÿœ]/i.test(s)||/^(?:café|résumé)$/i.test(s)===false&&/é/.test(s)||

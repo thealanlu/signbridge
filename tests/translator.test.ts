@@ -21,9 +21,9 @@ function owner(id:number){
   if(cslWord(id))return 'csl';
 }
 
-test('a new paragraph works in all 40 directions using only the target recordings',()=>{
+test('a new paragraph works in all 30 directions using only the target recordings',()=>{
   const phrases:Record<Source,string>={
-    ko:'안녕하세요! 내일 학교에 가요. 감사합니다!',de:'Hallo! Ich gehe morgen zur Schule. Danke!',yue:'你好！我聽日返學。多謝！',
+    yue:'你好！我聽日返學。多謝！',
     en:'Hello! I am going to school tomorrow. Thank you!',
     'en-GB':'Hi! I am going to school tomorrow. Thanks!',
     'en-AU':'G’day! I am going to school tomorrow. Thanks heaps!',

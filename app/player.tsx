@@ -21,44 +21,7 @@ function fileUrl(id:number,online?:Record<number,OnlineClip>){
   if(csl||local)return (typeof window!=='undefined' && window.sbMedia?'https://thealanlu.github.io/signbridge':process.env.NEXT_PUBLIC_BASE_PATH||'')+(local?'/'+local.file:'/csl/'+csl!.file);
   return media[id]?src(media[id].file):stream(id)?.url??online![id].url;
 }
-export function Player(props:Parameters<typeof VideoPlayer>[0]){
-  const l=lessons.get(props.entry.ids[0]);
-  if(!l)return <VideoPlayer {...props}/>;
-  if(props.blind)return <p>Recall the sign, then reveal the dictionary entry.</p>;
-  return <DictionaryPlayer {...props} item={l}/>;
-}
-import {lessons,type Lesson} from './lessons';
-
-function DictionaryPlayer({item,prefetch,auto,onComplete,revision}:Parameters<typeof VideoPlayer>[0]&{item:Lesson}){
-  const current=useRef<HTMLVideoElement>(null);
-  const [failed,setFailed]=useState(false);
-  const next=prefetch?lessons.get(prefetch):undefined;
-  const saving=typeof navigator!=='undefined'&&(navigator as Navigator & {connection?:{saveData?:boolean}}).connection?.saveData;
-  const clips=[item];
-  if(!saving&&next?.video&&next.video!==item.video&&next.lang===item.lang)clips.push(next);
-  useLayoutEffect(()=>{
-    setFailed(false);
-    const video=current.current;
-    if(!video)return;
-    if(video.currentTime)video.currentTime=0;
-    if(auto)void video.play().catch(()=>{});
-    return ()=>video.pause();
-  },[item.id,revision]);
-  return <section className="signLesson">
-    {clips.map((l,i)=>l.video?<video key={l.video} ref={i===0?current:undefined}
-      muted playsInline controls={i===0} preload={saving?'metadata':'auto'} hidden={i!==0}
-      aria-label={l.lang.toUpperCase()+' · '+l.en} aria-hidden={i!==0}
-      style={{width:'100%',maxHeight:420,borderRadius:14,background:'#101a2a',display:i?'none':'block'}}
-      src={l.video} onEnded={i?undefined:onComplete} onError={i?undefined:()=>setFailed(true)}/>:null)}
-    <h3>{item.en} · {item.native}</h3>
-    <p>{item.credit}</p>
-    {(!item.video||failed)&&<p role="status">Watch this sign on the dictionary page.</p>}
-    <a className={item.video&&!failed?'link':'primary'} target="_blank" rel="noreferrer" href={item.source}>
-     Open dictionary entry <ExternalLink size={16}/></a>
-    {item.lang==='ksl'&&<p><a href="https://sldict.korean.go.kr/front/main/copyRightPolicy.do" target="_blank" rel="noreferrer">Recording usage terms</a></p>}
-  </section>
-}
-function VideoPlayer({
+export function Player({
   entry,
   blind = false,
   compact = false,
@@ -70,7 +33,6 @@ function VideoPlayer({
   auto?: boolean;
   online?: Record<number,OnlineClip>;
   prefetch?: number;
-  revision?: number;
   onComplete?: () => void;
   preferences?: PlaybackPreferences;
   singleVideo?: boolean;

@@ -13,8 +13,6 @@ export const inputs={
   zh:{name:'Mandarin Chinese',flag:'🇨🇳',locale:'zh-CN'},
   fr:{name:'French',flag:'🇫🇷',locale:'fr-FR'},
   yue:{name:'Cantonese',flag:'🇭🇰',locale:'yue-Hant-HK'},
-  ko:{name:'Korean',flag:'🇰🇷',locale:'ko-KR'},
-  de:{name:'German',flag:'🇩🇪',locale:'de-DE'}
 } as const;
 export type Source=keyof typeof inputs;
 export const sourceCodes=Object.keys(inputs) as Source[];
@@ -65,7 +63,7 @@ function regionalPassage(input:string,code:Source,resolve:(s:string)=>Part[]):Pa
   });
 }
 
-const resolvers={dgs:localSigns.dgs.passage,ksl:localSigns.ksl.passage,
+const resolvers={
   asl:passage, auslan:localSigns.auslan.passage, bsl:bslPassage,
   csl:cslPassage, lsf:localSigns.lsf.passage
 };
@@ -77,8 +75,6 @@ export function translateText(text:string,source:Source,target:Target):Part[]{
     if(!en)return [{entry:null,text:original}];
     return translateText(en,'en',target).map(p=>({...p,text:original}));
   });
-  if(target==='dgs'||target==='ksl')
-    return regionalPassage(text,source,resolve);
   return source==='fr'?frenchPassage(text,resolve):regionalPassage(text,source,resolve);
 }
 
@@ -93,7 +89,6 @@ export function inputExamples(source:Source,target:Target){
     }
     return list;
   }
-  if(target==='dgs'||target==='ksl')return localSigns[target].examples.map(e=>source==='fr'?e.fr:source==='zh'?e.zh:e.title);
   if(source==='en'||source==='zh')return null;
   return examples[source].filter(text=>{
     const parts=translateText(text,source,target);

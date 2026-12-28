@@ -1,6 +1,5 @@
 import {extra,nativeMeaning} from './native';
 import {infer,movement} from './context';
-import {isInstitutional,lessons} from './lessons';
 import {catalog,media,gloss,spell,type Entry} from './catalog';
 import {bslCatalog,bslWord} from './bsl';
 import {cslCatalog,cslVocabulary,cslWord} from './csl';
@@ -13,7 +12,7 @@ import type {Part} from './passage';
 
 export type Span={text:string; ids:number[]; choices?:number[]; pending?:boolean; spelled?:boolean};
 export type Plan={source:Source;target:Target;spans:Span[]};
-const libraries={dgs:localSigns.dgs.catalog,ksl:localSigns.ksl.catalog,asl:catalog,csl:cslCatalog,bsl:bslCatalog,auslan:localSigns.auslan.catalog,lsf:localSigns.lsf.catalog};
+const libraries={asl:catalog,csl:cslCatalog,bsl:bslCatalog,auslan:localSigns.auslan.catalog,lsf:localSigns.lsf.catalog};
 const indices=new Map<Target,Map<string,Entry[]>>();
 const cslPreferred=new Set(cslVocabulary);
 const curated=new Set<Entry>(Object.values(libraries).flat());
@@ -35,7 +34,7 @@ function dictionary(target:Target){
   return index;
 }
 export function labelOf(id:number){
-  return lessons.get(id)?.en??stream(id)?.label??localMedia(id)?.label??bslWord(id)?.title??cslWord(id)?.title??(media[id]?gloss(id):'');
+  return stream(id)?.label??localMedia(id)?.label??bslWord(id)?.title??cslWord(id)?.title??(media[id]?gloss(id):'');
 }
 const stop=new Set(['a','an','the','am','is','are','was','were','be','to','of','do','does','did']);
 const frenchStop=new Set(['le','la','les','l','à','au','aux','de','des','du','d','un','une','suis','es','est','sont','ne','n','que','qu']);
@@ -200,7 +199,6 @@ export function translatePassage(input:string,src:Source,target:Target):Part[]{
         return [{text,entry:candidate,guidance:'AI interpretation · '+meaning+' · Check the intended meaning.'}];
       }
     }
-    if(isInstitutional(target))return exact;
     if(exact.length===1&&exact[0].choices?.length&&!exact[0].entry)return exact;
     const intro=/^(?:(?:je m[’']appelle|mon nom est|my name is)\s+|(?:我叫|我的名字是)\s*)([a-z]{1,24})[.!。！]?$/i.exec(text);
     if(intro){
