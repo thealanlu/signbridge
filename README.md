@@ -8,7 +8,9 @@ Detect language uses script, French dictionary matches and regional cues for typ
 
 “I am going to school tomorrow” demonstrates experimental destination and time ordering for ASL, Auslan, BSL, CSL and LSF. These practice templates are limited to affirmative first-person movement clauses with all signs available. They cannot generate facial grammar or spatial agreement. Other unsupported sentences can fall back to vocabulary in input order.
 
-KSL and DGS stream linked dictionary clips. See SOURCES.md for provenance and terms.
+KSL and DGS have a multilingual set of in-app clips and a wider native-language search index. Choose German Sign Language and try “gehen” to compare readings, or choose Korean Sign Language and try “흑막 정치”. Search the Phrase library under All topics, or type in Translate. With an in-app match, expand More dictionary results. Links open the original provider. Individual words in longer text are offered as dictionary lookups only.
+
+To rebuild the indexes, save the source pages listed in SOURCES.md and run `python3 scripts/index-dictionaries.py index-de.html pages`. The importer checks Korean page numbers, row counts and unique references. Run `npm test` before publishing.
 
 ## Input and output languages
 

@@ -252,3 +252,12 @@ html:not([style*="100%"])[style] .tile i{max-width:105px}
 .signLesson p{color:var(--sub);line-height:1.55}
 .signLesson a{text-decoration:none}
 .signLesson .primary{color:white}
+
+.directoryResults{margin:22px 0;text-align:left;min-width:0}
+.directoryResults.compact{margin:14px 0}
+.directoryResults p{margin:6px 0 16px}
+.directoryGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px}
+.directoryGrid a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.directoryGrid a:hover,.directoryGrid a:focus-visible{border-color:var(--blue)}
+.directoryGrid svg{flex-shrink:0;color:var(--blue)}
+.directoryGrid small{display:block;margin-top:4px;color:var(--blue)}

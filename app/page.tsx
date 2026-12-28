@@ -5,6 +5,7 @@ import { Layers, ChevronDown, MessageCircle, BookOpen, GraduationCap, Bookmark, 
 import { catalog, categories, Entry, normalize, match, spell, tips, gloss } from './catalog';
 import { cslCatalog, cslPassage, cslSearch, cslSaved, cslKey, cslWord, cslCode, cslSource, cslExamples, cslCategories, cslChoices } from './csl';
 import {extra,nativeLabel} from './native';
+import {DirectoryResults} from './directoryResults';
 import {lessons,isInstitutional,platforms} from './lessons';
 import {detect} from './context';
 import {localMedia,localSigns} from './localSigns';
@@ -439,9 +440,8 @@ export default function Home() {
   const emptyResult = parts[position]?.blocked?<div className="unavailable lookup">
     <BookMarked size={32}/><h2>Negation unavailable</h2>
     <p>Playing the remaining signs could reverse your meaning. Try another wording or select a different sign language.</p>
-  </div>:blank ? <p className="resultHint">Your translation will appear here</p> : !asl || french || extra(sourceCode) ? <div className="unavailable lookup"><BookMarked size={36}/>
+  </div>:blank ? <p className="resultHint">Your translation will appear here</p> : isInstitutional(lang) ? <DirectoryResults key={lang} lang={lang} compact query={selection}/> : !asl || french || extra(sourceCode) ? <div className="unavailable lookup"><BookMarked size={36}/>
  <h2>{variants.length?'Choose a meaning':'No reliable '+shortName+' match'}</h2>
- {isInstitutional(lang)&&<a className="link" href={platforms[lang][1]} target="_blank" rel="noreferrer">Search {platforms[lang][0]} <ExternalLink size={16}/></a>}
  <p>{variants.length?'Choose a dictionary entry below to see the recording.':bsl&&!french?'Try a shorter phrase, or type “Spell” followed by a name in Latin letters.':'Try a shorter phrase or search the phrase library.'}</p>
  <button className="link" onClick={()=>navigate(1)}>Browse phrase library <ArrowRight size={16}/></button></div> : <div className="unavailable lookup"><Dictionary key={revision} text={selection}/>
  {cloud?.generate && !hasHan(selection) && <Generation key={"ai"+revision} text={selection} generate={cloud.generate}/> }
@@ -556,6 +556,10 @@ export default function Home() {
     onComplete={()=>showPart(position+1)}/> :
     <Player key={isInstitutional(lang)?lang:lang+revision} revision={revision} entry={entry} compact prefetch={parts[position+1]?.entry&&!pending(parts[position+1].entry!)?parts[position+1].entry!.ids[0]:undefined} preferences={playback.current} onComplete={()=>showPart(position+1)} auto={autoPlay}/> :
   dirty&&!blank ? <div className="unavailable"><h2>Looking for signs…</h2><p>Press Enter to translate now.</p></div> : emptyResult}
+ {entry&&isInstitutional(lang)&&<details key={lang+selection} className="choicePanel">
+   <summary>More dictionary results</summary>
+   <DirectoryResults key={lang} lang={lang} compact query={lessons.get(entry.ids[0])?.native||selection}/>
+ </details>}
  {!!variants.length && <div className="cslVariants"><small>Dictionary entries</small><div className="chips">{variants.map(v=>
    <button key={cslKey(v)} aria-pressed={entry===v} onClick={()=>{
      if(parts.length){const updated=parts.map((p,i)=>i===position?{...p,entry:v,choices:variants,missing:v.gap?[v.gap]:undefined}:p);setParts(updated);showPart(position,updated)}
@@ -580,15 +584,16 @@ export default function Home() {
  <div className="spread"><h1>{navigation[tab]}</h1>{filtered.length > 0 && <button className="link" onClick={() => load(filtered[Math.floor(Math.random() * filtered.length)])}><Shuffle size={18} />Random phrase</button>}</div>
  {tab === 3 && <p>{user ? 'Synced with your account.' : 'Saved in this browser on this device.'}</p>}
  <div className="search"><Search /><input aria-label="Search phrases" value={query} onChange={e => {setQuery(e.target.value);setPageSize(48)}} placeholder="Search phrases"  /></div>
- {tab===1 && local && isInstitutional(lang) && <p>{local.catalog.length} entries from the sign platform. Some demonstrations open on the provider’s site.</p>}
+ {tab===1 && local && isInstitutional(lang) && <p>{local.catalog.length} in-app entries. Search All topics in {lang==='dgs'?'German':'Korean'} to include the full dictionary index.</p>}
  {tab===1 && local && !isInstitutional(lang) && <p>Search {local.vocabulary.length} bundled recordings and {streams[lang].length.toLocaleString('en-US')} online {shortName} video links. Online results appear under All topics.</p>}
  {tab===1 && bsl && <p>Explore {bslVocabulary.length} BSL entries and {bslCatalog.length-bslVocabulary.length} practice sequences. Number videos 1–10 play here. Other videos stream from SignBSL.</p>}
  {tab===1 && csl && <p>Explore 6,707 Chinese Sign Language entries and everyday practice sequences.</p>}
  {tab===1 && asl && !query.trim() && <p>Search {catalog.length} ASL entries and {streams.asl.length.toLocaleString('en-US')} additional ASL Signbank recordings.</p>}
  <div className="tabs">{['All topics', ...topics].map((c, i) => <button key={i} aria-pressed={cat === i - 1} onClick={() => {setCat(i - 1);setPageSize(48)}}>{c}</button>)}</div>
- <p role="status">{results.length>pageSize?'Showing '+pageSize:results.length} {results.length === 1 ? 'entry' : 'entries'}</p>
- {!results.length ? <div className="unavailable"><Bookmark /><h2>{tab === 3 && !saved.length ? 'Save your first phrase' : 'No local phrase matches'}</h2><button className="link" onClick={() => navigate(1)}>Browse all phrases <ArrowRight size={16} /></button></div> : <div className="library">{results.slice(0,pageSize).map(e => <div className="entry" key={savedKey(e)}><button onClick={() => load(e)}><small>{topics[e.cat]}{csl && e.ids.length===1?' · #'+cslCode(e.ids[0]):''}</small><h3>{e.title}</h3><p>{e.gap?'Partial vocabulary practice':e.usage}</p></button><button className="icon" aria-label={'Save ' + e.title} aria-pressed={profile.saved.includes(savedKey(e))} onClick={() => save(e)}><Bookmark fill={profile.saved.includes(savedKey(e)) ? 'currentColor' : 'none'} /></button></div>)}</div>}
+ {results.length>0&&<p role="status">{tab===1&&isInstitutional(lang)?'In SignBridge · ':''}{results.length>pageSize?'Showing '+pageSize+' of '+results.length:results.length} {results.length === 1 ? 'entry' : 'entries'}</p>}
+ {!results.length ? tab===1&&cat===-1&&isInstitutional(lang)?null:<div className="unavailable"><Bookmark /><h2>{tab === 3 && !saved.length ? 'Save your first phrase' : 'No local phrase matches'}</h2><button className="link" onClick={() => navigate(1)}>Browse all phrases <ArrowRight size={16} /></button></div> : <div className="library">{results.slice(0,pageSize).map(e => <div className="entry" key={savedKey(e)}><button onClick={() => load(e)}><small>{topics[e.cat]}{csl && e.ids.length===1?' · #'+cslCode(e.ids[0]):''}</small><h3>{e.title}</h3><p>{e.gap?'Partial vocabulary practice':e.usage}</p></button><button className="icon" aria-label={'Save ' + e.title} aria-pressed={profile.saved.includes(savedKey(e))} onClick={() => save(e)}><Bookmark fill={profile.saved.includes(savedKey(e)) ? 'currentColor' : 'none'} /></button></div>)}</div>}
  {pageSize<results.length && <button className="outline" onClick={()=>setPageSize(n=>n+48)}>Show more signs</button>}
+ {tab===1&&cat===-1&&isInstitutional(lang)&&<DirectoryResults key={lang} lang={lang} query={query}/>}
  </section>}
  <footer><p>For learning only. SignBridge cannot replace a qualified interpreter in medical, legal or emergency settings.</p>
   {isInstitutional(lang)?<p>{shortName} entries link to the original sign platform. Its regional variants and access conditions apply.</p>:local?<>{lang==='lsf'?<p>LSF videos by Laura Jauvert, edited by Edouard-lopez on Wikimedia Commons. Converted to silent MP4 for playback · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>:<p>Australian Sign Language recordings from <a href="https://auslan.org.au/">Auslan Signbank</a> by Trevor Johnston and contributors. Original files · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Signs can vary by region.</p>}
