@@ -29,13 +29,16 @@ const everyday:Record<number,string>={
   396:'Father|Dad|Daddy|爸爸',2832:'Mother|Mom|Mommy|Mum|妈妈|媽媽',
   3545:'Sign language|手語',5584:'Name|名字',1879:'Water|水',5278:'Water|水',
   4462:'Study|Learn|Learning|Studying|学|學習',3701:'Study|Learn|Learning|Studying|学|學習',
+  1256:'Look for|Searching for|Seek',5651:'School assignment|Homework|Schoolwork|功课',
+  5060:'Have a meeting|Hold a meeting',4710:'Vegetarian dish|Vegetarian dishes',
+  2039:'At a location|Located at',6513:'Key|Keys',3360:'Railway platform|Train platform',
   514:'Apple|Apples',2908:'Dumpling|Dumplings',2196:'Rice|大米',1404:'Common cold',5314:'Bus|公交',
   6149:'Toilet|Restroom|Bathroom|Washroom|洗手间|卫生间',4276:'China|中国|中國',
   832:'United States|USA|America|The United States',5610:'Need|需要',927:'Not|No',198:'Yes|是',
   5008:'Friend|Friends',5003:'Bible|The Bible',266:'Christmas|Christmas Day',3504:'Drink|Drinking',
   2462:'Like|Likes',3672:'Love|Loves',4489:'Thought|Thoughts',3903:'Please|請',1928:'I|Me',
   5094:'Help|Helping|帮|幫助',1597:'Teacher|老师|老師',2102:'Doctor|Physician',1745:'Think|Believe',
-  3954:'Food',2039:'At a location',65:'Consider|Considering',2455:'Tired',
+  3954:'Food',65:'Consider|Considering',2455:'Tired',
   1925:'You',488:'We|Us',317:'Want|Wants|Would like|想要',3687:'Church|Church building',2498:'Can',
   1224:'Morning|早上',1603:'Morning|早上',2092:'Good',3441:'Birthday',5687:'Birthday'
 };

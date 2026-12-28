@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Layers, ChevronDown, MessageCircle, BookOpen, GraduationCap, Bookmark, Settings, Accessibility, X, ArrowRight, Share2, Mic, Lightbulb, Flag, Search, BookMarked, ExternalLink, UserRound, Square, Check, Info, Shuffle } from 'lucide-react';
 import { catalog, categories, Entry, normalize, match, spell, tips, gloss } from './catalog';
 import { cslCatalog, cslPassage, cslSearch, cslSaved, cslKey, cslWord, cslCode, cslSource, cslExamples, cslCategories, cslChoices } from './csl';
+import {ProviderLinks} from './providerLinks';
 import {extra,nativeLabel} from './native';
 import {detect} from './context';
 import {localMedia,localSigns} from './localSigns';
@@ -158,7 +159,7 @@ export default function Home() {
     [link, setLink] = useState(''),
     [portable, setPortable] = useState(false);
   const selection=parts[position]?.text ?? input;
-  const review = asl && !dirty && entry && approved(selection);
+  const review = !dirty && !['fr','zh','yue'].includes(sourceCode) && approved(selection,lang);
   const [composing,setComposing]=useState(false);
   const timer = useRef<number>(0),
     audio = useRef<{
@@ -517,14 +518,14 @@ export default function Home() {
                   }
                 }}><Share2 /></button></div></div>
  <div className="result" data-blank={blank}>
- {entry&&parts[position]?.guidance&&<p className="practiceNote">{parts[position].guidance}</p>}
+ {!review&&entry&&parts[position]?.guidance&&<p className="practiceNote">{parts[position].guidance}</p>}
  {parts.length>1 && <div className="nowReading" aria-live="polite"><strong>{position+1} / {parts.length}</strong><span>{selection}</span></div>}
  {entry&&!review&&<div className="modeLabel">
    {practice?<Layers size={16}/>:<BookOpen size={16}/>}
    {entry.spell?'Fingerspelling practice':requiresChoice?'Choose a meaning':partial?.length?'Partial vocabulary practice':entry.plan&&practice?(entry.usage.includes('word order')?'Grammar practice':'Vocabulary in input order'):practice?'Practice sequence · Unreviewed':'Dictionary recording'}
    {!entry.spell&&entry.title!==selection&&(hasHan(selection)||normalize(selection)!==normalize(entry.title))&&<span>{entry.title}</span>}
  </div>}
- {!!partial?.length&&<p className="omitted">Unmatched · {[...new Set(partial)].slice(0,14).join(' · ')}{new Set(partial).size>14?' …':''}{entry?' · Only matched signs will play.':''}</p>}
+ {!review&&!!partial?.length&&<p className="omitted">Unmatched · {[...new Set(partial)].slice(0,14).join(' · ')}{new Set(partial).size>14?' …':''}{entry?' · Only matched signs will play.':''}</p>}
  {asl&&entry?.plan&&partial?.length?<div className="chips spellGaps">{entry.plan.spans.map((s,i)=>
    !s.ids.length&&/^[a-z]{1,24}$/i.test(s.text)&&s.text.length+entry.ids.length<=64?
    <button key={i} onClick={()=>pickSign(i,-1)}>Fingerspell “{s.text}”</button>:null)}</div>:null}
@@ -545,6 +546,8 @@ export default function Home() {
     onComplete={()=>showPart(position+1)}/> :
     <Player key={lang+revision} entry={entry} compact prefetch={parts[position+1]?.entry&&!pending(parts[position+1].entry!)?parts[position+1].entry!.ids[0]:undefined} preferences={playback.current} onComplete={()=>showPart(position+1)} auto={autoPlay}/> :
   dirty&&!blank ? <div className="unavailable"><h2>Looking for signs…</h2><p>Press Enter to translate now.</p></div> : emptyResult}
+ {!dirty&&!blank&&!review&&!parts[position]?.blocked&&(lang==='bsl'||lang==='lsf')&&(!entry||!!partial?.length)&&
+   <ProviderLinks key={lang+selection} lang={lang} source={sourceCode} inline missing={partial} query={selection}/>}
  {!!variants.length && <div className="cslVariants"><small>Dictionary entries</small><div className="chips">{variants.map(v=>
    <button key={cslKey(v)} aria-pressed={entry===v} onClick={()=>{
      if(parts.length){const updated=parts.map((p,i)=>i===position?{...p,entry:v,choices:variants,missing:v.gap?[v.gap]:undefined}:p);setParts(updated);showPart(position,updated)}
@@ -552,7 +555,7 @@ export default function Home() {
    }}>{v.title} · {v.ids.length>1?'Practice':'#'+cslCode(v.ids[0])}</button>)}</div></div>}
  </div></section>
  </div>
- {entry && <div className="infoRow"><button className="textbutton" onClick={() => setDialog('Sign breakdown')}><Info size={16} />Sign breakdown</button>
+ {!review&&entry && <div className="infoRow"><button className="textbutton" onClick={() => setDialog('Sign breakdown')}><Info size={16} />Sign breakdown</button>
  {entry.lesson && <a target="_blank" rel="noreferrer" href={'https://www.youtube.com/watch?v=' + entry.lesson + 's'}>Full phrase lesson <ExternalLink size={14} /></a>}
  <button className="textbutton" onClick={() => {
             setNote('');
@@ -560,7 +563,7 @@ export default function Home() {
           }}><Flag size={15} />Report</button></div>}
  <div className="spread explore"><h2>Explore phrases</h2><button className="link" onClick={() => navigate(1)}>View library <ArrowRight size={18} /></button></div>
  <div className="tiles">{['Greetings|& Introductions', 'Family|& Relationships', 'Food|& Dining', 'Travel|& Transportation'].map((t, i) => <button key={i} className={'tile t' + i} onClick={() => navigate(1, i)}><span>{t.split('|')[0]}<br />{t.split('|')[1]}</span><i aria-hidden="true" style={{backgroundImage:'url('+(process.env.NEXT_PUBLIC_BASE_PATH || '')+'/topics.webp)'}} /></button>)}</div>
- {entry && <section className="notes"><h2>{entry.title}</h2><p>{csl&&entry.ids.length>1?entry.ids.map(n=>cslWord(n).title).join(' → '):entry.usage}</p><button className="link" onClick={() => setDialog('Sign breakdown')}>View signs and sources <ArrowRight size={16} /></button>
+ {!review&&entry && <section className="notes"><h2>{entry.title}</h2><p>{csl&&entry.ids.length>1?entry.ids.map(n=>cslWord(n).title).join(' → '):entry.usage}</p><button className="link" onClick={() => setDialog('Sign breakdown')}>View signs and sources <ArrowRight size={16} /></button>
  <h3>Related phrases</h3><div className="chips">{library.filter(x => x.cat === entry.cat && x.title !== entry.title).slice(0, 4).map(x => <button key={csl?cslKey(x):x.title} onClick={() => load(x)}>{x.title}</button>)}</div></section>}
  </> : tab === 2 ? <Learn key={lang} local={lang==='lsf'||lang==='auslan'?lang:undefined} csl={csl} bsl={bsl} open={load} reviewed={profile.reviewed} mark={n => persist({
         ...profile,
@@ -575,8 +578,9 @@ export default function Home() {
  {tab===1 && asl && !query.trim() && <p>Search {catalog.length} ASL entries and {streams.asl.length.toLocaleString('en-US')} additional ASL Signbank recordings.</p>}
  <div className="tabs">{['All topics', ...topics].map((c, i) => <button key={i} aria-pressed={cat === i - 1} onClick={() => {setCat(i - 1);setPageSize(48)}}>{c}</button>)}</div>
  {results.length>0&&<p role="status">{results.length>pageSize?'Showing '+pageSize+' of '+results.length:results.length} {results.length === 1 ? 'entry' : 'entries'}</p>}
- {!results.length ? <div className="unavailable"><Bookmark /><h2>{tab === 3 && !saved.length ? 'Save your first phrase' : 'No local phrase matches'}</h2><button className="link" onClick={() => navigate(1)}>Browse all phrases <ArrowRight size={16} /></button></div> : <div className="library">{results.slice(0,pageSize).map(e => <div className="entry" key={savedKey(e)}><button onClick={() => load(e)}><small>{topics[e.cat]}{csl && e.ids.length===1?' · #'+cslCode(e.ids[0]):''}</small><h3>{e.title}</h3><p>{e.gap?'Partial vocabulary practice':e.usage}</p></button><button className="icon" aria-label={'Save ' + e.title} aria-pressed={profile.saved.includes(savedKey(e))} onClick={() => save(e)}><Bookmark fill={profile.saved.includes(savedKey(e)) ? 'currentColor' : 'none'} /></button></div>)}</div>}
+ {!results.length ? tab===1&&cat===-1&&(lang==='bsl'||lang==='lsf')?null:<div className="unavailable"><Bookmark /><h2>{tab === 3 && !saved.length ? 'Save your first phrase' : 'No local phrase matches'}</h2><button className="link" onClick={() => navigate(1)}>Browse all phrases <ArrowRight size={16} /></button></div> : <div className="library">{results.slice(0,pageSize).map(e => <div className="entry" key={savedKey(e)}><button onClick={() => load(e)}><small>{topics[e.cat]}{csl && e.ids.length===1?' · #'+cslCode(e.ids[0]):''}</small><h3>{e.title}</h3><p>{e.gap?'Partial vocabulary practice':e.usage}</p></button><button className="icon" aria-label={'Save ' + e.title} aria-pressed={profile.saved.includes(savedKey(e))} onClick={() => save(e)}><Bookmark fill={profile.saved.includes(savedKey(e)) ? 'currentColor' : 'none'} /></button></div>)}</div>}
  {pageSize<results.length && <button className="outline" onClick={()=>setPageSize(n=>n+48)}>Show more signs</button>}
+ {tab===1&&cat===-1&&(lang==='bsl'||lang==='lsf')&&<ProviderLinks key={lang} lang={lang} source={automatic?detect(query):sourceCode} query={query}/>}
  </section>}
  <footer><p>For learning only. SignBridge cannot replace a qualified interpreter in medical, legal or emergency settings.</p>
   {local?<>{lang==='lsf'?<p>LSF videos by Laura Jauvert, edited by Edouard-lopez on Wikimedia Commons. Converted to silent MP4 for playback · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>:<p>Australian Sign Language recordings from <a href="https://auslan.org.au/">Auslan Signbank</a> by Trevor Johnston and contributors. Original files · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Signs can vary by region.</p>}

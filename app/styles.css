@@ -245,3 +245,10 @@ html:not([style*="100%"])[style] .tile i{max-width:105px}
 
 .spellGaps:not(:empty){margin:0 0 14px}
 .choicePanel select{max-width:100%}
+
+.providerLinks{margin:20px 0;text-align:left;min-width:0}
+.providerLinks p{margin:6px 0 14px}
+.providerGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:10px}
+.providerGrid a{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:550;color:var(--blue);background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px;overflow-wrap:anywhere;text-decoration:none}
+.providerGrid a:hover,.providerGrid a:focus-visible{border-color:var(--blue)}
+.providerGrid svg{flex-shrink:0}

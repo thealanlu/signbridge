@@ -68,7 +68,7 @@ test('unmatched negatives block affirmative fragments across all inputs',()=>{
 });
 test('external indexes contain unique video URLs and valid references, and render correct credits',()=>{
   assert.equal(streams.auslan.length,4717);
-  assert.equal(streams.lsf.length,218);
+  assert.equal(streams.lsf.length,235);
   assert.equal(streams.asl.length,3249);
   const records=Object.values(streams).flat();
   assert.equal(new Set(records.map(s=>s.id)).size,records.length);

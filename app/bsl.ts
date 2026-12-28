@@ -11,6 +11,7 @@ const tokens=(s:string)=>simplify(s).replace(/['’]/g,'').match(/\p{Script=Han}
 const key=(s:string)=>tokens(s).join(' ');
 const chinese=new Map(Object.entries(forms).map(([title,aliases])=>[key(title),aliases]));
 const aliases:Record<string,string[]>={
+  neighbour:['Neighbor'], grey:['Gray'], colour:['Color'], keys:['Keys'], mountains:['Mountain'], swim:['Swimming'], exercise:['Exercise (physical)'],
   hello:['Hi','Hey','您好','嗨'], 'how-are-you':['How are you doing','最近怎么样'],
   'what-is-your-name':["What’s your name"], 'nice-to-meet-you':['Pleased to meet you'],
   'thank-you':['Thanks','Thank you very much','非常感谢'],goodbye:['Bye','Good bye','拜拜'],

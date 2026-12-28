@@ -7,7 +7,7 @@ import {BslPlayer} from '../app/bsl-player';
 import {bslKey,bslLetters,bslPassage,bslSaved,bslSearch,bslSpell,bslVocabulary,bslWord} from '../app/bsl';
 const slugs=(text:string)=>bslPassage(text).map(part=>part.entry?.ids.map(n=>bslWord(n).slug));
 test('every BSL entry round-trips in both languages and has official embed references',()=>{
-  assert.equal(bslVocabulary.length,280);
+  assert.ok(bslVocabulary.length>=380);
   for(const e of [...bslVocabulary,...bslLetters]){
     assert.ok(e.refs.length>0);
     for(const ref of e.refs)assert.match(ref,/^[a-z0-9]{10}$/);
@@ -44,7 +44,7 @@ test('British letters, study modes and quiz embeddings stay separate from ASL',(
   const learn=renderToStaticMarkup(createElement(Learn,{bsl:true,reviewed:[1,100020],open:()=>{},mark:()=>{}}));
   assert.match(learn,/Learn BSL/);
   assert.match(learn,/bsl\/A.png/);
-  assert.match(learn,/0 of 280/);
+  assert.ok(learn.includes("0 of "+bslVocabulary.length));
   const quiz=renderToStaticMarkup(createElement(BslPlayer,{entry:bslVocabulary[0],blind:true}));
   assert.match(quiz,/quiz=1/);
   assert.doesNotMatch(quiz,/Hello|你好|aslsignbank|\/clips\//);

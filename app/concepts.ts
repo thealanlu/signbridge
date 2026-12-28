@@ -29,6 +29,29 @@ my|mon,ma,mes|我的
 your|ton,ta,tes,votre,vos|你的,您的
 our|notre,nos|我们的
 with|avec|和,跟
+forget|oublier,oublié,oublie,oublies|忘记,忘,忘了|forgot,forgotten,forgetting
+find|trouver,trouvé,trouve|找到,找到了|found,finding
+homework|devoirs,mes devoirs|作业,功课|schoolwork
+key|clé,clés,clef,clefs|钥匙|keys
+battery|batterie,pile|电池|batteries
+appointment|rendez-vous,rendez vous|预约,约会|appointments
+meeting|réunion,réunions|会议,开会|meetings
+delay|retard,retardé,retardée|延误,推迟|delayed,delays
+because|parce que,car|因为|because of
+slowly|lentement,doucement|慢慢地,缓慢地
+ticket|billet,billets|车票,票|tickets
+train station|gare,gare ferroviaire|火车站|railway station,railroad station
+bus stop|arrêt de bus,arrêt d’autobus|公交车站,公交站
+airport|aéroport|机场|airports
+phone|téléphone,téléphone portable|电话,手机|telephone,cellphone,cell phone,mobile phone,smartphone
+suitcase|valise,valises|行李箱|suitcases
+laptop|ordinateur portable|笔记本电脑|laptops
+vegetables|légumes|蔬菜|veggies
+vegetarian dish|plat végétarien,plats végétariens|素菜|vegetarian dishes
+birthday|anniversaire|生日|birthdays
+tomorrow|demain|明天|tmrw
+yesterday|hier|昨天
+please repeat|répétez s’il vous plaît|请重复
 friend|ami,amie,amis,amies,copain,copine|朋友,朋友们|friends,buddy,buddies
 mother|mère,maman|妈妈,母亲|mom,mum,mummy,mommy
 father|père,papa|爸爸,父亲|dad,daddy

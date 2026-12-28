@@ -80,6 +80,16 @@ function resolveUnit(text:string,src:Source,target:Target):Span|undefined{
   if(src==='zh'&&raw==='想想')terms.unshift('Think');
   if(target==='csl'&&['eat','吃饭','吃'].includes(raw))terms.push('Meal');
   if(src==='fr'&&!meaning)return;
+  if(target==='csl'){
+    const pivot=key(meaning??raw);
+    if(pivot==='at a location')terms.push('在');
+    if(pivot==='because')terms.push('因为');
+  }
+  if(target==='lsf'){
+    const pivot=key(meaning??raw);
+    if(pivot==='i')terms.push('Me');
+    if(pivot==='phone')terms.push('Telephone');
+  }
   if(target==='auslan'){
     // The specific Auslan entries for these verbs and prepositions share
     // recordings with FOOD and TOGETHER in the bundled dictionary.
@@ -133,6 +143,8 @@ function asPart(text:string,plan:Plan):Part{
 }
 
 function assemble(text:string,src:Source,target:Target):Part[]{
+  // Keep temporal 'at' and spatial 'at' distinct. Do not silently drop
+  // a place, possessive, negative or time marker when no clip exists.
   const words=tokens(text,src);
   const cache=new Map<string,Span|undefined>();
   if(src==='fr'&&words.some(w=>/^n(e)?$/i.test(w))&&!words.some(w=>/^(pas|jamais|rien|aucun)$/i.test(w))){
@@ -150,6 +162,10 @@ function assemble(text:string,src:Source,target:Target):Part[]{
       const fragment=words.slice(i,end).join(hasHan(token)?'':' ');
       if(end===i+1){
         if(words.length>1&&isConnector(token,src))break;
+      }
+      if(target==='csl'&&/^at$/i.test(fragment)&&/^(?:the )?(?:home|school|hospital|airport|station|library|restaurant|bank|church)\b/i.test(words.slice(end,end+2).join(' '))){
+        hit=resolveUnit('At a location','en',target);
+        if(hit){hit={...hit,text:fragment};break}
       }
       if(!cache.has(fragment))cache.set(fragment,resolveUnit(fragment,src,target));
       hit=cache.get(fragment);

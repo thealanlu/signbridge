@@ -1,0 +1,89 @@
+// Lookup aids for the French dictionary. These are search terms, not signs.
+export const relatedFrench=new Map<string,string>();
+for(const line of `
+battery|batterie
+phone,cellphone,smartphone|téléphone
+library|bibliothèque
+vegetarian|végétarien
+vegetables|légume
+meat|viande
+eat|manger
+food|nourriture
+station|gare
+bus stop|arrêt
+airport|aéroport
+subway|métro
+ticket|billet
+homework|devoir
+home,house|maison
+at|à
+almost|presque
+language|langue
+sign|signe
+name|nom
+your|votre
+help|aider
+find|trouver
+keys,key|clé
+can,could|pouvoir
+repeat|répéter
+again|encore
+need|besoin
+cost|coût
+money|argent
+card|carte
+mind|esprit
+speak|parler
+slowly|lentement
+quickly|rapidement
+have|avoir
+want|vouloir
+meet|rencontrer
+more|plus
+change|changer
+appointment|rendez-vous
+because|parce que
+nearest|proche
+visit,visiting|visiter
+next|prochain
+options,option|option
+call|téléphoner
+wallet|portefeuille
+passport|passeport
+hospital|hôpital
+medicine|médicament
+doctor|médecin
+pain|douleur
+allergy|allergie
+dentist|dentiste
+office|bureau
+bank|banque
+train|train
+church|église
+museum|musée
+hotel|hôtel
+park|parc
+suitcase|valise
+bag|sac
+chair|chaise
+directions|direction
+breakfast|petit déjeuner
+lunch|déjeuner
+dinner|dîner
+drink|boire
+hungry|faim
+thirsty|soif
+wait|attendre
+school|école
+teacher|enseignant
+student|étudiant
+friend|ami
+mother|mère
+father|père
+tomorrow|demain
+yesterday|hier
+email|courriel
+`.trim().split('\n')){
+  const [forms,fr]=line.split('|');
+  for(const form of forms.split(','))relatedFrench.set(form,fr);
+}
