@@ -596,3 +596,10 @@ SignBridge keeps the platform references in [institutions.json](https://github.c
 
 - KSL · [National Institute of Korean Language, Korean Sign Language Dictionary](https://sldict.korean.go.kr/). Unmodified online clips and direct links to the relevant entries. See the [dictionary usage policy](https://sldict.korean.go.kr/front/main/copyRightPolicy.do) and individual entry terms.
 - DGS · [Universität Hamburg, DGS-Korpus, Digitales Wörterbuch der Deutschen Gebärdensprache](https://www.sign-lang.uni-hamburg.de/korpusdict/overview/intro.html#lizenz). Links point to specific dictionary readings and their videos. The developing dictionary may change these URLs.
+
+### Extended dictionary search
+
+- [Universität Hamburg · DW-DGS German index](https://www.sign-lang.uni-hamburg.de/korpusdict/overview/index-de.html). German labels point to dictionary readings or compounds. One reading can be indexed under several words.
+- National Institute of Korean Language · Korean Sign Language Dictionary [everyday signs](https://sldict.korean.go.kr/front/sign/signList.do?top_category=CTE) and [specialist terms](https://sldict.korean.go.kr/front/sign/signList.do?top_category=SPE). Page through each category using the one-based pageIndex parameter. Preserve the category and entry ID when linking.
+
+The extended indexes contain headwords and references. They include some entries also available in the in-app collection. Counts describe searchable links and may include synonyms, variants and repeated recordings. Video availability depends on each institution.
