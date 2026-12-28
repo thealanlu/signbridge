@@ -60,17 +60,19 @@ function regionalPassage(input:string,code:Source,resolve:(s:string)=>Part[]):Pa
   });
 }
 
-const resolvers={
+const resolvers={hksl:localSigns.hksl.passage,jsl:localSigns.jsl.passage,ksl:localSigns.ksl.passage,
   asl:passage, auslan:localSigns.auslan.passage, bsl:bslPassage,
   csl:cslPassage, lsf:localSigns.lsf.passage
 };
 export type Target=keyof typeof resolvers;
 export function translateText(text:string,source:Source,target:Target):Part[]{
   const resolve=resolvers[target];
+  if(target==='hksl'||target==='jsl'||target==='ksl')return resolve(text);
   return source==='fr'?frenchPassage(text,resolve):regionalPassage(text,source,resolve);
 }
 
 export function inputExamples(source:Source,target:Target){
+  if(target==='hksl'||target==='jsl'||target==='ksl')return localSigns[target].examples.map(e=>source==='fr'?e.fr:source==='zh'?e.zh:e.title);
   if(source==='en'||source==='zh')return null;
   return examples[source].filter(text=>{
     const parts=translateText(text,source,target);

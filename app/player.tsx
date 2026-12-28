@@ -21,7 +21,22 @@ function fileUrl(id:number,online?:Record<number,OnlineClip>){
   if(csl||local)return (typeof window!=='undefined' && window.sbMedia?'https://thealanlu.github.io/signbridge':process.env.NEXT_PUBLIC_BASE_PATH||'')+(local?'/'+local.file:'/csl/'+csl!.file);
   return media[id]?src(media[id].file):stream(id)?.url??online![id].url;
 }
-export function Player({
+export function Player(props:Parameters<typeof VideoPlayer>[0]){
+  const l=lessons.get(props.entry.ids[0]);
+  if(!l)return <VideoPlayer {...props}/>;
+  if(props.blind)return <p>Recall the sign, then reveal the video lesson.</p>;
+  return <section className="signLesson">
+    <iframe style={{width:'100%',aspectRatio:'16/9',border:0,borderRadius:14}} allowFullScreen
+      referrerPolicy="strict-origin-when-cross-origin" allow="fullscreen; picture-in-picture"
+      title={l.lang.toUpperCase()+' lesson · '+l.en}
+      src={'https://www.youtube-nocookie.com/embed/'+l.video+'?playsinline=1&start='+l.start}/>
+    <p>{l.en} · {l.zh} · {l.fr}</p>
+    <small>{l.start?'Chapter '+Math.floor(l.start/60)+':'+String(l.start%60).padStart(2,'0')+' · ':''}{l.credit}</small>
+    <p><a className="link" target="_blank" rel="noreferrer" href={l.source}>Open lesson on YouTube ↗</a></p>
+  </section>
+}
+import {lessons} from './lessons';
+function VideoPlayer({
   entry,
   blind = false,
   compact = false,

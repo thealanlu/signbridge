@@ -1,10 +1,11 @@
+import {lessonRows,isEast,type East} from './lessons';
 import lsfRows from './lsf-data.json';
 import auslanRows from './auslan-data.json';
 import { simplify } from './bilingual';
 import { categories, type Entry } from './catalog';
 import type { Part } from './passage';
 
-export type LocalTarget='lsf'|'auslan';
+export type LocalTarget=East|'lsf'|'auslan';
 type Word=Entry & {fr:string;zh:string};
 export const phraseKey=(s:string)=>simplify(s).replace(/[’']/gu,' ').replace(/[.,?!;。！？，、；…-]+/gu,' ').replace(/\s+/gu,' ').trim();
 export const sentences=(input:string)=>input.split(/[\r\n;；]+|(?<=[。！？])\s*|(?<=[.!?])\s+/u).map(s=>s.trim()).filter(Boolean);
@@ -24,10 +25,10 @@ export function localMedia(id:number){
 }
 
 function dictionary(language:LocalTarget) {
-  const rows=language==='lsf'?lsfRows:auslanRows;
+  const rows=isEast(language)?lessonRows(language):language==='lsf'?lsfRows:auslanRows;
   const vocabulary:Word[]=rows.map(r=>({
     title:r.en,fr:r.fr,zh:r.zh,cat:r.cat,ids:[r.id],aliases:[r.zh,...r.aliases],
-    usage:language==='lsf'?r.fr+' · LSF recording':'Auslan Signbank recording'
+    usage:isEast(language)?language.toUpperCase()+' · Video lesson':language==='lsf'?r.fr+' · LSF recording':'Auslan Signbank recording'
   }));
   const catalog=[...vocabulary];
   const byText=new Map<string,Word>();
@@ -39,6 +40,7 @@ function dictionary(language:LocalTarget) {
   // Each list references separate, unmodified sign movements. Only offer
   // practice when the selected language has every recording in the list.
   function practice(title:string,fr:string,zh:string,labels:string[],...aliases:string[]){
+    if(isEast(language))return;
     const signs=labels.map(name=>byText.get(phraseKey(name)));
     if(signs.some(s=>!s))return;
     const ids=signs.flatMap(s=>s!.ids);
@@ -124,7 +126,7 @@ function dictionary(language:LocalTarget) {
       return parts.length>1 && parts.every(p=>p.entry) ? parts : [{text,entry:null}];
     });
   }
-  const examples=['Hello','Thank you','How are you?','Coffee, please','I am happy','Goodbye'].map(s=>byText.get(phraseKey(s))!).filter(Boolean);
+  const examples=isEast(language)?vocabulary.slice(0,5):['Hello','Thank you','How are you?','Coffee, please','I am happy','Goodbye'].map(s=>byText.get(phraseKey(s))!).filter(Boolean);
   return {catalog,vocabulary,examples,key,saved,search,passage};
 }
-export const localSigns={lsf:dictionary('lsf'),auslan:dictionary('auslan')};
+export const localSigns={hksl:dictionary('hksl'),jsl:dictionary('jsl'),ksl:dictionary('ksl'),lsf:dictionary('lsf'),auslan:dictionary('auslan')};

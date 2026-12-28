@@ -59,3 +59,8 @@ for(const [place,zh] of [['school','学校'],['train station','火车站'],['res
   register('Where is the '+place+'?',names.flatMap(n=>['Where’s the '+n,'Where is the '+n+' please','Can you tell me where the '+n+' is','Excuse me where is the '+n]),
     (place==='toilet'?['洗手间','卫生间','厕所']:[zh]).flatMap(n=>['请问'+n+'在哪里',n+'在哪儿',n+'在哪','请问'+n+'在哪']));
 }
+
+// Seed the local intent model with the same paraphrases used by exact lookup.
+export function trainingExamples(){
+  return [...english,...mandarin] as [string,string][];
+}

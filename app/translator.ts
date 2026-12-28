@@ -1,3 +1,5 @@
+import {infer,movement} from './context';
+import {isEast,lessons} from './lessons';
 import {catalog,media,gloss,spell,type Entry} from './catalog';
 import {bslCatalog,bslWord} from './bsl';
 import {cslCatalog,cslVocabulary,cslWord} from './csl';
@@ -10,7 +12,7 @@ import type {Part} from './passage';
 
 export type Span={text:string; ids:number[]; choices?:number[]; pending?:boolean; spelled?:boolean};
 export type Plan={source:Source;target:Target;spans:Span[]};
-const libraries={asl:catalog,csl:cslCatalog,bsl:bslCatalog,auslan:localSigns.auslan.catalog,lsf:localSigns.lsf.catalog};
+const libraries={hksl:localSigns.hksl.catalog,jsl:localSigns.jsl.catalog,ksl:localSigns.ksl.catalog,asl:catalog,csl:cslCatalog,bsl:bslCatalog,auslan:localSigns.auslan.catalog,lsf:localSigns.lsf.catalog};
 const indices=new Map<Target,Map<string,Entry[]>>();
 const cslPreferred=new Set(cslVocabulary);
 const curated=new Set<Entry>(Object.values(libraries).flat());
@@ -32,7 +34,7 @@ function dictionary(target:Target){
   return index;
 }
 export function labelOf(id:number){
-  return stream(id)?.label??localMedia(id)?.label??bslWord(id)?.title??cslWord(id)?.title??(media[id]?gloss(id):'');
+  return lessons.get(id)?.en??stream(id)?.label??localMedia(id)?.label??bslWord(id)?.title??cslWord(id)?.title??(media[id]?gloss(id):'');
 }
 const stop=new Set(['a','an','the','am','is','are','was','were','be','to','of','do','does','did']);
 const frenchStop=new Set(['le','la','les','l','à','au','aux','de','des','du','d','un','une','suis','es','est','sont','ne','n','que','qu']);
@@ -180,6 +182,15 @@ export function translatePassage(input:string,src:Source,target:Target):Part[]{
   return chunks.flatMap(text=>{
     const exact=translateText(text,src,target);
     if(exact.length&&exact.every(p=>p.entry&&(p.entry.spell||curated.has(p.entry))))return exact;
+    const meaning=infer(text);
+    if(meaning){
+      const result=translateText(meaning,'en',target);
+      const candidate=result[0]?.entry;
+      if(result.length===1&&candidate&&curated.has(candidate)&&!candidate.gap&&!result[0].missing?.length){
+        return [{text,entry:candidate,guidance:'AI interpretation · '+meaning+' · Check the intended meaning.'}];
+      }
+    }
+    if(isEast(target))return exact;
     if(exact.length===1&&exact[0].choices?.length&&!exact[0].entry)return exact;
     const intro=/^(?:(?:je m[’']appelle|mon nom est|my name is)\s+|(?:我叫|我的名字是)\s*)([a-z]{1,24})[.!。！]?$/i.exec(text);
     if(intro){
@@ -190,6 +201,16 @@ export function translatePassage(input:string,src:Source,target:Target):Part[]{
       return [{text,entry:null}];
     }
     if(/^(?:je m[’']appelle |mon nom est |my name is |我叫|我的名字是)/i.test(text))return [{text,entry:null}];
+    const order=movement(text,target);
+    if(order){
+      const signs=order.map(word=>resolveUnit(word,'en',target));
+      if(signs.every((s):s is Span=>!!s&&!s.pending&&s.ids.length===1)){
+        const part=asPart(text,{target,source:src,spans:signs});
+        part.guidance=target.toUpperCase()+' word order · '+signs.map(s=>labelOf(s.ids[0])).join(' → ')+' · Unreviewed practice';
+        if(part.entry)part.entry.usage=part.guidance;
+        return [part];
+      }
+    }
     return assemble(text,src,target);
   });
 }

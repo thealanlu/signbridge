@@ -21,8 +21,8 @@ test('the ASL default exposes both independent language selectors',()=>{
   for(const label of ['🇺🇸 English (US)','🇬🇧 English (UK)','🇦🇺 English (AU)','🇨🇳 Mandarin Chinese','🇫🇷 French','🇦🇺 Australian Sign Language (Auslan)','🇫🇷 French Sign Language (LSF)','🇺🇸 American Sign Language (ASL)','🇬🇧 British Sign Language (BSL)','🇨🇳 Chinese Sign Language (CSL)']){
     assert.ok(html.includes('>'+label+'</option>'),label);
   }
-  assert.match(html,/<option value="en"[^>]*selected="">🇺🇸 English/);
-  assert.equal(html.match(/class="languageFlag" aria-hidden="true">🇺🇸/g)?.length,2);
+  assert.match(html,/<option value="auto"[^>]*selected="">Detect language/);
+  assert.equal(html.match(/class="languageFlag" aria-hidden="true">🇺🇸/g)?.length,1);
 });
 test('all ASL catalog items resolve from Chinese without altering recording IDs',()=>{
   for(const entry of catalog){

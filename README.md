@@ -2,9 +2,17 @@
 
 An educational sign language reference for noncommercial use. [Open SignBridge](https://thealanlu.github.io/signbridge/). The source is on `main` and the production export is on `gh-pages`. You can generate a standalone HTML edition with offline ASL playback and online BSL and CSL playback. On phones, serve the export over HTTPS. Files apps and chat attachment previews may disable JavaScript.
 
+## Context and language detection
+
+Detect language uses script, French dictionary matches and regional cues for typed input. Pick a specific input for ambiguous words or before dictating. The local nearest-neighbor classifier compares short utterances with labeled phrases using word and word-pair features and conservative acceptance rules. Try “I really appreciate it”. AI interpretations need confirmation by the learner. No cloud AI key is required.
+
+“I am going to school tomorrow” demonstrates experimental destination and time ordering for ASL, Auslan, BSL, CSL and LSF. These practice templates are limited to affirmative first-person movement clauses with all signs available. They cannot generate facial grammar or spatial agreement. Other unsupported sentences can fall back to vocabulary in input order.
+
+HKSL (6 entries), JSL (20) and KSL (7) are lesson-based. Try “Thank you” in each. Choose a sentence to view a lesson and press play. Some lessons teach more than one sign. Playback uses YouTube controls, requires network access and sends the selected video ID to YouTube. No arbitrary sentence generation is provided for these three languages.
+
 ## Input and output languages
 
-Choose US, UK or Australian English, Mandarin Chinese or French for typing, dictation and suggestions. Each input can be paired with ASL, Auslan, BSL, CSL or LSF. Try [French to CSL](https://thealanlu.github.io/signbridge/#from=fr&lang=csl&phrase=Bonjour) or [Australian English to ASL](https://thealanlu.github.io/signbridge/#from=en-AU&lang=asl&phrase=G%27day). The input choice sets the recognition locale and enables regional expressions such as “G’day” and “Where’s the loo?”. The site interface stays in English. Language preferences persist locally and shared links include both selections. French dictation requires browser support for fr-FR.
+Choose US, UK or Australian English, Mandarin Chinese or French for typing, dictation and suggestions. Each input can be paired with ASL, Auslan, BSL, CSL, HKSL, JSL, KSL or LSF. Try [French to CSL](https://thealanlu.github.io/signbridge/#from=fr&lang=csl&phrase=Bonjour) or [Australian English to ASL](https://thealanlu.github.io/signbridge/#from=en-AU&lang=asl&phrase=G%27day). The input choice sets the recognition locale and enables regional expressions such as “G’day” and “Where’s the loo?”. The site interface stays in English. Language preferences persist locally and shared links include both selections. French dictation requires browser support for fr-FR.
 
 ## French Sign Language and Auslan
 

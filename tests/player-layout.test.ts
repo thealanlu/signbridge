@@ -15,7 +15,7 @@ const examples=[
   createElement(BslPlayer,{entry:bslPassage('One, two, three')[0].entry!}),
   createElement(BslPlayer,{entry:bslPassage('Hello')[0].entry!}),
   createElement(BslPlayer,{entry:bslSpell('Emma')!}),
-  ...Object.values(localSigns).map(d=>createElement(Player,{entry:d.vocabulary[0],compact:true}))
+  ...[localSigns.lsf,localSigns.auslan].map(d=>createElement(Player,{entry:d.vocabulary[0],compact:true}))
 ];
 
 test('all five sign languages have one stage, timeline, toolbar and sign strip in order',()=>{
